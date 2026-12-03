@@ -1,8 +1,7 @@
 # FAQ
 
 **Why Podman and not Docker?**
-Podman runs without root, and Quadlet gives systemd-native units. Docker works too, but the files
-here are Quadlet files, so you would rewrite them as a compose file.
+Podman runs without root and without a central daemon, and Quadlet gives systemd-native units that start in order, restart, and roll back a bad update. Docker works too, but the files here are Quadlet files, so you would rewrite them as a Compose file. The full reasoning, with the trade-offs, is on [Why Podman and Quadlet](Why-Podman-and-Quadlet).
 
 **Can I use a Raspberry Pi or another ARM board?**
 Not tested. Images and the Intel transcoding setup differ, and Immich's machine learning wants more memory.

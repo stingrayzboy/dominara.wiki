@@ -19,6 +19,7 @@ choice was made, how each service works, and what to do when something breaks.
 | Pick the hardware | [Hardware and Buying Guide](Hardware-and-Buying-Guide) |
 | Install the operating system | [Installing Ubuntu Server](Installing-Ubuntu-Server) |
 | Prepare the machine | [Base Setup](Base-Setup) |
+| Understand why Podman and Quadlet, not Docker Compose | [Why Podman and Quadlet](Why-Podman-and-Quadlet) |
 | Understand how the services are run | [Podman and Quadlet](Podman-and-Quadlet) |
 | Set up a service | [Jellyfin](Jellyfin) · [Immich](Immich) · [Nextcloud](Nextcloud) · [Samba Shares](Samba-Shares) |
 | Watch the server's health | [Monitoring](Monitoring) |

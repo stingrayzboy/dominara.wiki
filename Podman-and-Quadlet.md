@@ -4,6 +4,8 @@
 > Quadlet dry run. **Not yet applied to the live server:** the repo's healthchecks, pinned versions
 > and weekly Jellyfin auto-update.
 
+> Why this project uses Podman and Quadlet instead of Docker Compose: [Why Podman and Quadlet](Why-Podman-and-Quadlet).
+
 ## The idea
 
 Each service is one small text file in `quadlet/`. Podman's **Quadlet** turns it into a systemd

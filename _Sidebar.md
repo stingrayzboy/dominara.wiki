@@ -6,6 +6,7 @@
 - [Hardware and Buying Guide](Hardware-and-Buying-Guide)
 - [Installing Ubuntu Server](Installing-Ubuntu-Server)
 - [Base Setup](Base-Setup)
+- [Why Podman and Quadlet](Why-Podman-and-Quadlet)
 - [Podman and Quadlet](Podman-and-Quadlet)
 
 **Services**
