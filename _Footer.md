@@ -1,1 +1,1 @@
-A hobby project, no warranty. Back up before you trust it. · [Repository](https://github.com/stingrayzboy/homeserver) · [Roadmap](Roadmap)
+A hobby project, no warranty. Back up before you trust it. · [Repository](https://github.com/stingrayzboy/homeserver) · [Roadmap](Roadmap) · Last audited against the repo and my server: 3 December 2026

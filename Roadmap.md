@@ -5,6 +5,8 @@ What is missing, honestly, in rough order of importance.
 | | Item | Why |
 | :-: | --- | --- |
 | [ ] | **A backup of anything that matters** | Nothing irreplaceable is on the server today (`Shared` and `homevideos` are copies of originals kept on another computer, and Immich and Nextcloud hold only trial data). That changes the day I start using them for real. The procedure is tested on a VM: see [Backups](Backups). |
+| [ ] | **Fresh-agent clean-install test (in progress)** | A second clean VM install, followed literally by an agent that has only the README and `AGENTS.md`, to prove the published instructions work from scratch. Results will be added to the [report](Clean-Install-Test-Report). |
+| [ ] | **Test the AMD and NVIDIA paths** | The [Hardware Acceleration](Hardware-Acceleration) guide covers them from upstream documentation, but I have no such GPU on a Linux machine. Only Intel is verified. |
 | [ ] | **Change the SSH password** | It is the same as Grafana's and appeared in session logs. |
 | [ ] | **Alerts** (ntfy or Telegram) | SMART and container data is collected, and Prometheus now reports the real SMART exporter as up, but nothing tells me when something fails. |
 | [ ] | **Decide about `EnableIPv6` in Jellyfin** | `localhost:8096` on the server itself fails; setting `EnableIPv6` to true fixes it (tested on a VM). Not changed on my server. See the [Network Audit](Network-Audit). |
@@ -20,6 +22,9 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **Grafana dashboards as files** | They live in a database, not in git. |
 | [ ] | **HTTPS** through Tailscale | The apps are plain HTTP on the LAN. |
 | [ ] | **Nextcloud background jobs** via cron | Still on the default. |
+| [x] | **Half-disk installer layout documented** | The installer left half the disk unallocated on two fresh installs. The installer fix, the tested `lvextend` fallback and a `sudo vgs` check are in the README, `AGENTS.md` and [Installing Ubuntu Server](Installing-Ubuntu-Server). |
+| [x] | **Hardware acceleration guide** | Intel, AMD, NVIDIA, ARM and no-GPU options, per-vendor drop-ins and an easily-missed list. See [Hardware Acceleration](Hardware-Acceleration). |
+| [x] | **A check after every README step** | Each step ends with what you should see, taken from outputs I observed. |
 | [x] | **Apply the tested units to my real server** | Done 3 December 2026: healthchecks, `RestartSec`, pins, drop-in, new networks. See the [deploy log](Real-Server-Deploy-Log). |
 | [x] | **Host-network audit and fixes** | Grafana and Jellyfin left the host network; Prometheus and node-exporter stay, with a reason in each unit. See the [Network Audit](Network-Audit). |
 | [x] | **Rebuild from a clean install** | Done on a VM: seven problems found and fixed. See the [report](Clean-Install-Test-Report). |

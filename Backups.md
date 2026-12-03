@@ -6,6 +6,9 @@
 
 ## What is irreplaceable
 
+This is the list for a server you really use. **On my own server today** `Shared` (79 GB) and `homevideos` (21 GB) are copies of originals kept on another computer,
+and Immich and Nextcloud hold only trial data, so nothing here is irreplaceable *yet*. The day that changes, set up the backup first.
+
 | What | Where | Back up? |
 | --- | --- | --- |
 | Photos | `~/homeserver/data/photos` | **Yes** |

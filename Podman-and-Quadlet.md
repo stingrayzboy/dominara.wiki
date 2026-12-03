@@ -1,8 +1,8 @@
 # Podman and Quadlet
 
-> **Verified:** all 11 containers run this way on my server, and the repo's units pass Podman's own
-> Quadlet dry run. **Not yet applied to the live server:** the repo's healthchecks, pinned versions
-> and weekly Jellyfin auto-update.
+> **Verified:** all 11 containers run this way on my server, with the repo's healthchecks, exact version pins and `RestartSec`
+> (applied 3 December: see the [deploy log](Real-Server-Deploy-Log)), and the units pass Podman's own Quadlet dry run.
+> **Configured but not enabled:** Jellyfin's weekly auto-update. The timer is off, and no update or rollback has ever run.
 
 > Why this project uses Podman and Quadlet instead of Docker Compose: [Why Podman and Quadlet](Why-Podman-and-Quadlet).
 
@@ -90,8 +90,9 @@ recovered by itself in 5 seconds.
 
 ## Machine-specific settings: drop-ins
 
-Put things that differ per machine (Jellyfin's GPU device and public address) in a drop-in folder next to the unit:
-`~/.config/containers/systemd/jellyfin.container.d/10-local.conf`. `scripts/deploy.sh` never touches `*.d` folders.
+Put things that differ per machine in a drop-in folder next to the unit, `~/.config/containers/systemd/jellyfin.container.d/`: `10-local.conf` for
+Jellyfin's public address, and at most one `20-gpu.conf` for your graphics (see [Hardware Acceleration](Hardware-Acceleration)).
+`scripts/deploy.sh` never touches `*.d` folders.
 **Drop-ins add to list settings** (`AddDevice`, `GroupAdd`, `Volume`), they don't replace them, so never repeat a line from
 the base unit. A repeated `GroupAdd=keep-groups` makes Podman refuse to start the container.
 

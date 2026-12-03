@@ -116,8 +116,9 @@ set it up.
 
 Rootless images and volumes are stored under `~/.local/share/containers/storage`, not `/var/lib/docker`.
 On my server the store is `/home/<user>/.local/share/containers/storage` and `~/.local/share/containers`
-is 7.8 GB. `podman system df` shows 11 images (8.0 GB, 2% reclaimable) and 11 containers (1.6 MB), with no
-named volumes, because every service uses bind mounts. Rootless is confirmed: `podman info` reports
+was 15.8 GB on 3 December (it was 7.8 GB the day before, before more images were added). `podman system df` shows 15 images (11 in use, 8.0 GB, 2% reclaimable;
+I believe the extra four are the old tag names, which share their layers) and 11 containers (1.5 MB), with no named volumes, because every service
+uses bind mounts. Rootless is confirmed: `podman info` reports
 `rootless=true`.
 
 ### 6. Networking
@@ -162,9 +163,9 @@ named volumes, because every service uses bind mounts. Rootless is confirmed: `p
 
 | Command | What it does |
 | --- | --- |
-| `podman auto-update --dry-run` | Shows which labelled containers have a newer image, without changing anything. On my live server it prints nothing, because no container carries the `AutoUpdate=registry` label yet |
+| `podman auto-update --dry-run` | Shows which labelled containers have a newer image, without changing anything. On my server it now lists Jellyfin, the only container with the `AutoUpdate=registry` label (`UPDATED false`: no newer image). Nothing has actually been updated |
 | `podman auto-update` | Updates them, and rolls back one that fails to come up healthy |
-| `podman healthcheck run <name>` | Runs the container's health check once. It exits `125` for a container with no healthcheck defined: on my live server that is every container except Jellyfin, because the repo's healthchecks are not deployed yet |
+| `podman healthcheck run <name>` | Runs a container's health check once. Exits 0 when healthy. It exits `125` for a container with **no** healthcheck defined: until 3 December that was every container but Jellyfin on my server, and all 11 have one now |
 | `podman unshare` | Runs a command inside the rootless user namespace |
 | `podman pod` | Groups containers that share a network, like a Kubernetes pod |
 

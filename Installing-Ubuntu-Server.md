@@ -1,7 +1,7 @@
 # Installing Ubuntu Server
 
 > **Verified:** my server runs Ubuntu Server 26.04.1 LTS. Other current LTS releases should work but
-> I have not tried them. The installer screens are described from memory of the standard flow.
+> I have not tried them. The installer screens are described from memory of the standard flow, so check them against what you see. The half-disk behaviour in the storage step was observed on two fresh installs.
 
 ## You need
 

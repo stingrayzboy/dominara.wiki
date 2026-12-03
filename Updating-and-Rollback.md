@@ -1,7 +1,8 @@
 # Updating and Rollback
 
-> **Status:** the policy below is in the repo. The pinned versions, healthchecks and weekly Jellyfin
-> update are **not yet applied** to my live server.
+> **Status:** the policy below is in the repo and **applied to my server** (3 December): exact pins, healthchecks, `RestartSec`. Jellyfin's weekly
+> auto-update is **configured but not enabled**: the timer is off. `podman auto-update --dry-run` does recognise Jellyfin (policy `registry`, no newer
+> `12.4` image), but no real update or rollback has run anywhere.
 
 ## What updates itself
 

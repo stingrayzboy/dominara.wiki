@@ -14,7 +14,7 @@
 | Network | Wired Ethernet |
 | Temperatures | 30 to 43 degrees C when I measured |
 
-Disk use today: 78 GB of 437 GB (19%). 54 GB is media, 4.7 GB is photos and files.
+Disk use on 3 December: 209 GB of 437 GB (51%). That is 105 GB of media, 79 GB in the shared folder, and 4.7 GB of Immich and Nextcloud trial data. It was 78 GB the day before: the data grew quickly once I started copying files in.
 
 ## Why a used business mini PC
 
