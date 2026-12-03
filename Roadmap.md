@@ -34,6 +34,7 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **Nextcloud background jobs** via cron | Still on the default. |
 | [x] | **Fresh-agent clean-install test** | An agent with only the README and `AGENTS.md` built a second fresh VM. Three criteria were partial and sixteen findings came out; all fixed. See the [report](Clean-Install-Test-Report). |
 | [x] | **Intel GPU metrics** | A no-root script feeds node-exporter. Verified on the real server: about 0% busy at idle, 99.7% during a hardware encode. See [Monitoring](Monitoring). |
+| [x] | **Secrets: asked for, or generated and shown once** | `scripts/setup-secrets.sh`, also offered by `deploy.sh --apply` when the password files are missing. Never overwrites, refuses half-finished sets, keeps passwords out of logs when no person is present. See [Podman and Quadlet](Podman-and-Quadlet). |
 | [x] | **Logs: Loki, Alloy and a Logs dashboard** | Every container's output plus ssh, kernel and systemd, searchable for 30 days at about 160 MB of memory in total. Its first hour found three sources of noise or errors, all fixed. See [Monitoring](Monitoring). |
 | [x] | **Healthcheck noise removed** | The node-exporter healthcheck (30,000 log lines an hour), duplicate filesystem series, and the Postgres `role "root"` FATAL every 30 s. |
 | [x] | **CPU thermal-throttle counters** | Exported by the same script, with temperature colours matched to the chip's limits (high 94 °C, critical 100 °C) and three throttling panels. Confirmed under a 2-minute all-core load: 1,479 events counted. |

@@ -54,6 +54,25 @@ WantedBy=default.target
 | Networks | `immich.network`, `nextcloud.network` in the same folder |
 | Secrets | `~/homeserver/appdata/**/*.env`, mode 600 |
 
+## 🔐 Secrets: asked for, or generated and shown once
+
+The units read passwords from private env files that never go in git. `scripts/setup-secrets.sh` creates them on the server:
+
+| You do | It does |
+| --- | --- |
+| Type your own password (12+ characters, confirmed, never shown) | Saves it |
+| Just press **Enter** | Generates a strong random password and **shows it to you once**: copy it into a password manager |
+| Run it with no terminal (an AI agent, a script) | Generates quietly and does **not** print the passwords; it tells you where to read them. `--print` overrides |
+
+Safety rules built in: it **never overwrites** an existing env file (a database password is fixed when the database is first created, so changing it afterwards
+locks the service out), it **refuses a half-finished set** instead of guessing, it keeps each pair of matching passwords identical, files are mode 600, and the
+passwords are typed or generated on the server itself, never in a command line. `scripts/deploy.sh --apply` offers the same flow automatically when the files are missing.
+
+> [!NOTE]
+> **Tested** with a real terminal on a test VM: too-short and unsafe passwords rejected, a mismatched confirmation retried, a typed password never echoed,
+> three generated passwords shown once each and matching the files, a re-run changing nothing, and a half-finished set refused. Also tested through a real
+> `deploy.sh --apply` both with a terminal and without one. My first interactive run found a bug (address detection exited silently on a machine without `hostname -I`), now fixed.
+
 ## ⌨️ Everyday commands
 
 Coming from Docker? See [Docker to Podman Commands](Docker-to-Podman-Commands).
