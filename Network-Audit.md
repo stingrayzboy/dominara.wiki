@@ -1,7 +1,7 @@
 # Network Audit: Which Containers Use the Host Network
 
-> **Verified (3 December 2026):** the audit of my real server was read-only. The fixes were deployed and tested on a clean
-> test VM running the same Ubuntu and Podman 5.7.0 ([report](Clean-Install-Test-Report)). **They are not yet applied to my real server.**
+> **Verified (3 December 2026):** the audit of my real server was read-only. The fixes were tested on a clean test VM running the same
+> Ubuntu and Podman 5.7.0 ([report](Clean-Install-Test-Report)) and then **applied to my real server** ([deploy log](Real-Server-Deploy-Log)).
 
 ## The question
 
@@ -52,6 +52,23 @@ curl -u admin:<password> -H 'Content-Type: application/json' -X PUT \
 Tested: uid unchanged, health OK, and a query through Grafana returned all three targets (`node`, `prometheus`, `smartctl`) as up. My real server has
 two dashboards, which should be checked by eye after the change; I did not open them.
 
+### On the real server
+
+Same result as the VM, plus things the VM couldn't show: the Intel GPU is still inside the Jellyfin container (`vainfo` lists the iHD driver and a hardware H.264
+encode ran at about 21x real time), Prometheus reports the real SMART exporter as up, and both existing dashboards were still listed after the data source
+was repointed. Discovery was confirmed by sending to the server's own address; a LAN broadcast also reaches any other Jellyfin, such as the test VM.
+
+### One quirk: `localhost` on the server itself
+
+With Jellyfin off the host network, `curl localhost:8096` **on the server** fails, while `127.0.0.1:8096` and the LAN address work. `localhost` resolves to IPv6
+`::1` first. Podman 5.7's pasta publishes the port on IPv6 too and forwards it to Jellyfin, whose own `EnableIPv6` setting is false, so the connection is accepted and
+then **reset**, and `curl` does not fall back to IPv4. (Before, Jellyfin on the host network listened on IPv4 only, so `::1` was refused cleanly and clients fell back.)
+Devices on the network are unaffected.
+
+- **Does not help:** pinning the port with `PublishPort=0.0.0.0:8096:8096`. Podman 5.7 still starts pasta with an unpinned `-t 8096-8096:8096-8096`. I tried it and it did nothing.
+- **Works (tested on the VM):** set `EnableIPv6` to `true` in Jellyfin's network settings. `localhost` then answers 200 and LAN discovery still works.
+- **Or:** use `127.0.0.1`. I have not changed Jellyfin's setting on my server.
+
 ### Prometheus: why it stays on the host network
 
 From a container on its own network, `host.containers.internal` reaches host services listening on **all** interfaces (node-exporter on 9100 and
@@ -80,6 +97,6 @@ A rootless container on its own network shows its published ports held by `pasta
 
 - `Network=host` needs a written reason in the unit.
 - A container on its own network reaches the host at `host.containers.internal`, never at `localhost`, and never at a loopback-only service.
-- Moving a container off the host network breaks every setting that says `localhost`: check data sources, URLs and health checks.
+- Moving a container off the host network breaks every setting that says `localhost`: check data sources, URLs and health checks. Test both `localhost` and `127.0.0.1` afterwards.
 
 See also [Podman and Quadlet](Podman-and-Quadlet) and [Monitoring](Monitoring).

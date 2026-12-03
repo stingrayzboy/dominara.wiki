@@ -10,6 +10,7 @@
 - [Podman and Quadlet](Podman-and-Quadlet)
 - [Docker to Podman Commands](Docker-to-Podman-Commands)
 - [Network Audit](Network-Audit)
+- [Real-Server Deploy Log](Real-Server-Deploy-Log)
 
 **Services**
 - [Jellyfin](Jellyfin)

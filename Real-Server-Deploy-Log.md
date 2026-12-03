@@ -1,0 +1,81 @@
+# Real-Server Deploy Log (3 December 2026)
+
+> What happened when the changes from the [clean-install test](Clean-Install-Test-Report) and the [network audit](Network-Audit)
+> went onto my real server, in order, including the mistakes. Everything here was run on the real machine unless it says "VM".
+
+## Before touching anything
+
+- **Data check.** Immich holds 159 assets from a trial import (no albums), Nextcloud holds the default welcome files. My real archive
+  (`Shared`, 79 GB, and `homevideos`, 22 GB) is a copy of originals kept on another computer. So **no snapshot was needed**, and the
+  blast radius of the deploy was only the configuration of Jellyfin and Grafana (about 0.5 GB).
+- **Dry run.** `deploy.sh` and `drift.sh` against the real server showed 13 files to change, and two things the deploy would otherwise
+  break: Jellyfin's GPU device, `keep-groups` and public address lived in the old unit, and Grafana's password was in the old unit.
+- **Preflight.** 11 containers running, nobody connected to Jellyfin, 210 GB free.
+
+## What was done
+
+| Step | What | Result |
+| :-: | --- | --- |
+| 1 | Created the Jellyfin drop-in from the old unit's own lines (GPU, `keep-groups`, address) | Generator accepted all 13 units: GPU once, `keep-groups` once, both ports published |
+| 2 | Created `grafana.env` (mode 600) from the old unit's password, server-side, never printed | Login worked with the migrated value |
+| 3 | Stopped Jellyfin and Grafana and copied their config (511 MB) to `~/homeserver/predeploy-<time>` | File counts matched exactly (1191 and 547) |
+| 4 | `deploy.sh --apply`: back up the units, pre-pull images, restart changed units in one command | All 11 restarted in 32 s, 52 s wall time |
+| 5 | Repointed Grafana's data source to `http://host.containers.internal:9090`, keeping its uid | OK. 2 dashboards still listed, all 3 targets up |
+| 6 | Verified everything | See below |
+
+## Measured outages (polled from another computer about every 0.5 s)
+
+| Service | Estimated downtime |
+| --- | --- |
+| Jellyfin | about 25 s (includes the deliberate stop for the safety copy) |
+| Grafana | about 23 s (same reason) |
+| Immich | about 7 s |
+| Nextcloud | about 2 s |
+| Prometheus | under 1 s |
+
+## What was verified afterwards
+
+- 11 of 11 containers healthy, no failed units, the root-level SMART exporter active.
+- Jellyfin, Immich, Nextcloud, Grafana and Prometheus all answer from another computer.
+- Jellyfin and Grafana no longer use the host network; Prometheus and node-exporter still do, by design.
+- **GPU:** `renderD128` is inside the Jellyfin container, `vainfo` lists the Intel iHD driver, and a real **hardware H.264 encode** ran at about 21x real time.
+  A transcode started from a Jellyfin client was **not** tested.
+- **Discovery:** a direct UDP 7359 request returns the server (`homeserver`).
+- **Data:** file counts before and after were identical: `Shared` 4,336, `homevideos` 5, Immich library 159.
+- **SMART:** Prometheus reports the real `smartctl` target as up. The VM could not test that.
+- **Drift:** `drift.sh` reports no difference between the server and git.
+
+## What went wrong, and what I got wrong
+
+1. **A password was printed.** The drift diff showed the Grafana password line from the old unit. It stayed in the session log. `drift.sh` now masks secret values
+   (and I tested it, see 5).
+2. **The discovery check was answered by the wrong machine.** A LAN broadcast reaches every Jellyfin; my test VM replied first. Re-tested by sending to the server's own address.
+3. **`localhost:8096` stopped working on the server itself** (the LAN address and `127.0.0.1` work). `localhost` tries IPv6 first, pasta forwards it, and Jellyfin
+   (IPv6 off) resets it. **My first fix, pinning the port to `0.0.0.0:`, did nothing:** Podman 5.7 still listens on IPv6. I claimed it would work without testing,
+   then had to redeploy twice (30 to 40 s of extra Jellyfin downtime each) to put the correct, honest unit back. The tested workaround is `EnableIPv6=true` in
+   Jellyfin's network settings; **I did not change that on your server.**
+4. **Grafana's health check stayed red for a few seconds** after the data source update (cached settings), then went green on its own.
+5. **`drift.sh` briefly said "no drift" when there was drift**, after my change to mask secrets. A planted difference on the VM exposed it; fixed and re-tested
+   (reports the difference, masks the value, exits non-zero).
+
+## Rollback, if it is ever needed
+
+The units are backed up at `~/.config/containers/systemd.bak-<time>` (the first one made today is the original state). On the VM, restoring took 33 s:
+
+```bash
+rsync -a --delete --exclude='*.d' ~/.config/containers/systemd.bak-<time>/ ~/.config/containers/systemd/
+systemctl --user daemon-reload && systemctl --user restart <the units>
+```
+
+Note that an old Grafana unit expects the host network, so the data source would need pointing back to `localhost:9090` too.
+The 511 MB copy of Jellyfin's and Grafana's config in `~/homeserver/predeploy-<time>` can be deleted once you are happy.
+
+## Still open
+
+- No backup is running. The irreplaceable files are copies of originals elsewhere.
+- Jellyfin's weekly auto-update is configured but its timer is **not enabled** and the rollback is untested.
+- A real transcode from a client has not been tried; neither has a real power cut on the physical SSD.
+- The SSH password for this server is the same as Grafana's and appeared in session logs: change it.
+- The test VM's Jellyfin also answers LAN discovery, so Jellyfin apps may list two servers ("homelab" and "homeserver") while the VM runs.
+
+See the [Roadmap](Roadmap).

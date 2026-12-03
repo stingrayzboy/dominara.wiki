@@ -14,7 +14,8 @@ A media server for your own movies, TV and music, with apps for phones, TVs and 
 | Port | 8096 (host network) |
 | Media | `~/homeserver/media/{movies,tv,music,homevideos}` |
 | Config and cache | `~/homeserver/jellyfin/{config,cache}` |
-| GPU | Not in the tracked unit. If you have an Intel GPU, add `/dev/dri/renderD128` through a drop-in (below) |
+| GPU | Not in the tracked unit. If you have an Intel GPU, add `/dev/dri/renderD128` through a drop-in (below). On my server a real hardware H.264 encode ran inside the container after the change |
+| Network | Its own network: ports 8096 and UDP 7359 published. Quirk: `localhost:8096` on the server itself fails; see the [Network Audit](Network-Audit) |
 | Updates | The repo floats Jellyfin on the `12.4` tag and updates it weekly, rolling back if the new image is not healthy. Not yet applied to my live server. |
 
 ## Machine-specific settings (a drop-in)

@@ -81,6 +81,4 @@ including a user folder, and `appdata` is 3.2 GB, not 2.8 GB. The same permissio
 
 ## What happens next
 
-The same changes go to the real server, now with measured restart times and a rehearsed rollback. First a fresh copy of the data
-taken the right way (`podman unshare`) and the one-off GPU and address settings moved into a drop-in on that machine.
-See the [Roadmap](Roadmap).
+The same changes then went to the real server: see the [Real-Server Deploy Log](Real-Server-Deploy-Log). See also the [Roadmap](Roadmap).

@@ -8,7 +8,7 @@ choice was made, how each service works, and what to do when something breaks.
 
 > **Honest status (3 December 2026).** The services run on my server today, and I have now followed this guide
 > **from a clean install on a VM**: it found and fixed seven problems ([report](Clean-Install-Test-Report)). There is
-> **no backup running yet** on my own server. Pages say what I verified and what I did not.
+> **no backup running yet** on my own server. The fixed units now run on my real server too ([deploy log](Real-Server-Deploy-Log)). Pages say what I verified and what I did not.
 
 ![How it fits together](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/architecture.svg)
 
@@ -22,6 +22,7 @@ choice was made, how each service works, and what to do when something breaks.
 | Understand why Podman and Quadlet, not Docker Compose | [Why Podman and Quadlet](Why-Podman-and-Quadlet) |
 | Understand how the services are run | [Podman and Quadlet](Podman-and-Quadlet) |
 | See which containers use the host network, and why | [Network Audit](Network-Audit) |
+| See what happened on my real server | [Real-Server Deploy Log](Real-Server-Deploy-Log) |
 | Know Docker and want the Podman equivalents | [Docker to Podman Commands](Docker-to-Podman-Commands) |
 | Set up a service | [Jellyfin](Jellyfin) · [Immich](Immich) · [Nextcloud](Nextcloud) · [Samba Shares](Samba-Shares) |
 | Watch the server's health | [Monitoring](Monitoring) |
