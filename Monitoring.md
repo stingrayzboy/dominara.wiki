@@ -98,6 +98,14 @@ A trace follows one request through several services. That needs the apps to **e
 metrics and logs, not traces, and I found no tracing setting in Immich's environment. A Tempo data source would be empty. If one day something here is worth tracing
 (a service I write myself, or an eBPF auto-instrumentation tool that I have not tried), adding Tempo takes one more container and one data source.
 
+> [!WARNING]
+> **A lesson in one dashboard: doubled numbers.** When I replaced `prometheus.yml` on 3 December, the node target's `instance` label changed from
+> `192.168.1.111:9100` to `localhost:9100`. Every metric's history split in two, and for about 5 minutes after the restart both answered. One query failed with
+> "many-to-one matching must be explicit", and stat panels could show **two values under the same name**. My tests only ran instant queries, which passed.
+> Fixes: every Performance query now drops the `instance` label (totals such as "Moved in this period" are summed across the old and new series, gauges take the larger),
+> two gauges that repeated a tile were removed (a tile and a gauge read at slightly different moments, so they disagreed under load), and dashboard queries are
+> now tested as range queries over the full window.
+
 ## 🌡️ Heat and throttling
 
 The same script also exports the kernel's **thermal-throttle counters** (how often, and for how long, the CPU slowed itself down because it was too hot).
