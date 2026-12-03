@@ -9,6 +9,7 @@
 - [Why Podman and Quadlet](Why-Podman-and-Quadlet)
 - [Podman and Quadlet](Podman-and-Quadlet)
 - [Docker to Podman Commands](Docker-to-Podman-Commands)
+- [Network Audit](Network-Audit)
 
 **Services**
 - [Jellyfin](Jellyfin)

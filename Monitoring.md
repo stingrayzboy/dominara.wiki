@@ -30,7 +30,7 @@ Run the two `podman unshare chown` lines in [Base Setup](Base-Setup), or Prometh
 ## Set up Grafana
 
 1. Open `http://<server-ip>:3000`.
-2. Add a Prometheus data source at `http://localhost:9090`.
+2. Add a Prometheus data source at `http://host.containers.internal:9090`. **Not `localhost`:** Grafana is on its own network, so `localhost` is Grafana itself. (See the [Network Audit](Network-Audit).)
 3. Import dashboard ID **1860**, "Node Exporter Full".
 4. For disk health, search Grafana's dashboards for "smartctl exporter".
 

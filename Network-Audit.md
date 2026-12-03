@@ -1,0 +1,85 @@
+# Network Audit: Which Containers Use the Host Network
+
+> **Verified (3 December 2026):** the audit of my real server was read-only. The fixes were deployed and tested on a clean
+> test VM running the same Ubuntu and Podman 5.7.0 ([report](Clean-Install-Test-Report)). **They are not yet applied to my real server.**
+
+## The question
+
+`Network=host` puts a container directly on the machine's network: no isolation, and every port it opens is a host port. Some containers
+need that. Most don't. This page records which is which, with the evidence.
+
+## The audit
+
+| Container | Mode | Sockets it opened on the host | Verdict |
+| --- | --- | --- | --- |
+| node-exporter | host | `*:9100` | **Needed.** It exists to report the host's network, disk and CPU. In its own network it would report the container's. |
+| Prometheus | host | `*:9090` | **Needed, for now.** It scrapes the SMART exporter on `127.0.0.1:9633`. |
+| Grafana | host | `*:3000` | **Not needed.** One web port. |
+| Jellyfin | host | `0.0.0.0:8096`, `udp 0.0.0.0:7359` | **Not needed.** See below. |
+| The other seven | own networks | only their published ports | Already fine |
+
+### Jellyfin: what did the host network buy?
+
+My real server's Jellyfin config says `EnableUPnP` is **false**, no DLNA plugin is installed, and the only host-level extra is
+`AutoDiscovery` (UDP 7359), which lets Jellyfin apps on the LAN find the server without typing an address.
+
+Moved to its own network with `PublishPort=8096:8096` and `PublishPort=7359:7359/udp`, on the test VM:
+
+| Check | Result |
+| --- | --- |
+| Web UI and `/health` from another machine | 200 |
+| Discovery, sent directly to the server | Correct JSON reply (address, id, name) |
+| **Discovery, sent as a real LAN broadcast** | Correct reply: apps will still find it |
+| Client address seen inside the container | The real LAN address (`192.168.1.115`), so Jellyfin still tells local from remote clients correctly |
+| Outage while it restarted | About 5 seconds |
+
+Not exercised: DLNA (not used here), and hardware transcoding (a VM has no GPU, and the device mapping doesn't depend on the network mode).
+
+### Grafana: the one thing that breaks
+
+On the host network Grafana reaches Prometheus at `localhost:9090`. Off it, `localhost` is Grafana's own container, so the data source goes red
+(`dial tcp 127.0.0.1:9090: connection refused`; I saw it). The fix is to use `http://host.containers.internal:9090`.
+
+For an **existing** Grafana, update the data source in place so its identity (uid) is kept and dashboards carry on working:
+
+```bash
+curl -u admin:<password> http://localhost:3000/api/datasources            # note the uid
+curl -u admin:<password> -H 'Content-Type: application/json' -X PUT \
+  http://localhost:3000/api/datasources/uid/<uid> \
+  -d '{"name":"prometheus","type":"prometheus","uid":"<uid>","url":"http://host.containers.internal:9090","access":"proxy","isDefault":true}'
+```
+
+Tested: uid unchanged, health OK, and a query through Grafana returned all three targets (`node`, `prometheus`, `smartctl`) as up. My real server has
+two dashboards, which should be checked by eye after the change; I did not open them.
+
+### Prometheus: why it stays on the host network
+
+From a container on its own network, `host.containers.internal` reaches host services listening on **all** interfaces (node-exporter on 9100 and
+Prometheus on 9090 both answered) but **not** services bound to the host's loopback. The SMART exporter is bound to `127.0.0.1:9633` on purpose,
+so a Prometheus on its own network gets `connection refused`.
+
+The alternatives, none of which I took:
+
+- Widen the exporter to all interfaces: puts SMART metrics on the LAN, which trades one exposure for another.
+- Give Prometheus pasta's loopback mapping: works in principle, but I did not test it and it complicates the units.
+
+Prometheus's host network is therefore **kept deliberately**, with a comment in the unit saying why.
+
+## How to audit your own
+
+```bash
+podman inspect --format '{{.Name}} {{.HostConfig.NetworkMode}}' $(podman ps -q)   # rootless containers
+sudo podman ps --format '{{.Names}}'                                                # root-level ones, separately
+grep -l '^Network=host' quadlet/*.container                                        # which units ask for it
+ss -tulnp | grep -E ':(<port>)'                                                     # who actually holds a port
+```
+
+A rootless container on its own network shows its published ports held by `pasta` in `ss -tulnp`, not by the application.
+
+## Rules this audit produced
+
+- `Network=host` needs a written reason in the unit.
+- A container on its own network reaches the host at `host.containers.internal`, never at `localhost`, and never at a loopback-only service.
+- Moving a container off the host network breaks every setting that says `localhost`: check data sources, URLs and health checks.
+
+See also [Podman and Quadlet](Podman-and-Quadlet) and [Monitoring](Monitoring).
