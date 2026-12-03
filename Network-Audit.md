@@ -36,7 +36,7 @@ Moved to its own network with `PublishPort=8096:8096` and `PublishPort=7359:7359
 | Web UI and `/health` from another machine | 200 |
 | Discovery, sent directly to the server | Correct JSON reply (address, id, name) |
 | **Discovery, sent as a real LAN broadcast** | Correct reply: apps will still find it |
-| Client address seen inside the container | The real LAN address (`192.168.1.115`), so Jellyfin still tells local from remote clients correctly |
+| Client address seen inside the container | The real LAN address (for example `192.168.1.50`, the address of the computer you browse from), so Jellyfin still tells local from remote clients correctly |
 | Outage while it restarted | About 5 seconds |
 
 Not exercised: DLNA (not used here), and hardware transcoding (a VM has no GPU, and the device mapping doesn't depend on the network mode).
