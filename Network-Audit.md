@@ -56,13 +56,13 @@ curl -u admin:<password> -H 'Content-Type: application/json' -X PUT \
 ```
 
 Tested: uid unchanged, health OK, and a query through Grafana returned all three targets (`node`, `prometheus`, `smartctl`) as up. My real server has
-two dashboards, which should be checked by eye after the change; I did not open them.
+two dashboards. They were not opened right after the change, but later the same day Grafana was viewed in a browser, and every panel of the new Performance dashboard showed live data through this data source.
 
 ### 🖥️ On the real server
 
 Same result as the VM, plus things the VM couldn't show: the Intel GPU is still inside the Jellyfin container (`vainfo` lists the iHD driver and a hardware H.264
 encode ran at about 21x real time), Prometheus reports the real SMART exporter as up, and both existing dashboards were still listed after the data source
-was repointed. Discovery was confirmed by sending to the server's own address; a LAN broadcast also reaches any other Jellyfin, such as the test VM.
+was repointed (and later worked in a browser). Discovery was confirmed by sending to the server's own address; a LAN broadcast also reaches any other Jellyfin, such as the test VM.
 
 ### 🪤 One quirk: `localhost` on the server itself
 

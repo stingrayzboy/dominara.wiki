@@ -78,14 +78,27 @@ systemctl --user daemon-reload && systemctl --user restart <the units>
 ```
 
 Note that an old Grafana unit expects the host network, so the data source would need pointing back to `localhost:9090` too.
-The 511 MB copy of Jellyfin's and Grafana's config in `~/homeserver/predeploy-<time>` can be deleted once you are happy.
+The 511 MB copy of Jellyfin's and Grafana's config in `~/homeserver/predeploy-<time>` was deleted later the same day (see below).
+
+## 🔁 Later the same day: three small deploys
+
+After the second clean-install run, three more changes went to the real server with `deploy.sh --apply` (each saves the old units first):
+
+| Change | Effect | Result |
+| --- | --- | --- |
+| Machine-learning start timeout 300 s to 900 s | Only that unit restarted (about 1 s) | Healthy |
+| Jellyfin address drop-in now `http://192.168.1.111:8096` | Jellyfin restarted. LAN discovery returned the address with the port | Healthy |
+| node-exporter mounts a `textfile` folder, plus a 15-second GPU-metrics timer installed first | node-exporter, Prometheus and Grafana restarted together because of `Requires=` (a few seconds of monitoring only) | Healthy. Under a hardware encode the GPU read 99.7% busy |
+
+I deleted the 511 MB `predeploy-<time>` copy. A plain `rm` failed on container-owned files, so it needed `podman unshare rm -rf`. A key-based SSH login
+replaced password logins for this work. The SMART exporter's `RestartSec=5` is **not** applied: it is a root-level unit and needs sudo.
 
 ## 📌 Still open
 
 - No backup is running. The irreplaceable files are copies of originals elsewhere.
 - Jellyfin's weekly auto-update is configured but its timer is **not enabled** and the rollback is untested.
 - A real transcode from a client has not been tried; neither has a real power cut on the physical SSD.
-- The SSH password for this server is the same as Grafana's and appeared in session logs: change it.
+- The SSH password for this server is the same as Grafana's and appeared in session logs: change it (key login now works, so passwords can be turned off).
 - The test VM's Jellyfin also answers LAN discovery, so Jellyfin apps may list two servers ("homelab" and "homeserver") while the VM runs.
 
 See the [Roadmap](Roadmap).

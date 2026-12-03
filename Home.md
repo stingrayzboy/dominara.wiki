@@ -28,7 +28,7 @@ what was actually tested.
 
 > [!NOTE]
 > **Honest status, 3 December 2026.** Everything above runs on my real server, and I have followed this guide **from a blank install on a VM** (twice: the second time by
-> an agent that had only the README). There is **no backup running** because nothing irreplaceable is on the server yet. Every page says what was *verified* and what was not.
+> an agent that had only the README). There is **no backup running** because nothing irreplaceable is on the server yet, and **nothing alerts you** when a number turns red. One Grafana page now shows CPU, memory, GPU, disk, network and temperatures. Every page says what was *verified* and what was not.
 
 ## 🧩 How it fits together
 

@@ -10,7 +10,6 @@ What is missing, honestly, in rough order of importance.
 | | Item | Why |
 | :-: | --- | --- |
 | [ ] | **A backup of anything that matters** | Nothing irreplaceable is on the server today (`Shared` and `homevideos` are copies of originals kept on another computer, and Immich and Nextcloud hold only trial data). That changes the day I start using them for real. The procedure is tested on a VM: see [Backups](Backups). |
-| [ ] | **Fresh-agent clean-install test (in progress)** | A second clean VM install, followed literally by an agent that has only the README and `AGENTS.md`, to prove the published instructions work from scratch. Results will be added to the [report](Clean-Install-Test-Report). |
 | [ ] | **Test the AMD and NVIDIA paths** | The [Hardware Acceleration](Hardware-Acceleration) guide covers them from upstream documentation, but I have no such GPU on a Linux machine. Only Intel is verified. |
 | [ ] | **Change the SSH password** | It is the same as Grafana's and appeared in session logs. |
 | [ ] | **Alerts** (ntfy or Telegram) | SMART and container data is collected, and Prometheus now reports the real SMART exporter as up, but nothing tells me when something fails. |
@@ -19,14 +18,21 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **Test Jellyfin's weekly auto-update and its rollback** | The label is in the unit; the timer is not enabled and nothing has ever run it. |
 | [ ] | **Test the real features** | I have not used Immich or Nextcloud for anything beyond the trial data, or played a video in Jellyfin as part of these tests. |
 | [ ] | **UPS** with a clean shutdown | The VM survived a hard reset with no lost commits, but a virtual disk is not my consumer SSD. |
-| [ ] | **Delete the 511 MB safety copy** | `~/homeserver/predeploy-<time>`, once I'm happy with the deploy. |
 | [ ] | **Stop the test VM when idle** | Its Jellyfin answers LAN discovery, so apps may list two servers. |
+| [ ] | **Re-run a clean install with the second run's fixes** | Sixteen findings were fixed in the repo and deployed to my server, but nobody has repeated the whole install from scratch with them. |
+| [ ] | **Container and endpoint monitoring** | The [Performance dashboard](Monitoring) lists it as not visible: no per-container CPU or memory, no check that Jellyfin, Immich and Nextcloud answer web requests. |
+| [ ] | **Watch two SSD counters** | 148 unexpected power losses and 33 cable (CRC) errors, both lifetime counts. Only a number that grows matters. |
+| [ ] | **Pin the SMART exporter, and give the real server's copy `RestartSec=5`** | It runs on `:latest`. Its unit is a root-level file, so the change needs sudo on the server. |
+| [ ] | **Grafana dashboards as files** | The Performance dashboard's JSON and generator are in git, but Grafana still holds it in its database, so a rebuild means importing it by hand. |
 | [ ] | **Second disk**, data apart from the OS | Also makes a local backup easy. |
 | [ ] | **SSH keys only** | Passwords are still accepted. |
-| [ ] | **Pin the SMART exporter** | It runs on `:latest`. |
-| [ ] | **Grafana dashboards as files** | They live in a database, not in git. |
 | [ ] | **HTTPS** through Tailscale | The apps are plain HTTP on the LAN. |
 | [ ] | **Nextcloud background jobs** via cron | Still on the default. |
+| [x] | **Fresh-agent clean-install test** | An agent with only the README and `AGENTS.md` built a second fresh VM. Three criteria were partial and sixteen findings came out; all fixed. See the [report](Clean-Install-Test-Report). |
+| [x] | **Intel GPU metrics** | A no-root script feeds node-exporter. Verified on the real server: about 0% busy at idle, 99.7% during a hardware encode. See [Monitoring](Monitoring). |
+| [x] | **One unified Performance dashboard** | Task-Manager-style page with 48 panels, every query checked against live data. The GPU and SSD dashboards were retired; Node Exporter Full stays for deep dives. |
+| [x] | **Second-run fixes deployed to my server** | Machine-learning timeout 900 s, Jellyfin address with `:8096`, node-exporter textfile mount. See the [deploy log](Real-Server-Deploy-Log). |
+| [x] | **Delete the 511 MB safety copy** | Done 3 December, with `podman unshare rm` because container-owned files can't be removed by a normal user. |
 | [x] | **Half-disk installer layout documented** | The installer left half the disk unallocated on two fresh installs. The installer fix, the tested `lvextend` fallback and a `sudo vgs` check are in the README, `AGENTS.md` and [Installing Ubuntu Server](Installing-Ubuntu-Server). |
 | [x] | **Hardware acceleration guide** | Intel, AMD, NVIDIA, ARM and no-GPU options, per-vendor drop-ins and an easily-missed list. See [Hardware Acceleration](Hardware-Acceleration). |
 | [x] | **A check after every README step** | Each step ends with what you should see, taken from outputs I observed. |
