@@ -39,6 +39,9 @@ Run the two `podman unshare chown` lines in [Base Setup](Base-Setup), or Prometh
 
 ## 🖥️ The Performance dashboard (like Task Manager)
 
+> [!NOTE]
+> **Two dashboards, on purpose.** *Home Server – Performance* is the home page: everything at a glance. *Node Exporter Full* (Grafana dashboard 1860) stays for deep dives, and the Performance page links to it. The old hand-built SSD dashboard (copy kept in the repo under `monitoring/grafana/dashboards/retired/`) and the GPU dashboard were retired, because every panel moved into Performance.
+
 ![The Home Server Performance dashboard](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/performance-dashboard.png)
 
 One page, top to bottom: six **tiles** (CPU, memory, GPU, disk, network, hottest core), a **status strip** (uptime, load per core, free space,
@@ -64,7 +67,7 @@ exposes under `/sys/class/drm`: how long the GPU has been **asleep** (`rc6_resid
 that node-exporter's textfile collector serves, so there is no extra container and no root. Busy % is computed in the dashboard:
 `100 * (1 - rate(homeserver_gpu_rc6_seconds_total[1m]))`, clamped to 0 to 100.
 
-- **Dashboard:** `monitoring/grafana/dashboards/gpu.json` ("Home Server – GPU": busy gauge, busy over time, clock, CPU temperature for comparison).
+- **Dashboard:** the GPU section of the Performance dashboard above (busy against CPU, clock, busy gauge). The separate GPU dashboard was retired.
 - **How to read it:** a stream is playing and busy stays near 0%? Jellyfin is using the CPU, so hardware transcoding is off.
 - **Limit:** it shows *that* the GPU works, not *which* engine (video, render). Per-engine needs `intel_gpu_top` with `CAP_PERFMON`: not built.
 - **AMD and NVIDIA:** the script writes nothing there. Upstream options are node-exporter's amdgpu collectors and NVIDIA's `dcgm-exporter`: untested.
