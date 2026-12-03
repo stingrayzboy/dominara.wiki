@@ -73,7 +73,7 @@ save("journey.svg", svg(1280, 250, "\n".join(body), "The seven steps from instal
 # ---------------------------------------------------------------- status board
 tiles = [("🎬", "Jellyfin", "Running", "green", "GPU encode verified"), ("📸", "Immich", "Running", "green", "trial data only"),
          ("☁️", "Nextcloud", "Running", "green", "trial data only"), ("📁", "Samba", "Running", "green", "5 shares"),
-         ("📈", "Prometheus", "Running", "green", "3 targets, 30 d kept"), ("📊", "Grafana", "Running", "green", "unified page + deep dive"),
+         ("📈", "Prometheus", "Running", "green", "5 targets, 30 d kept"), ("📊", "Grafana", "Running", "green", "metrics + logs, 2 dashboards"),
          ("💽", "Disk health", "Collecting", "amber", "SMART + GPU shown, no alerts"), ("🌍", "Tailscale", "Connected", "green", "no router ports open"),
          ("🛟", "Backups", "Not running", "red", "nothing irreplaceable yet")]
 body = [box(0, 0, 1280, 470, PAPER, LINE, 18), t(40, 50, "Where things stand", 28, 800), t(1240, 50, "3 December 2026", 16, 400, MUTED, "end")]

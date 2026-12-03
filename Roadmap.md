@@ -21,6 +21,9 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **Stop the test VM when idle** | Its Jellyfin answers LAN discovery, so apps may list two servers. |
 | [ ] | **Re-run a clean install with the second run's fixes** | Sixteen findings were fixed in the repo and deployed to my server, but nobody has repeated the whole install from scratch with them. |
 | [ ] | **Container and endpoint monitoring** | The [Performance dashboard](Monitoring) lists it as not visible: no per-container CPU or memory, no check that Jellyfin, Immich and Nextcloud answer web requests. |
+| [ ] | **Alerts for the new log counters** | Failed SSH logins, kernel trouble and restart loops are counted on the Logs dashboard, but nothing notifies you. |
+| [ ] | **Traces (only if something can emit them)** | Nothing in this stack produces traces today. See [Monitoring](Monitoring). |
+| [ ] | **The SMART exporter's once-a-minute warning** | `smartctl` exit status 4 on every read. Harmless so far, but noise in the Logs dashboard. |
 | [ ] | **Check the CPU's cooling** | It reaches about 95 °C under moderate load. Dust, thermal paste or a BIOS fan setting are the suspects; cause unknown. The new throttling panels show whether it ever costs speed. |
 | [ ] | **Watch two SSD counters** | 148 unexpected power losses and 33 cable (CRC) errors, both lifetime counts. Only a number that grows matters. |
 | [ ] | **Pin the SMART exporter, and give the real server's copy `RestartSec=5`** | It runs on `:latest`. Its unit is a root-level file, so the change needs sudo on the server. |
@@ -31,6 +34,8 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **Nextcloud background jobs** via cron | Still on the default. |
 | [x] | **Fresh-agent clean-install test** | An agent with only the README and `AGENTS.md` built a second fresh VM. Three criteria were partial and sixteen findings came out; all fixed. See the [report](Clean-Install-Test-Report). |
 | [x] | **Intel GPU metrics** | A no-root script feeds node-exporter. Verified on the real server: about 0% busy at idle, 99.7% during a hardware encode. See [Monitoring](Monitoring). |
+| [x] | **Logs: Loki, Alloy and a Logs dashboard** | Every container's output plus ssh, kernel and systemd, searchable for 30 days at about 160 MB of memory in total. Its first hour found three sources of noise or errors, all fixed. See [Monitoring](Monitoring). |
+| [x] | **Healthcheck noise removed** | The node-exporter healthcheck (30,000 log lines an hour), duplicate filesystem series, and the Postgres `role "root"` FATAL every 30 s. |
 | [x] | **CPU thermal-throttle counters** | Exported by the same script, with temperature colours matched to the chip's limits (high 94 °C, critical 100 °C) and three throttling panels. Confirmed under a 2-minute all-core load: 1,479 events counted. |
 | [x] | **One unified Performance dashboard** | Task-Manager-style page with 51 panels, every query checked against live data. The GPU and SSD dashboards were retired; Node Exporter Full stays for deep dives. |
 | [x] | **Second-run fixes deployed to my server** | Machine-learning timeout 900 s, Jellyfin address with `:8096`, node-exporter textfile mount. See the [deploy log](Real-Server-Deploy-Log). |

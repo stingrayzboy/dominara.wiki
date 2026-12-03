@@ -22,6 +22,7 @@ need that. Most don't. This page records which is which, with the evidence.
 | Prometheus | host | `*:9090` | **Needed, for now.** It scrapes the SMART exporter on `127.0.0.1:9633`. |
 | Grafana | host | `*:3000` | **Not needed.** One web port. |
 | Jellyfin | host | `0.0.0.0:8096`, `udp 0.0.0.0:7359` | **Not needed.** See below. |
+| Loki and Alloy | own `monitoring` network | Loki and Alloy answer only on `127.0.0.1` (for Prometheus's scrape); Grafana reaches Loki by name over the private network | **Fine.** Grafana moved onto that network too |
 | The other seven | own networks | only their published ports | Already fine |
 
 ### 🎬 Jellyfin: what did the host network buy?
