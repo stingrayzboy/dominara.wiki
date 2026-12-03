@@ -1,0 +1,29 @@
+**Home server**
+
+- [Home](Home)
+
+**Build it**
+- [Hardware and Buying Guide](Hardware-and-Buying-Guide)
+- [Installing Ubuntu Server](Installing-Ubuntu-Server)
+- [Base Setup](Base-Setup)
+- [Podman and Quadlet](Podman-and-Quadlet)
+
+**Services**
+- [Jellyfin](Jellyfin)
+- [Immich](Immich)
+- [Nextcloud](Nextcloud)
+- [Samba Shares](Samba-Shares)
+- [Monitoring](Monitoring)
+- [Remote Access with Tailscale](Remote-Access-with-Tailscale)
+
+**Run it**
+- [Backups](Backups)
+- [Updating and Rollback](Updating-and-Rollback)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+
+**More**
+- [Using AI Agents](Using-AI-Agents)
+- [Roadmap](Roadmap)
+- [Glossary](Glossary)
+- [Repository](https://github.com/stingrayzboy/homeserver)

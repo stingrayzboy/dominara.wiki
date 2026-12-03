@@ -1,1 +1,32 @@
-Welcome to the homeserver wiki!
+![Home Server](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/banner.svg)
+
+# Home server wiki
+
+Keep your **movies, photos and files on hardware you own**, and reach them from any device. This
+wiki goes deeper than the [README](https://github.com/stingrayzboy/homeserver#readme): why each
+choice was made, how each service works, and what to do when something breaks.
+
+> **Honest status (3 December 2026).** The services run on my server today. There is **no backup yet**
+> and I have **not rebuilt the server from this repo on a clean machine**. Pages say what I verified
+> and what I did not.
+
+![How it fits together](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/architecture.svg)
+
+## Start here
+
+| If you want to... | Read |
+| --- | --- |
+| Pick the hardware | [Hardware and Buying Guide](Hardware-and-Buying-Guide) |
+| Install the operating system | [Installing Ubuntu Server](Installing-Ubuntu-Server) |
+| Prepare the machine | [Base Setup](Base-Setup) |
+| Understand how the services are run | [Podman and Quadlet](Podman-and-Quadlet) |
+| Set up a service | [Jellyfin](Jellyfin) · [Immich](Immich) · [Nextcloud](Nextcloud) · [Samba Shares](Samba-Shares) |
+| Watch the server's health | [Monitoring](Monitoring) |
+| Reach it away from home | [Remote Access with Tailscale](Remote-Access-with-Tailscale) |
+| Not lose your data | [Backups](Backups) |
+| Update safely | [Updating and Rollback](Updating-and-Rollback) |
+| Fix a problem | [Troubleshooting](Troubleshooting) · [FAQ](FAQ) |
+| Let an AI agent help | [Using AI Agents](Using-AI-Agents) |
+| See what is missing | [Roadmap](Roadmap) |
+
+New words? See the [Glossary](Glossary).
