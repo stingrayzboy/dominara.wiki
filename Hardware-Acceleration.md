@@ -48,6 +48,11 @@ Hardware transcoding is the feature most likely to look finished while doing not
 
 Cheapest reliable choice when buying: a machine with an **Intel CPU that has integrated graphics**. (The Ryzen 5800X is a good CPU with *no* integrated graphics.)
 
+## 📈 Watching the GPU
+
+Intel load shows up in Grafana with no extra container: see [Monitoring](Monitoring). It is the quickest way to prove hardware transcoding is on
+(busy jumps while a stream plays) or off (busy stays near 0% and the CPU temperature climbs).
+
 ## 🪤 Easily missed
 
 - The integrated GPU is **disabled in the BIOS** when a graphics card is installed (common on desktop boards).
