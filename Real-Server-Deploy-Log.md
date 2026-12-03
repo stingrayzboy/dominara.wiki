@@ -91,7 +91,7 @@ After the second clean-install run, three more changes went to the real server w
 | node-exporter mounts a `textfile` folder, plus a 15-second GPU-metrics timer installed first | node-exporter, Prometheus and Grafana restarted together because of `Requires=` (a few seconds of monitoring only) | Healthy. Under a hardware encode the GPU read 99.7% busy |
 
 I deleted the 511 MB `predeploy-<time>` copy. A plain `rm` failed on container-owned files, so it needed `podman unshare rm -rf`. A key-based SSH login
-replaced password logins for this work. The SMART exporter's `RestartSec=5` is **not** applied: it is a root-level unit and needs sudo.
+replaced password logins for this work. The SMART exporter's `RestartSec=5` is a root-level change that needs sudo, so it was left for the owner to apply; a later drift check found it in place.
 
 ## 📌 Still open
 

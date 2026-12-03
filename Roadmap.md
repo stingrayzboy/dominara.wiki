@@ -26,7 +26,7 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **The SMART exporter's once-a-minute warning** | `smartctl` exit status 4 on every read. Harmless so far, but noise in the Logs dashboard. |
 | [ ] | **Check the CPU's cooling** | It reaches about 95 °C under moderate load. Dust, thermal paste or a BIOS fan setting are the suspects; cause unknown. The new throttling panels show whether it ever costs speed. |
 | [ ] | **Watch two SSD counters** | 148 unexpected power losses and 33 cable (CRC) errors, both lifetime counts. Only a number that grows matters. |
-| [ ] | **Pin the SMART exporter, and give the real server's copy `RestartSec=5`** | It runs on `:latest`. Its unit is a root-level file, so the change needs sudo on the server. |
+| [ ] | **Pin the SMART exporter** | It runs on `:latest`. Its unit is a root-level file, so changing it needs sudo on the server. (`RestartSec=5` is already applied there: the drift check on 3 December found it in place.) |
 | [ ] | **Grafana dashboards as files** | The Performance dashboard's JSON and generator are in git, but Grafana still holds it in its database, so a rebuild means importing it by hand. |
 | [ ] | **Second disk**, data apart from the OS | Also makes a local backup easy. |
 | [ ] | **SSH keys only** | Passwords are still accepted. |
