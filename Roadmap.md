@@ -50,5 +50,6 @@ What is missing, honestly, in rough order of importance.
 | [x] | **Crash and power-loss recovery** | Hard reset mid-write: no acknowledged commit lost, automatic recovery, 11 of 11 healthy in 166 s (on a VM). |
 | [x] | **Rollback rehearsed** | 33 s back, 32 s forward. |
 | [x] | **A drift check that works** | `drift.sh` reports differences, masks secrets and exits non-zero (after I fixed it twice). |
+| [x] | **Drift check covers more than the units** | Hand-copied files, running images and pending restarts, secret files, the root-level SMART unit and the Grafana dashboards. See [Updating and Rollback](Updating-and-Rollback). |
 | [x] | Services running: Jellyfin, Immich, Nextcloud, Samba | Verified up on the real server on 3 December. |
 | [x] | Repo with units, scripts, runbook and agent guide | Public on GitHub. |
