@@ -21,6 +21,7 @@ choice was made, how each service works, and what to do when something breaks.
 | Prepare the machine | [Base Setup](Base-Setup) |
 | Understand why Podman and Quadlet, not Docker Compose | [Why Podman and Quadlet](Why-Podman-and-Quadlet) |
 | Understand how the services are run | [Podman and Quadlet](Podman-and-Quadlet) |
+| Know Docker and want the Podman equivalents | [Docker to Podman Commands](Docker-to-Podman-Commands) |
 | Set up a service | [Jellyfin](Jellyfin) · [Immich](Immich) · [Nextcloud](Nextcloud) · [Samba Shares](Samba-Shares) |
 | Watch the server's health | [Monitoring](Monitoring) |
 | Reach it away from home | [Remote Access with Tailscale](Remote-Access-with-Tailscale) |

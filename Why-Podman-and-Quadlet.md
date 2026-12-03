@@ -174,4 +174,4 @@ ordering, health-gated updates and per-service units.
 3. Do you want safe automatic image updates with rollback? **Yes: Quadlet.**
 4. Do you need it on a Mac or Windows PC too? **Yes: Compose, and perhaps Quadlet on the server only.**
 
-Next: [Podman and Quadlet](Podman-and-Quadlet) for the day-to-day commands.
+Next: [Podman and Quadlet](Podman-and-Quadlet) for the day-to-day commands, or [Docker to Podman Commands](Docker-to-Podman-Commands) if you know Docker.
