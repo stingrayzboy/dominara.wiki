@@ -14,8 +14,15 @@ A media server for your own movies, TV and music, with apps for phones, TVs and 
 | Port | 8096 (host network) |
 | Media | `~/homeserver/media/{movies,tv,music,homevideos}` |
 | Config and cache | `~/homeserver/jellyfin/{config,cache}` |
-| GPU | `/dev/dri/renderD128` passed in for Intel Quick Sync |
+| GPU | Not in the tracked unit. If you have an Intel GPU, add `/dev/dri/renderD128` through a drop-in (below) |
 | Updates | The repo floats Jellyfin on the `12.4` tag and updates it weekly, rolling back if the new image is not healthy. Not yet applied to my live server. |
+
+## Machine-specific settings (a drop-in)
+
+The server's address and the GPU are set in `~/.config/containers/systemd/jellyfin.container.d/10-local.conf`, copied from
+`host/quadlet-overrides.example/` in the repo. `scripts/deploy.sh` never touches it. Delete the two GPU lines if
+`ls /dev/dri` shows no `renderD128`, or Jellyfin won't start. Drop-ins add to list settings, so never repeat a line that is in
+the base unit. Tested on a VM with no GPU: Jellyfin starts and answers.
 
 ## First run
 

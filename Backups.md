@@ -1,14 +1,15 @@
 # Backups
 
-> **Status: not implemented.** Everything lives on one SSD. If it fails, the photos, files and
-> databases are gone. This page is a plan, and nothing here has been run on my server.
+> **Status: no backup is running on my real server yet.** Everything lives on one SSD. If it fails, the photos, files and
+> databases are gone. The procedure below **was run on a clean test VM, including a restore** ([report](Clean-Install-Test-Report)),
+> but I have not set it up on my own server.
 
 ## What is irreplaceable
 
 | What | Where | Back up? |
 | --- | --- | --- |
 | Photos | `~/homeserver/data/photos` | **Yes** |
-| Nextcloud files | `~/homeserver/data/nextcloud` | **Yes** |
+| Nextcloud files | `~/homeserver/data/nextcloud` (67 MB on my server) | **Yes** |
 | Databases | `~/homeserver/appdata/{immich,nextcloud}/postgres` | **Yes**, as dumps |
 | Secrets | `~/homeserver/appdata/**/*.env` | **Yes**, in a password manager |
 | Home videos | `~/homeserver/media/homevideos` | **Yes** |
@@ -23,25 +24,62 @@ Three copies of your data, on two kinds of storage, with one copy offsite.
 2. A nightly copy to an **external USB drive**.
 3. A copy **offsite**: Backblaze B2, or another machine on your Tailscale network.
 
-## A plan, using restic (untested here)
+## The procedure (run and restored on a test VM)
 
 ```bash
-restic init --repo /mnt/backup/restic            # once
-restic backup --repo /mnt/backup/restic ~/homeserver/data ~/homeserver/appdata
-restic forget --repo /mnt/backup/restic --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
-restic restore latest --repo /mnt/backup/restic --target /tmp/restore-test
+sudo apt install restic
+export RESTIC_REPOSITORY=/mnt/backup/restic RESTIC_PASSWORD_FILE=~/.restic-pw   # chmod 600 the passphrase file
+restic init                                                                       # once
+
+mkdir -p ~/backup-dumps                                                           # 1. dump the databases first
+podman exec immich-database pg_dump -U immich -d immich | gzip > ~/backup-dumps/immich.sql.gz
+podman exec nextcloud-database pg_dump -U nextcloud -d nextcloud | gzip > ~/backup-dumps/nextcloud.sql.gz
+
+podman unshare restic backup --exclude '**/appdata/*/postgres' \
+  ~/homeserver/data ~/homeserver/appdata ~/backup-dumps                           # 2. back up, under podman unshare
+
+restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune            # 3. keep a sensible history
+restic check
 ```
 
-Databases: copying a running Postgres folder can produce a broken backup. Use Immich's own dumps
-(in `data/photos/backups`) and add a `pg_dump` of the Nextcloud database before the file copy.
-Run it nightly from a systemd timer, and alert if the last success is more than a day old.
+### Run restic under `podman unshare`
+
+Files that Nextcloud and the databases own show up on the host under IDs your own user can't read. Run as a normal
+user, restic prints one warning (`at least one source file could not be read`) and **leaves them out of the snapshot**.
+I watched it skip the whole Nextcloud data folder. `podman unshare restic ...` runs as the container's root and sees everything.
+Treat that warning as a failed backup, not a success.
+
+The same permission problem fooled my own size check: `du` printed 4 KB for the Nextcloud folder (it couldn't open it).
+Measured with `podman unshare du -sh`, it is 67 MB.
+
+### Never copy a running Postgres folder
+
+That is why the databases are dumped first and the live `postgres` folders are excluded. Immich also writes its own nightly
+dump into `data/photos/backups`, but that is on the same disk, so it is not a backup by itself.
+
+### What the restore test showed
+
+| Check | Result |
+| --- | --- |
+| Restore the latest snapshot to a scratch folder with `podman unshare restic restore` | 107 of 107 test files matched their checksums |
+| File ownership | Preserved (`33:33` for Nextcloud files) |
+| `restic check` | No errors |
+| Load `immich.sql.gz` into a scratch Postgres container using **the same Immich image** | 86 of 86 tables and 205 of 205 test rows. A plain `postgres` image won't do: Immich needs its vector extensions |
+| A second backup with nothing changed | Seconds, and the repository grew by almost nothing |
+
+### Still to do
+
+- A systemd timer that runs this nightly, and an alert when the last success is more than a day old.
+- The second and third copies: an offsite one (Backblaze B2, or a machine on your Tailscale network).
+- Run it for real on my server.
 
 ## Restore drills
 
 A backup you have never restored is a guess.
 
-- [ ] Restore one photo folder to a temporary place and open a file.
-- [ ] Restore the Immich database dump into a test container.
+- [x] Restore a folder of files to a temporary place and compare checksums (done on a test VM).
+- [x] Restore the Immich database dump into a test container (done on a test VM).
+- [ ] Do both again from my real server's backup.
 - [ ] Note how long it took: ______
 
 See the [Roadmap](Roadmap).

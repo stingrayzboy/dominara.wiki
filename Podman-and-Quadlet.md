@@ -76,7 +76,23 @@ Nothing is installed or restarted. Use `grep -a` because the output contains byt
 
 ## Healthchecks
 
-Every unit in the repo has a `HealthCmd`, and I ran each command with `podman exec` against the
-running containers first. Test yours the same way, because not every image has `curl` or `wget`.
+Every unit has a `HealthCmd`. **`podman exec` is not enough to test one.** `exec` skips the shell step Quadlet adds, so a
+command with nested quotes passes under `exec` and then fails as a real healthcheck (`Unterminated quoted string`). That
+happened to the machine-learning container. Prefer commands with no quoting (the Immich ML image ships its own checker,
+`python3 /usr/src/healthcheck.py`), and after deploying check `podman inspect <name> --format '{{.State.Health.Status}}'`.
+
+## Restarts: always set `RestartSec`
+
+With `Restart=always` and no delay, a container that crashes at start is retried instantly, hits systemd's start limit
+within seconds, and the unit **stays dead** (`Start request repeated too quickly`). Every unit here has `RestartSec=5`.
+Tested: with Prometheus deliberately broken it retried about every 5 seconds for over a minute, and when I repaired it, it
+recovered by itself in 5 seconds.
+
+## Machine-specific settings: drop-ins
+
+Put things that differ per machine (Jellyfin's GPU device and public address) in a drop-in folder next to the unit:
+`~/.config/containers/systemd/jellyfin.container.d/10-local.conf`. `scripts/deploy.sh` never touches `*.d` folders.
+**Drop-ins add to list settings** (`AddDevice`, `GroupAdd`, `Volume`), they don't replace them, so never repeat a line from
+the base unit. A repeated `GroupAdd=keep-groups` makes Podman refuse to start the container.
 
 Next: pick a service: [Jellyfin](Jellyfin), [Immich](Immich), [Nextcloud](Nextcloud).

@@ -16,7 +16,8 @@ A self-hosted photo and video library with automatic phone backup, search and fa
 | `immich-database` | Postgres with the vector extensions Immich needs |
 | `immich-redis` | Valkey, a cache |
 
-They share the `immich` network. Photos live in `~/homeserver/data/photos`, the database in
+`immich-server` pulls in its database and cache, but **not** `immich-machine-learning`: start that one by name, or Immich
+runs with no smart search or face recognition and shows no error. (After a reboot all units start by themselves.) They share the `immich` network. Photos live in `~/homeserver/data/photos`, the database in
 `~/homeserver/appdata/immich/postgres`.
 
 ## Secrets

@@ -6,11 +6,12 @@
 
 ## 1. Update and install
 
+Security updates (`unattended-upgrades`) are already on in a default Ubuntu Server install, so there is nothing to configure.
+
 ```bash
 sudo apt update && sudo apt full-upgrade -y
 sudo apt install -y unattended-upgrades podman samba smbclient smartmontools rsync ffmpeg \
   intel-media-va-driver intel-gpu-tools
-sudo dpkg-reconfigure -plow unattended-upgrades
 ```
 
 | Package | Used for |
@@ -47,6 +48,13 @@ mkdir -p ~/homeserver/{data/photos,data/nextcloud,media/{movies,tv,music,homevid
          ~/homeserver/appdata/{immich/postgres,immich/model-cache,nextcloud/postgres,nextcloud/html,grafana} \
          ~/homeserver/jellyfin/{config,cache} \
          ~/homelab/monitoring/{grafana,prometheus/data}
+
+# Prometheus (user 65534) and Grafana (user 472) can't write to a folder you just created: it belongs
+# to "container root". Without these two lines Prometheus crashes at start.
+podman unshare chown -R 65534:65534 ~/homelab/monitoring/prometheus/data
+podman unshare chown -R 472:0 ~/homelab/monitoring/grafana
 ```
+
+Found by the [clean-install test](Clean-Install-Test-Report): my server only worked because this had been done by hand.
 
 Next: [Podman and Quadlet](Podman-and-Quadlet).

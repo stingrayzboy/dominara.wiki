@@ -17,8 +17,7 @@ A USB stick (8 GB or more), another computer, and the mini PC plugged into Ether
    - Choose the **minimal** Ubuntu Server install.
    - Tick **Install OpenSSH server**.
    - Set the hostname (mine is `homeserver`) and create your user.
-   - **Storage:** the guided LVM layout works. Tip: it gives the whole disk to the root volume, which
-     leaves no free space for LVM snapshots. Make the root volume smaller than the disk if you want them.
+   - **Storage:** the guided LVM layout works, **but check how much of the disk it used.** My HP got the whole disk; a fresh 60 GB VM got 30 GB. After install run `sudo vgs`. If it shows free space, grow the volume while running: `sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv` (tested: 30 GB to 60 GB, no downtime).
 5. **Reboot**, remove the stick, and log in from your other computer: `ssh <user>@<server-ip>`.
 
 ## Right after

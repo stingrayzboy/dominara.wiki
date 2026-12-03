@@ -58,8 +58,9 @@ daemon stops, though it has a `live-restore` option to change that.)
 
 These are things this repo does that depend on Quadlet.
 
-> Items 2 and 3 are **configured in the repo but not yet applied to my running server**, which still runs
-> the older units. The dry run proves they are valid, not that they have run in production here.
+> Healthchecks and the "wait until healthy" restart have **run on a clean test VM** ([report](Clean-Install-Test-Report)). The
+> weekly auto-update and its rollback have **not been exercised anywhere**, and none of this is applied to my own running
+> server yet, which still runs the older units.
 
 1. **It comes back by itself.** After a power cut, systemd starts each unit in order, with long
    `TimeoutStartSec` values for first image pulls. No daemon has to come up first.

@@ -26,6 +26,7 @@
 
 **More**
 - [Using AI Agents](Using-AI-Agents)
+- [Clean-Install Test Report](Clean-Install-Test-Report)
 - [Roadmap](Roadmap)
 - [Glossary](Glossary)
 - [Repository](https://github.com/stingrayzboy/homeserver)

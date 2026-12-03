@@ -21,6 +21,12 @@ The sample `smartd` config runs a short test daily at 02:00 and a long test on S
 and warns on temperature. It mails `root`, which goes nowhere without a mail setup. So the tests run,
 but you are not told.
 
+## Folder ownership (the step people miss)
+
+Prometheus runs as user 65534 and Grafana as 472 inside their containers, and neither can write to a folder you just created.
+Run the two `podman unshare chown` lines in [Base Setup](Base-Setup), or Prometheus crashes with
+`Unable to create mmap-ed active query log` and Grafana goes down with it.
+
 ## Set up Grafana
 
 1. Open `http://<server-ip>:3000`.

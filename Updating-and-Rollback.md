@@ -8,7 +8,7 @@
 | What | How |
 | --- | --- |
 | Ubuntu security updates | `unattended-upgrades` (verified enabled) |
-| Jellyfin | Weekly (Sunday, about 04:00) on the `12.4` tag. It only counts as updated once healthy, otherwise it rolls back. |
+| Jellyfin | Weekly (Sunday, about 04:00) on the `12.4` tag. It is meant to count as updated only once healthy, otherwise roll back. **Configured but never run:** the timer and the rollback are untested. |
 
 ## What you update on purpose
 
@@ -27,8 +27,22 @@
    [Podman and Quadlet](Podman-and-Quadlet).
 5. Commit, deploy (`scripts/deploy.sh`, then `--apply`), and watch `podman ps` until it is healthy.
 
+## What `scripts/deploy.sh --apply` does
+
+Run on your own computer with `export HOMESERVER=<user>@<server-ip>`. In order: it checks that every env file exists on the
+server, **backs up the current units** to `~/.config/containers/systemd.bak-<time>`, copies the changed ones (never touching
+`*.d` override folders), **pulls the images first** (so a registry outage can't stop a service coming back), reloads systemd,
+and restarts the changed units **in one command** (so a database and the app that needs it restart once, in order).
+It stops at the first failure. Without `--apply` it only shows what would change.
+
+On the test VM, deploying all 11 units took about 32 seconds. Measured outages are in the
+[Clean-Install Test Report](Clean-Install-Test-Report).
+
 ## Rolling back
 
+- A bad deploy, fastest: put the backed-up units back and restart them. On the test VM this took 33 seconds:
+  `rsync -a --delete --exclude='*.d' ~/.config/containers/systemd.bak-<time>/ ~/.config/containers/systemd/`, then
+  `systemctl --user daemon-reload` and `systemctl --user restart <the units>`.
 - A bad tag: `git revert <commit>`, then redeploy.
 - A bad Jellyfin auto-update: check `journalctl --user -u podman-auto-update.service -n 50`.
 - A database that already migrated forward (Immich, Nextcloud) cannot go back. Restore a backup.

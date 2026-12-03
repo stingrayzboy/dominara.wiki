@@ -6,9 +6,9 @@ Keep your **movies, photos and files on hardware you own**, and reach them from 
 wiki goes deeper than the [README](https://github.com/stingrayzboy/homeserver#readme): why each
 choice was made, how each service works, and what to do when something breaks.
 
-> **Honest status (3 December 2026).** The services run on my server today. There is **no backup yet**
-> and I have **not rebuilt the server from this repo on a clean machine**. Pages say what I verified
-> and what I did not.
+> **Honest status (3 December 2026).** The services run on my server today, and I have now followed this guide
+> **from a clean install on a VM**: it found and fixed seven problems ([report](Clean-Install-Test-Report)). There is
+> **no backup running yet** on my own server. Pages say what I verified and what I did not.
 
 ![How it fits together](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/architecture.svg)
 
@@ -28,6 +28,7 @@ choice was made, how each service works, and what to do when something breaks.
 | Not lose your data | [Backups](Backups) |
 | Update safely | [Updating and Rollback](Updating-and-Rollback) |
 | Fix a problem | [Troubleshooting](Troubleshooting) · [FAQ](FAQ) |
+| See what the clean-install test found | [Clean-Install Test Report](Clean-Install-Test-Report) |
 | Let an AI agent help | [Using AI Agents](Using-AI-Agents) |
 | See what is missing | [Roadmap](Roadmap) |
 
