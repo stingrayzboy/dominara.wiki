@@ -1,0 +1,53 @@
+# Hardware Acceleration
+
+> The full, versioned guide is [`docs/HARDWARE_ACCELERATION.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/HARDWARE_ACCELERATION.md)
+> in the repository, next to the drop-in files it refers to. This page is the short version.
+>
+> **Verified:** Intel integrated graphics (an i5-8500T in an HP EliteDesk 800 G4 Mini): the device inside the Jellyfin container, `vainfo`
+> listing the Intel driver, and a real hardware H.264 encode at about 21x real time. **Not verified:** a transcode requested by a real client,
+> and every AMD and NVIDIA path (written from upstream documentation; I have no such GPU on a Linux machine).
+
+Hardware transcoding is the feature most likely to look finished while doing nothing. Jellyfin **silently falls back to the CPU**.
+
+## Four things, all required
+
+| # | Needed | How to check |
+| :-: | --- | --- |
+| 1 | A GPU the machine can see | `lspci -nn \| grep -i -E 'vga\|3d\|display'` |
+| 2 | A host driver | `vainfo` (Intel, AMD) or `nvidia-smi` (NVIDIA) lists the GPU |
+| 3 | The device handed to the container | `podman exec jellyfin ls -l /dev/dri` shows `renderD128` |
+| 4 | Switched on **inside Jellyfin** | Dashboard, Playback, Transcoding. Then the transcode log says `h264_vaapi` or `h264_nvenc`, **not** `libx264` |
+
+## Your options
+
+| You have | Use | Host packages | Status |
+| --- | --- | --- | --- |
+| **Intel integrated graphics** | VAAPI or QSV | `intel-media-va-driver` (5th gen Core and newer) | **Verified** |
+| **AMD GPU or APU** | VAAPI | `mesa-va-drivers` | Untested |
+| **NVIDIA GPU** | NVENC / NVDEC | NVIDIA driver, NVIDIA Container Toolkit, a CDI spec | Untested. Consumer cards cap simultaneous NVENC streams |
+| **Intel Arc** | VAAPI (iHD) | `intel-media-va-driver`, recent kernel | Untested |
+| **Raspberry Pi, Rockchip, other ARM** | V4L2 / RKMPP | n/a | Not covered |
+| **No GPU, or a virtual machine** | CPU transcoding | none | Verified: Jellyfin runs |
+
+## Machines used in this project
+
+| Machine | Graphics | Result |
+| --- | --- | --- |
+| HP EliteDesk 800 G4 Mini, Core i5-8500T (the real server) | Intel integrated (Intel lists UHD 630) | VAAPI works in the container |
+| Hyper-V test VM | None (a synthetic display only, no `renderD128`) | Software path; no GPU file |
+| The Windows PC hosting the VM (Ryzen 7 5800X, NVIDIA RTX 3060 Ti) | A GPU, **but Hyper-V can't give it to a Linux VM** | Unusable here: "has a GPU" is not "can use it" |
+
+Cheapest reliable choice when buying: a machine with an **Intel CPU that has integrated graphics**. (The Ryzen 5800X is a good CPU with *no* integrated graphics.)
+
+## Easily missed
+
+- The integrated GPU is **disabled in the BIOS** when a graphics card is installed (common on desktop boards).
+- No host driver: the container can't use a GPU the host can't drive.
+- No device in the container: the units map none on purpose, because a missing device stops Jellyfin starting. Add it with a drop-in.
+- Rootless Podman drops your groups unless `GroupAdd=keep-groups` is set, so the device exists but is unreadable. Your user must also be in `render`.
+- Hardware transcoding is **off by default** in Jellyfin.
+- Ticking a codec your GPU can't decode makes the stream fail rather than fall back. Tick only what `vainfo` lists.
+- Several GPUs: the device may be `renderD129`, not `128`.
+- "It started" is not "it transcodes with the GPU". Prove it with the encode test and a real stream.
+
+See [Jellyfin](Jellyfin), [Base Setup](Base-Setup) and [Hardware and Buying Guide](Hardware-and-Buying-Guide).

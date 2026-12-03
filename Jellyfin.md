@@ -18,12 +18,13 @@ A media server for your own movies, TV and music, with apps for phones, TVs and 
 | Network | Its own network: ports 8096 and UDP 7359 published. Quirk: `localhost:8096` on the server itself fails; see the [Network Audit](Network-Audit) |
 | Updates | The repo floats Jellyfin on the `12.4` tag and updates it weekly, rolling back if the new image is not healthy. Not yet applied to my live server. |
 
-## Machine-specific settings (a drop-in)
+## Machine-specific settings (drop-ins)
 
-The server's address and the GPU are set in `~/.config/containers/systemd/jellyfin.container.d/10-local.conf`, copied from
-`host/quadlet-overrides.example/` in the repo. `scripts/deploy.sh` never touches it. Delete the two GPU lines if
-`ls /dev/dri` shows no `renderD128`, or Jellyfin won't start. Drop-ins add to list settings, so never repeat a line that is in
-the base unit. Tested on a VM with no GPU: Jellyfin starts and answers.
+Your server's address and any GPU go in `~/.config/containers/systemd/jellyfin.container.d/`, copied from
+`host/quadlet-overrides.example/jellyfin.container.d/` in the repo: `10-local.conf` (the address, always) and **at most one**
+`20-gpu-*.conf.example` renamed to `20-gpu.conf`. `scripts/deploy.sh` never touches that folder. Drop-ins add to list settings, so never
+repeat a line that is in the base unit. **A GPU file on a machine without the device stops Jellyfin from starting**, so copy one only when
+`ls /dev/dri` shows `renderD128` (or `nvidia-smi` works). Tested on a VM with no GPU: Jellyfin starts and answers.
 
 ## First run
 
@@ -35,9 +36,8 @@ the base unit. Tested on a VM with no GPU: Jellyfin starts and answers.
 
 ## Hardware transcoding
 
-Only needed when a device can't play a file as is. In Jellyfin: Dashboard, Playback, then pick
-VAAPI or Quick Sync and the device `/dev/dri/renderD128`. If the container won't start, the device
-may not exist on your machine: check `ls /dev/dri`, and remove the `AddDevice=` line if you have no
-Intel GPU. I have not tested transcoding on my server.
+Optional, off by default, and easy to get half right: Jellyfin silently falls back to the CPU. The full guide is
+[Hardware Acceleration](Hardware-Acceleration). Verified on my server: Intel graphics, a hardware encode inside the container. Not verified: a
+transcode requested by a real client, and every AMD and NVIDIA path.
 
 Related: [Samba Shares](Samba-Shares) puts files in the same folders; [Troubleshooting](Troubleshooting).

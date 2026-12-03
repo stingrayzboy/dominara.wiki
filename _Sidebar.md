@@ -14,6 +14,7 @@
 
 **Services**
 - [Jellyfin](Jellyfin)
+- [Hardware Acceleration](Hardware-Acceleration)
 - [Immich](Immich)
 - [Nextcloud](Nextcloud)
 - [Samba Shares](Samba-Shares)

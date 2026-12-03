@@ -17,6 +17,8 @@ podman logs --tail 100 <name>
 | A container is `unhealthy` | The app is slow to start or crashed | Read its logs; check `HealthStartPeriod` |
 | `systemctl --user` says "failed to connect to bus" | You used `sudo`, or a plain `su` | Log in as the user over SSH |
 | A Quadlet change has no effect | You forgot the reload | `systemctl --user daemon-reload`, then restart the unit |
+| Jellyfin won't start right after you added a GPU drop-in | The device isn't there (`ls /dev/dri` has no `renderD128`), or both GPU files were copied | Remove `20-gpu.conf`, or fix the driver; see [Hardware Acceleration](Hardware-Acceleration) |
+| GPU configured but the CPU is busy during playback | Hardware transcoding is off in Jellyfin, or the transcode log says `libx264` | Dashboard, Playback, Transcoding; prove it with the encode test |
 | Prometheus crashes: `Unable to create mmap-ed active query log` | Its data folder belongs to "container root", but it runs as user 65534 | `podman unshare chown -R 65534:65534 ~/homelab/monitoring/prometheus/data` (Grafana: `472:0`) |
 | A unit stays `failed` after crashing a few times: `Start request repeated too quickly` | `Restart=always` with no `RestartSec`: it hit the start limit | Add `RestartSec=5`, then `systemctl --user reset-failed <unit>` |
 | A container is `unhealthy` but works, and the check says `Unterminated quoted string` | Nested quotes in `HealthCmd` mangled by Quadlet | Use a command with no quoting, or a script from the image |

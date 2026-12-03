@@ -17,6 +17,7 @@ choice was made, how each service works, and what to do when something breaks.
 | If you want to... | Read |
 | --- | --- |
 | Pick the hardware | [Hardware and Buying Guide](Hardware-and-Buying-Guide) |
+| Get hardware video transcoding working (Intel, AMD, NVIDIA, none) | [Hardware Acceleration](Hardware-Acceleration) |
 | Install the operating system | [Installing Ubuntu Server](Installing-Ubuntu-Server) |
 | Prepare the machine | [Base Setup](Base-Setup) |
 | Understand why Podman and Quadlet, not Docker Compose | [Why Podman and Quadlet](Why-Podman-and-Quadlet) |

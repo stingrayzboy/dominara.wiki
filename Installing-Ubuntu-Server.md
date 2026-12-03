@@ -17,8 +17,26 @@ A USB stick (8 GB or more), another computer, and the mini PC plugged into Ether
    - Choose the **minimal** Ubuntu Server install.
    - Tick **Install OpenSSH server**.
    - Set the hostname (mine is `homeserver`) and create your user.
-   - **Storage:** the guided LVM layout works, **but check how much of the disk it used.** My HP got the whole disk; a fresh 60 GB VM got 30 GB. After install run `sudo vgs`. If it shows free space, grow the volume while running: `sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv` (tested: 30 GB to 60 GB, no downtime).
+   - **Storage: don't accept the default layout unchecked.** The guided LVM install leaves **about half the disk unallocated**: on two
+     fresh 60 GB installs the root volume got 30.47 GB of a 60.95 GB volume group. Avoid it in the installer: on the *Storage configuration*
+     screen, find the `ubuntu-lv` logical volume, choose **Edit**, set **Size** to the maximum offered, **Save**. That screen can't be
+     automated, so verify after install (below).
 5. **Reboot**, remove the stick, and log in from your other computer: `ssh <user>@<server-ip>`.
+
+## Check the disk right after install
+
+```bash
+sudo vgs        # VFree should be 0 (or a few MB). Tens of GB free means the installer left the root volume small.
+df -h /         # should show close to your whole disk
+```
+
+If space was left over, grow the root volume **while everything is running** (tested: 30 GB to 60 GB, no downtime):
+
+```bash
+sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+```
+
+Do it before the services pull about 7 GB of container images.
 
 ## Right after
 

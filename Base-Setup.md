@@ -10,8 +10,7 @@ Security updates (`unattended-upgrades`) are already on in a default Ubuntu Serv
 
 ```bash
 sudo apt update && sudo apt full-upgrade -y
-sudo apt install -y unattended-upgrades podman samba smbclient smartmontools rsync ffmpeg \
-  intel-media-va-driver intel-gpu-tools
+sudo apt install -y unattended-upgrades podman samba smbclient smartmontools rsync ffmpeg vainfo
 ```
 
 | Package | Used for |
@@ -20,7 +19,18 @@ sudo apt install -y unattended-upgrades podman samba smbclient smartmontools rsy
 | `samba`, `smbclient` | Network shares, and a tool to test them |
 | `smartmontools` | Disk health tests |
 | `rsync` | Copying files and backups |
-| `ffmpeg`, `intel-media-va-driver`, `intel-gpu-tools` | Video transcoding on an Intel GPU (skip if you have none) |
+| `ffmpeg`, `vainfo` | Video tools, and a way to list what your GPU can encode and decode |
+
+## 1b. Graphics driver (only for hardware transcoding)
+
+Pick the line for your machine. Not sure? `lspci -nn | grep -i -E 'vga|3d|display'`, then read [Hardware Acceleration](Hardware-Acceleration).
+
+```bash
+sudo apt install -y intel-media-va-driver intel-gpu-tools    # Intel integrated graphics (5th gen Core and newer): verified
+sudo apt install -y mesa-va-drivers                          # AMD GPU or APU: untested here
+# NVIDIA: driver + NVIDIA Container Toolkit + a CDI spec: see Hardware Acceleration (untested here)
+# No GPU, or a virtual machine: install nothing.
+```
 
 ## 2. Let user services run at boot
 
