@@ -1,7 +1,7 @@
 # Why Podman and Quadlet (and not Docker Compose)
 
-> **Verified on my server:** no Docker is installed; 11 containers run rootless under Podman; every
-> unit in the repo passes Podman's Quadlet dry run on Ubuntu 26.04.1 LTS. **Not measured:** speed,
+> **Verified on my server (3 December 2026):** Podman 5.7.0 and systemd 259 on Ubuntu 26.04.1 LTS; no Docker
+> is installed; 11 containers run rootless; every unit in the repo passes Podman's Quadlet dry run. **Not measured:** speed,
 > memory or power. This page is about design fit, not benchmarks. Comparisons with Docker and Compose
 > are from their documented behaviour, not from running Docker here.
 
@@ -142,11 +142,16 @@ WantedBy=default.target
 
 ## The costs, honestly
 
+I also tested one thing this page implies. `podman stop` on a Quadlet-managed container does **not** keep
+it stopped: systemd restarted `node-exporter` about a second later. See [Docker to Podman Commands](Docker-to-Podman-Commands).
+
 - **Linux only.** Quadlet needs systemd. If you develop on a Mac or Windows PC, Compose runs there and Quadlet does not.
 - **You translate every app.** Immich and Nextcloud document Compose as their main route. I rewrote
   each by hand and have not run a fresh install from the repo.
-- **`Requires=` propagates restarts.** Restarting `immich-database` also restarts `immich-server`. That
-  is what you want for a dependency, but it surprises people.
+- **`Requires=` propagates stops and restarts.** Restarting `immich-database` also restarts
+  `immich-server`, and stopping `node-exporter` would stop Prometheus, because Prometheus requires it
+  (I checked that `systemctl show` lists `prometheus.service` under `RequiredBy`). That is what you want
+  for a dependency, but it surprises people.
 - **Networks must be written down.** I originally created the `immich` and `nextcloud` networks by hand,
   and they appeared in no file. Now `immich.network` and `nextcloud.network` hold them.
 - **Healthcheck commands must exist inside the image.** Not every image has `curl` or `wget`. Test with `podman exec`.

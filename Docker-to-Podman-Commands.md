@@ -3,10 +3,12 @@
 If you know Docker, you already know most of Podman. This page maps the commands you use every day,
 then covers the places where Podman behaves differently, which is where people get stuck.
 
-> **What I verified:** on my server I ran `podman ps`, `podman inspect`, `podman exec`,
-> `podman network inspect` and `podman image inspect`. The rest are standard Podman commands taken
-> from its documentation that I have **not** run here. Where a behaviour is my understanding and not
-> something I tested, the page says so.
+> **What I verified (3 December 2026, Podman 5.7.0, systemd 259, Ubuntu 26.04.1 LTS):** on my server I
+> ran `podman ps`, `inspect`, `exec`, `logs`, `stats --no-stream`, `port`, `healthcheck run`,
+> `system df`, `unshare`, `auto-update --dry-run` and `network inspect`, and tested `podman stop` on a
+> Quadlet-managed container. The remaining commands are standard Podman commands from its documentation
+> that I have **not** run here. Where a behaviour is my understanding and not something I tested, the
+> page says so.
 
 ## Muscle memory: three options
 
@@ -73,13 +75,29 @@ See [Why Podman and Quadlet](Why-Podman-and-Quadlet) for how a Compose service m
 
 `podman ps` shows only the containers of the user running it. Containers run by root (`sudo podman ps`)
 are a separate set. On my server the 11 app containers are under my user, but the SMART exporter is a
-root-level unit, so it appears **only** under `sudo podman ps`.
+root-level unit (active, and absent from my user's `podman ps`), so it appears **only** under
+`sudo podman ps`.
 
 ### 2. Let systemd manage Quadlet containers
 
 For a Quadlet unit, use `systemctl --user stop|start|restart <name>`. The unit and the container have
-the same name. My understanding of systemd (not tested on this server) is that stopping the container
-with `podman stop` behind systemd's back makes the unit exit, and `Restart=always` then starts it again.
+the same name.
+
+**I tested what happens if you use `podman stop` instead.** On `node-exporter` (`Restart=always`),
+`podman stop` made the unit exit, and systemd restarted it about a second later:
+
+```text
+node-exporter.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+node-exporter.service: Scheduled restart job, restart counter is at 1.
+Started node-exporter.service - Prometheus Node Exporter.
+```
+
+So `podman stop` does not keep a Quadlet container stopped. To stop it for good, use
+`systemctl --user stop <name>`.
+
+**Beware `Requires=`.** `prometheus.service` requires `node-exporter.service`, so
+`systemctl --user stop node-exporter` would stop Prometheus too (and Grafana, which requires
+Prometheus). The `podman stop` test left both running. I did not run the `systemctl stop` version.
 
 ### 3. Image names: spell them out
 
@@ -91,12 +109,16 @@ fully qualified names, and every unit here has them.
 
 Tools that expect `/var/run/docker.sock` (some dashboards and CI tools) need Podman's API socket
 instead: `systemctl --user enable --now podman.socket`. It lives under `$XDG_RUNTIME_DIR/podman/`, and
-you point the tool at it with `DOCKER_HOST`. I have not set this up.
+you point the tool at it with `DOCKER_HOST`. On my server `podman.socket` is **disabled**, and I have not
+set it up.
 
 ### 5. Where the data lives
 
 Rootless images and volumes are stored under `~/.local/share/containers/storage`, not `/var/lib/docker`.
-On my server `~/.local` was about 7.8 GB. `podman system df` shows the breakdown.
+On my server the store is `/home/<user>/.local/share/containers/storage` and `~/.local/share/containers`
+is 7.8 GB. `podman system df` shows 11 images (8.0 GB, 2% reclaimable) and 11 containers (1.6 MB), with no
+named volumes, because every service uses bind mounts. Rootless is confirmed: `podman info` reports
+`rootless=true`.
 
 ### 6. Networking
 
@@ -105,14 +127,25 @@ On my server `~/.local` was about 7.8 GB. `podman system df` shows the breakdown
 - Ports below 1024 need a system setting (`net.ipv4.ip_unprivileged_port_start`). Every service here
   listens on a port above 1024 (2283, 3000, 8081, 8096, 9090, 9100, 9633), so it never came up.
 - The rootless network driver depends on the Podman version (newer releases use `pasta`, older ones
-  `slirp4netns`). `podman info` tells you which one you have.
+  `slirp4netns`). Mine reports the `netavark` backend with `pasta` for rootless traffic. `podman info`
+  tells you which one you have.
 
 ### 7. Volume labels and ownership
 
 - Bind mounts here end in `:Z`, which relabels files for SELinux. It is harmless on Ubuntu and needed on
   Fedora or RHEL.
 - Rootless containers map their users into a range of your own IDs, so a file a container user owns can
-  look like it belongs to a strange number on the host. `podman unshare ls -ln <path>` shows the container's view.
+  look like it belongs to a strange number on the host. On my server the Immich database folder is owned
+  by `100998` on the host, and by `999` (the `postgres` user) inside the container's view. Files owned
+  by container root show as my own ID (`1000`) on the host and `0` in the view:
+
+  ```text
+  $ ls -ln ~/homeserver/appdata/immich        # host           $ podman unshare ls -ln ...   # container view
+  drwx------ 20 100998 1000 ... postgres                      drwx------ 20 999 0 ... postgres
+  -rw-------  1   1000 1000 ... postgres.env                  -rw-------  1   0 0 ... postgres.env
+  ```
+
+  Use `podman unshare` when you need to `chown` or inspect files the way the container sees them.
 
 ### 8. Restart policy
 
@@ -129,9 +162,9 @@ On my server `~/.local` was about 7.8 GB. `podman system df` shows the breakdown
 
 | Command | What it does |
 | --- | --- |
-| `podman auto-update --dry-run` | Shows which labelled containers have a newer image, without changing anything |
+| `podman auto-update --dry-run` | Shows which labelled containers have a newer image, without changing anything. On my live server it prints nothing, because no container carries the `AutoUpdate=registry` label yet |
 | `podman auto-update` | Updates them, and rolls back one that fails to come up healthy |
-| `podman healthcheck run <name>` | Runs the container's health check once |
+| `podman healthcheck run <name>` | Runs the container's health check once. It exits `125` for a container with no healthcheck defined: on my live server that is every container except Jellyfin, because the repo's healthchecks are not deployed yet |
 | `podman unshare` | Runs a command inside the rootless user namespace |
 | `podman pod` | Groups containers that share a network, like a Kubernetes pod |
 
