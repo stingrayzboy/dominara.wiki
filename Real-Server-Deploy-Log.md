@@ -1,9 +1,16 @@
-# Real-Server Deploy Log (3 December 2026)
+![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-results.svg)
 
+# 🚢 Real-Server Deploy Log (3 December 2026)
+
+> [!NOTE]
+> **In one line:** it went through with about 25 s of Jellyfin downtime and no data touched, and I made four mistakes on the way, listed below with how each was caught.
+
+
+> [!NOTE]
 > What happened when the changes from the [clean-install test](Clean-Install-Test-Report) and the [network audit](Network-Audit)
 > went onto my real server, in order, including the mistakes. Everything here was run on the real machine unless it says "VM".
 
-## Before touching anything
+## 🧐 Before touching anything
 
 - **Data check.** Immich holds 159 assets from a trial import (no albums), Nextcloud holds the default welcome files. My real archive
   (`Shared`, 79 GB, and `homevideos`, 22 GB) is a copy of originals kept on another computer. So **no snapshot was needed**, and the
@@ -12,7 +19,7 @@
   break: Jellyfin's GPU device, `keep-groups` and public address lived in the old unit, and Grafana's password was in the old unit.
 - **Preflight.** 11 containers running, nobody connected to Jellyfin, 210 GB free.
 
-## What was done
+## 🛠️ What was done
 
 | Step | What | Result |
 | :-: | --- | --- |
@@ -23,7 +30,10 @@
 | 5 | Repointed Grafana's data source to `http://host.containers.internal:9090`, keeping its uid | OK. 2 dashboards still listed, all 3 targets up |
 | 6 | Verified everything | See below |
 
-## Measured outages (polled from another computer about every 0.5 s)
+## ⏱️ Measured outages (polled from another computer about every 0.5 s)
+
+![How long each service was down during the real deploy](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/outages.svg)
+
 
 | Service | Estimated downtime |
 | --- | --- |
@@ -33,7 +43,7 @@
 | Nextcloud | about 2 s |
 | Prometheus | under 1 s |
 
-## What was verified afterwards
+## ✅ What was verified afterwards
 
 - 11 of 11 containers healthy, no failed units, the root-level SMART exporter active.
 - Jellyfin, Immich, Nextcloud, Grafana and Prometheus all answer from another computer.
@@ -45,7 +55,7 @@
 - **SMART:** Prometheus reports the real `smartctl` target as up. The VM could not test that.
 - **Drift:** `drift.sh` reports no difference between the server and git.
 
-## What went wrong, and what I got wrong
+## 🙈 What went wrong, and what I got wrong
 
 1. **A password was printed.** The drift diff showed the Grafana password line from the old unit. It stayed in the session log. `drift.sh` now masks secret values
    (and I tested it, see 5).
@@ -58,7 +68,7 @@
 5. **`drift.sh` briefly said "no drift" when there was drift**, after my change to mask secrets. A planted difference on the VM exposed it; fixed and re-tested
    (reports the difference, masks the value, exits non-zero).
 
-## Rollback, if it is ever needed
+## ⏪ Rollback, if it is ever needed
 
 The units are backed up at `~/.config/containers/systemd.bak-<time>` (the first one made today is the original state). On the VM, restoring took 33 s:
 
@@ -70,7 +80,7 @@ systemctl --user daemon-reload && systemctl --user restart <the units>
 Note that an old Grafana unit expects the host network, so the data source would need pointing back to `localhost:9090` too.
 The 511 MB copy of Jellyfin's and Grafana's config in `~/homeserver/predeploy-<time>` can be deleted once you are happy.
 
-## Still open
+## 📌 Still open
 
 - No backup is running. The irreplaceable files are copies of originals elsewhere.
 - Jellyfin's weekly auto-update is configured but its timer is **not enabled** and the rollback is untested.

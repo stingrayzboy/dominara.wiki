@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-label="Status of each service on the real server">
+<title>Status of each service on the real server</title>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="470" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="40" y="50" font-size="28" font-weight="800" fill="#0f172a" text-anchor="start" >Where things stand</text>
+<text x="1240" y="50" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >3 December 2026</text>
+<rect x="40" y="80" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="40" y="80" width="8" height="98" rx="4" fill="#16a34a"/>
+<text x="76" y="142" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >🎬</text>
+<text x="132" y="122" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Jellyfin</text>
+<rect x="132" y="132" width="128" height="28" rx="14" fill="#dcfce7"/>
+<text x="196" y="152" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle" >Running</text>
+<text x="272" y="152" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >GPU encode verified</text>
+<rect x="448" y="80" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="448" y="80" width="8" height="98" rx="4" fill="#16a34a"/>
+<text x="484" y="142" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >📸</text>
+<text x="540" y="122" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Immich</text>
+<rect x="540" y="132" width="128" height="28" rx="14" fill="#dcfce7"/>
+<text x="604" y="152" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle" >Running</text>
+<text x="680" y="152" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >trial data only</text>
+<rect x="856" y="80" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="856" y="80" width="8" height="98" rx="4" fill="#16a34a"/>
+<text x="892" y="142" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >☁️</text>
+<text x="948" y="122" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Nextcloud</text>
+<rect x="948" y="132" width="128" height="28" rx="14" fill="#dcfce7"/>
+<text x="1012" y="152" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle" >Running</text>
+<text x="1088" y="152" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >trial data only</text>
+<rect x="40" y="192" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="40" y="192" width="8" height="98" rx="4" fill="#16a34a"/>
+<text x="76" y="254" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >📁</text>
+<text x="132" y="234" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Samba</text>
+<rect x="132" y="244" width="128" height="28" rx="14" fill="#dcfce7"/>
+<text x="196" y="264" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle" >Running</text>
+<text x="272" y="264" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >5 shares</text>
+<rect x="448" y="192" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="448" y="192" width="8" height="98" rx="4" fill="#16a34a"/>
+<text x="484" y="254" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >📈</text>
+<text x="540" y="234" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Prometheus</text>
+<rect x="540" y="244" width="128" height="28" rx="14" fill="#dcfce7"/>
+<text x="604" y="264" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle" >Running</text>
+<text x="680" y="264" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >3 targets up</text>
+<rect x="856" y="192" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="856" y="192" width="8" height="98" rx="4" fill="#16a34a"/>
+<text x="892" y="254" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >📊</text>
+<text x="948" y="234" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Grafana</text>
+<rect x="948" y="244" width="128" height="28" rx="14" fill="#dcfce7"/>
+<text x="1012" y="264" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle" >Running</text>
+<text x="1088" y="264" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >2 dashboards</text>
+<rect x="40" y="304" width="392" height="98" rx="14" fill="#fff" stroke="#d97706" stroke-width="2"/>
+<rect x="40" y="304" width="8" height="98" rx="4" fill="#d97706"/>
+<text x="76" y="366" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >💽</text>
+<text x="132" y="346" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Disk health</text>
+<rect x="132" y="356" width="128" height="28" rx="14" fill="#fef3c7"/>
+<text x="196" y="376" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle" >Collecting</text>
+<text x="272" y="376" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >SMART read, no alerts</text>
+<rect x="448" y="304" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="448" y="304" width="8" height="98" rx="4" fill="#16a34a"/>
+<text x="484" y="366" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >🌍</text>
+<text x="540" y="346" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Tailscale</text>
+<rect x="540" y="356" width="128" height="28" rx="14" fill="#dcfce7"/>
+<text x="604" y="376" font-size="15" font-weight="700" fill="#14532d" text-anchor="middle" >Connected</text>
+<text x="680" y="376" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >no router ports open</text>
+<rect x="856" y="304" width="392" height="98" rx="14" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<rect x="856" y="304" width="8" height="98" rx="4" fill="#dc2626"/>
+<text x="892" y="366" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >🛟</text>
+<text x="948" y="346" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >Backups</text>
+<rect x="948" y="356" width="128" height="28" rx="14" fill="#fee2e2"/>
+<text x="1012" y="376" font-size="15" font-weight="700" fill="#7f1d1d" text-anchor="middle" >Not running</text>
+<text x="1088" y="376" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >nothing irreplaceable yet</text>
+<text x="40" y="442" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >🟢 working   🟡 working, with a gap   🔴 missing</text>
+<text x="1240" y="442" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >Details: Roadmap</text>
+</g>
+</svg>

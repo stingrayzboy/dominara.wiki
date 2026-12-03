@@ -1,10 +1,17 @@
-# Clean-Install Test Report
+![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-results.svg)
 
+# 🧪 Clean-Install Test Report
+
+> [!NOTE]
+> **In one line:** following the guide from a blank install found **seven real problems** that testing on my own server never would have. All are fixed.
+
+
+> [!NOTE]
 > **What this is:** the guide, followed step by step from a fresh Ubuntu Server install on a VM, with notes on
 > everything that broke. Run on 3 December 2026. **What it is not:** a test on my real server, and not a test of
 > anything a VM can't show (see the end).
 
-## Setup
+## 🛠️ Setup
 
 | | |
 | --- | --- |
@@ -14,7 +21,7 @@
 | Driver | A second computer on the same network, over SSH. It followed the README and [`AGENTS.md`](https://github.com/stingrayzboy/homeserver/blob/main/AGENTS.md) as a new user would |
 | Data | Generated test data only: 40 random "photos", one Nextcloud file, a test database table. **None of my real data was used** |
 
-## Seven problems it found (all fixed)
+## 🐛 Seven problems it found (all fixed)
 
 | # | Problem | How it showed | Fix |
 | :-: | --- | --- | --- |
@@ -30,7 +37,12 @@ A mistake of mine surfaced along the way: while preparing the VM I left `GroupAd
 drop-in. Podman refuses `--group-add keep-groups` twice, and Jellyfin crash-looped. **Drop-ins add to list settings** rather
 than replacing them. The GPU lines now live only in the example.
 
-## Results
+## 📊 Results
+
+![First start timeline](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/startup-timeline.svg)
+
+![How fast the system recovers](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/recovery.svg)
+
 
 **Start-up and recovery**
 
@@ -64,7 +76,7 @@ last one in flight) and there were **no gaps**.
 `restic check` clean. A pg_dump of the Immich database restored into a scratch container using the same Immich image gave
 **86 of 86 tables and 205 of 205 rows**.
 
-## What a VM cannot show
+## 🙈 What a VM cannot show
 
 - **Hardware transcoding.** There is no Intel GPU. The no-GPU path works.
 - **Real SMART data.** `smartd` refuses to run on virtual machines, and the exporter reports nothing for a virtual disk.
@@ -73,12 +85,12 @@ last one in flight) and there were **no gaps**.
   healthy" is not "works".
 - **Scale.** Empty databases and tiny libraries. Real restart times grow with data.
 
-## A correction about my real server
+## ✏️ A correction about my real server
 
 Before this test I told you the real server's Nextcloud data folder was "empty (4 KB)". **That was wrong.** `du` couldn't open
 the folder (it is owned by a mapped ID) and printed 4 KB. Measured through `podman unshare`, it is **67 MB in 116 files**,
 including a user folder, and `appdata` is 3.2 GB, not 2.8 GB. The same permission problem is why restic skipped it in problem 6.
 
-## What happens next
+## ➡️ What happens next
 
 The same changes then went to the real server: see the [Real-Server Deploy Log](Real-Server-Deploy-Log). See also the [Roadmap](Roadmap).

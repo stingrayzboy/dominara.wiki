@@ -1,4 +1,9 @@
-# Roadmap
+![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-results.svg)
+
+# 🗺️ Roadmap
+
+![Roadmap progress](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/roadmap-progress.svg)
+
 
 What is missing, honestly, in rough order of importance.
 

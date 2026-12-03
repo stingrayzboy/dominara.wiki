@@ -1,9 +1,17 @@
-# Hardware and Buying Guide
+![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-build.svg)
 
+# 🛒 Hardware and Buying Guide
+
+> [!TIP]
+> **The shortcut:** buy a used business mini PC with an **Intel CPU that has integrated graphics**, **16 GB of RAM**, and room for a **second drive**.
+> That one choice makes hardware video transcoding easy and leaves room to add a backup disk later.
+
+
+> [!NOTE]
 > **Verified:** the specs in the first table are read from my running server. The buying advice is
 > general guidance; I have only used the HP.
 
-## My build
+## 🖥️ My build
 
 | Part | What I have |
 | --- | --- |
@@ -16,14 +24,16 @@
 
 Disk use on 3 December: 209 GB of 437 GB (51%). That is 105 GB of media, 79 GB in the shared folder, and 4.7 GB of Immich and Nextcloud trial data. It was 78 GB the day before: the data grew quickly once I started copying files in.
 
-## Why a used business mini PC
+![Where the 437 GB went on the real server](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/disk-usage.svg)
+
+## 💡 Why a used business mini PC
 
 - Cheap, small and quiet compared with a tower or a NAS box.
 - Business models (HP EliteDesk or ProDesk Mini, Dell OptiPlex Micro, Lenovo ThinkCentre Tiny) are
   built for long daily use.
 - A real x86 PC runs ordinary Ubuntu and most container images without fuss, unlike some ARM boards.
 
-## What to check before you buy
+## 🔍 What to check before you buy
 
 | Check | Why |
 | --- | --- |
@@ -34,7 +44,7 @@ Disk use on 3 December: 209 GB of 437 GB (51%). That is 105 GB of media, 79 GB i
 | **Power adapter included** | Easy to forget, and the proprietary ones are not cheap. |
 | **Wired Ethernet** | Wi-Fi is a poor fit for a server. |
 
-## What I would choose differently
+## 🔄 What I would choose differently
 
 - **16 GB of RAM** from the start.
 - **Two drives:** one for the system, one for data.

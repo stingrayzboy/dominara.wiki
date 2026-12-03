@@ -1,5 +1,14 @@
-# Hardware Acceleration
+![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-services.svg)
 
+# 🎞️ Hardware Acceleration
+
+> [!IMPORTANT]
+> **Jellyfin silently falls back to the CPU** if any one of four things is missing. "The container started" is not "it uses the GPU". Prove it with the encode test and a transcode log that does *not* say `libx264`.
+
+![Decision chart: which GPU path is yours](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/gpu-decision.svg)
+
+
+> [!NOTE]
 > The full, versioned guide is [`docs/HARDWARE_ACCELERATION.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/HARDWARE_ACCELERATION.md)
 > in the repository, next to the drop-in files it refers to. This page is the short version.
 >
@@ -9,7 +18,7 @@
 
 Hardware transcoding is the feature most likely to look finished while doing nothing. Jellyfin **silently falls back to the CPU**.
 
-## Four things, all required
+## 4️⃣ Four things, all required
 
 | # | Needed | How to check |
 | :-: | --- | --- |
@@ -18,7 +27,7 @@ Hardware transcoding is the feature most likely to look finished while doing not
 | 3 | The device handed to the container | `podman exec jellyfin ls -l /dev/dri` shows `renderD128` |
 | 4 | Switched on **inside Jellyfin** | Dashboard, Playback, Transcoding. Then the transcode log says `h264_vaapi` or `h264_nvenc`, **not** `libx264` |
 
-## Your options
+## 🧭 Your options
 
 | You have | Use | Host packages | Status |
 | --- | --- | --- | --- |
@@ -29,7 +38,7 @@ Hardware transcoding is the feature most likely to look finished while doing not
 | **Raspberry Pi, Rockchip, other ARM** | V4L2 / RKMPP | n/a | Not covered |
 | **No GPU, or a virtual machine** | CPU transcoding | none | Verified: Jellyfin runs |
 
-## Machines used in this project
+## 🖥️ Machines used in this project
 
 | Machine | Graphics | Result |
 | --- | --- | --- |
@@ -39,7 +48,7 @@ Hardware transcoding is the feature most likely to look finished while doing not
 
 Cheapest reliable choice when buying: a machine with an **Intel CPU that has integrated graphics**. (The Ryzen 5800X is a good CPU with *no* integrated graphics.)
 
-## Easily missed
+## 🪤 Easily missed
 
 - The integrated GPU is **disabled in the BIOS** when a graphics card is installed (common on desktop boards).
 - No host driver: the container can't use a GPU the host can't drive.

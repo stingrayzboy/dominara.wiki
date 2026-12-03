@@ -1,4 +1,6 @@
-# Glossary
+![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-learn.svg)
+
+# 📖 Glossary
 
 | Term | Meaning |
 | --- | --- |

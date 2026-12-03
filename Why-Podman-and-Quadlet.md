@@ -1,11 +1,14 @@
-# Why Podman and Quadlet (and not Docker Compose)
+![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-learn.svg)
 
+# 🐳 Why Podman and Quadlet (and not Docker Compose)
+
+> [!NOTE]
 > **Verified on my server (3 December 2026):** Podman 5.7.0 and systemd 259 on Ubuntu 26.04.1 LTS; no Docker
 > is installed; 11 containers run rootless; every unit in the repo passes Podman's Quadlet dry run. **Not measured:** speed,
 > memory or power. This page is about design fit, not benchmarks. Comparisons with Docker and Compose
 > are from their documented behaviour, not from running Docker here.
 
-## The short version
+## ⚡ The short version
 
 - **Podman** runs the same container images as Docker, but with no always-on root daemon, and as a
   normal user by default.
@@ -14,7 +17,7 @@
 - **Compose** is the better tool for quick, portable, one-file setups. A home server that must come
   back by itself after a power cut is where systemd-managed units earn their keep.
 
-## The four tools in one line each
+## 🧰 The four tools in one line each
 
 | Tool | What it is |
 | --- | --- |
@@ -23,7 +26,7 @@
 | **Podman** | A container engine with a Docker-compatible command line, no central daemon, and rootless by default. |
 | **Quadlet** | Part of Podman. You write a small `.container` file; systemd turns it into a service. |
 
-## Podman vs Docker
+## 🐳 Podman vs Docker
 
 | | Docker (default install) | Podman |
 | --- | --- | --- |
@@ -38,7 +41,7 @@
 there is no single daemon whose restart stops every container. (Docker stops them by default when its
 daemon stops, though it has a `live-restore` option to change that.)
 
-## Quadlet vs Compose
+## ⚖️ Quadlet vs Compose
 
 | | Docker Compose | Quadlet |
 | --- | --- | --- |
@@ -54,7 +57,7 @@ daemon stops, though it has a `live-restore` option to change that.)
 | **Portability** | Runs on Linux, Mac and Windows | **Linux with systemd only** |
 | **Examples online** | Nearly every self-hosted app ships a compose file | Few. You translate it |
 
-## Why it fits this project
+## 🎯 Why it fits this project
 
 These are things this repo does that depend on Quadlet.
 
@@ -75,7 +78,7 @@ These are things this repo does that depend on Quadlet.
 6. **Less privilege.** Rootless containers, no Docker socket to protect. **One exception:** the SMART
    exporter is a root-level Quadlet unit, because reading disk health needs raw device access.
 
-## The same service in both worlds
+## 👯 The same service in both worlds
 
 Immich's database, as a Compose service (my translation, not tested) and as the Quadlet unit in this repo:
 
@@ -119,7 +122,7 @@ TimeoutStartSec=300
 WantedBy=default.target
 ```
 
-## Compose to Quadlet cheat sheet
+## 📋 Compose to Quadlet cheat sheet
 
 | Compose | Quadlet |
 | --- | --- |
@@ -141,7 +144,7 @@ WantedBy=default.target
 | `read_only: true` | `ReadOnly=true` |
 | (none) | `AutoUpdate=registry`, `Notify=healthy` |
 
-## The costs, honestly
+## 💸 The costs, honestly
 
 I also tested one thing this page implies. `podman stop` on a Quadlet-managed container does **not** keep
 it stopped: systemd restarted `node-exporter` about a second later. See [Docker to Podman Commands](Docker-to-Podman-Commands).
@@ -162,7 +165,7 @@ it stopped: systemd restarted `node-exporter` about a second later. See [Docker 
 - **`podman inspect` says the restart policy is `no`.** It is expected: systemd restarts the unit.
 - **Smaller community.** Fewer blog posts and answers. Podman's own documentation is good.
 
-## When Compose is the better choice
+## 🤝 When Compose is the better choice
 
 - You run Docker Desktop on a Mac or Windows PC.
 - You want to follow an app's official Compose file today, with no translating.
@@ -173,7 +176,7 @@ You can also start with Compose on Podman: `podman-compose` was in my package li
 this project), and Podman has a `podman compose` command. Move to Quadlet when you want boot-time
 ordering, health-gated updates and per-service units.
 
-## Choosing, in four questions
+## 🧭 Choosing, in four questions
 
 1. Is the machine Linux with systemd? **No: use Compose.**
 2. Must it recover unattended after a power cut? **Yes: Quadlet.**

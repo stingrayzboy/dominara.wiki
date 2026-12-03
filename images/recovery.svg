@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="478" viewBox="0 0 1280 478" role="img" aria-label="How fast it recovers">
+<title>How fast it recovers</title>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="478" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="40" y="50" font-size="28" font-weight="800" fill="#0f172a" text-anchor="start" >How fast it recovers</text>
+<text x="40" y="78" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >Seconds, measured on the clean test VM (empty databases, so treat these as a floor)</text>
+<path d="M360.0 104V416" stroke="#e2e8f0" stroke-width="2"/>
+<text x="360.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >0 s</text>
+<path d="M512.0 104V416" stroke="#e2e8f0" stroke-width="2"/>
+<text x="512.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >36 s</text>
+<path d="M664.0 104V416" stroke="#e2e8f0" stroke-width="2"/>
+<text x="664.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >72 s</text>
+<path d="M816.0 104V416" stroke="#e2e8f0" stroke-width="2"/>
+<text x="816.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >108 s</text>
+<path d="M968.0 104V416" stroke="#e2e8f0" stroke-width="2"/>
+<text x="968.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >144 s</text>
+<path d="M1120.0 104V416" stroke="#e2e8f0" stroke-width="2"/>
+<text x="1120.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >180 s</text>
+<text x="346" y="138" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Clean reboot: SSH is back</text>
+<rect x="360" y="116" width="173.11111111111111" height="32" rx="8" fill="#16a34a"/>
+<text x="545.1111111111111" y="139" font-size="17" font-weight="700" fill="#14532d" text-anchor="start" >41 s</text>
+<text x="346" y="190" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Clean reboot: 10 of 11 healthy</text>
+<rect x="360" y="168" width="219.55555555555554" height="32" rx="8" fill="#16a34a"/>
+<text x="591.5555555555555" y="191" font-size="17" font-weight="700" fill="#14532d" text-anchor="start" >52 s</text>
+<text x="346" y="242" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Roll back to the old units</text>
+<rect x="360" y="220" width="139.33333333333331" height="32" rx="8" fill="#d97706"/>
+<text x="511.3333333333333" y="243" font-size="17" font-weight="700" fill="#92400e" text-anchor="start" >33 s</text>
+<text x="346" y="294" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Deploy forward again</text>
+<rect x="360" y="272" width="135.11111111111111" height="32" rx="8" fill="#d97706"/>
+<text x="507.1111111111111" y="295" font-size="17" font-weight="700" fill="#92400e" text-anchor="start" >32 s</text>
+<text x="346" y="346" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Hard reset (power cut): all 11 healthy</text>
+<rect x="360" y="324" width="700.8888888888889" height="32" rx="8" fill="#dc2626"/>
+<text x="1072.888888888889" y="347" font-size="17" font-weight="700" fill="#7f1d1d" text-anchor="start" >166 s</text>
+<text x="346" y="398" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >First start of everything, images pulled</text>
+<rect x="360" y="376" width="760.0" height="32" rx="8" fill="#2563eb"/>
+<text x="1132.0" y="399" font-size="17" font-weight="700" fill="#1e3a8a" text-anchor="start" >≈ 3 min</text>
+<text x="40" y="456" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >The hard reset lost no acknowledged database commit. A virtual disk is not a real SSD, so this does not prove power-loss safety on hardware.</text>
+</g>
+</svg>

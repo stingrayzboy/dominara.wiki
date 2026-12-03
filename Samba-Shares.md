@@ -1,9 +1,12 @@
-# Samba Shares
+![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-services.svg)
 
+# 📁 Samba Shares
+
+> [!NOTE]
 > **Verified:** five shares running, restricted to one user. SMB1 is off. Config example:
 > `host/smb.conf.example` in the repo.
 
-## What it gives you
+## 🎁 What it gives you
 
 Folders you can open from a Mac, Windows PC or Linux machine as if they were local.
 
@@ -12,13 +15,13 @@ Folders you can open from a Mac, Windows PC or Linux machine as if they were loc
 | Movies, TV, Music, Home Videos | under `~/homeserver/media/` |
 | Shared | `~/homeserver/shared` |
 
-## How it is locked down
+## 🔒 How it is locked down
 
 - `valid users = <you>` on every share, so there is no guest access.
 - The oldest protocol allowed is SMB2, and only NTLMv2 logins.
 - Files are created `0664`, folders `0775`.
 
-## Setup
+## 🛠️ Setup
 
 ```bash
 sudo cp host/smb.conf.example /etc/samba/smb.conf     # edit YOUR_USER first
@@ -27,7 +30,7 @@ sudo systemctl restart smbd
 smbclient -L //localhost -U <user>                    # lists the shares
 ```
 
-## Connect
+## 🔌 Connect
 
 - **Mac:** Finder, Go, Connect to Server, `smb://<server-ip>`
 - **Windows:** File Explorer address bar, `\\<server-ip>`

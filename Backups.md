@@ -1,10 +1,13 @@
-# Backups
+![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-operate.svg)
 
+# 🛟 Backups
+
+> [!WARNING]
 > **Status: no backup is running on my real server yet.** Everything lives on one SSD. If it fails, the photos, files and
 > databases are gone. The procedure below **was run on a clean test VM, including a restore** ([report](Clean-Install-Test-Report)),
 > but I have not set it up on my own server.
 
-## What is irreplaceable
+## 💎 What is irreplaceable
 
 This is the list for a server you really use. **On my own server today** `Shared` (79 GB) and `homevideos` (21 GB) are copies of originals kept on another computer,
 and Immich and Nextcloud hold only trial data, so nothing here is irreplaceable *yet*. The day that changes, set up the backup first.
@@ -19,7 +22,10 @@ and Immich and Nextcloud hold only trial data, so nothing here is irreplaceable 
 | Movies, TV, music | `~/homeserver/media` | Only if you can't re-get them |
 | Grafana | `~/homelab/monitoring/grafana` | Nice to have |
 
-## The 3-2-1 rule
+## 3️⃣ The 3-2-1 rule
+
+![The 3-2-1 backup rule](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/backup-321.svg)
+
 
 Three copies of your data, on two kinds of storage, with one copy offsite.
 
@@ -27,7 +33,7 @@ Three copies of your data, on two kinds of storage, with one copy offsite.
 2. A nightly copy to an **external USB drive**.
 3. A copy **offsite**: Backblaze B2, or another machine on your Tailscale network.
 
-## The procedure (run and restored on a test VM)
+## 🧪 The procedure (run and restored on a test VM)
 
 ```bash
 sudo apt install restic
@@ -45,7 +51,7 @@ restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune          
 restic check
 ```
 
-### Run restic under `podman unshare`
+### ⚠️ Run restic under `podman unshare`
 
 Files that Nextcloud and the databases own show up on the host under IDs your own user can't read. Run as a normal
 user, restic prints one warning (`at least one source file could not be read`) and **leaves them out of the snapshot**.
@@ -55,12 +61,12 @@ Treat that warning as a failed backup, not a success.
 The same permission problem fooled my own size check: `du` printed 4 KB for the Nextcloud folder (it couldn't open it).
 Measured with `podman unshare du -sh`, it is 67 MB.
 
-### Never copy a running Postgres folder
+### 🚫 Never copy a running Postgres folder
 
 That is why the databases are dumped first and the live `postgres` folders are excluded. Immich also writes its own nightly
 dump into `data/photos/backups`, but that is on the same disk, so it is not a backup by itself.
 
-### What the restore test showed
+### 📊 What the restore test showed
 
 | Check | Result |
 | --- | --- |
@@ -70,13 +76,13 @@ dump into `data/photos/backups`, but that is on the same disk, so it is not a ba
 | Load `immich.sql.gz` into a scratch Postgres container using **the same Immich image** | 86 of 86 tables and 205 of 205 test rows. A plain `postgres` image won't do: Immich needs its vector extensions |
 | A second backup with nothing changed | Seconds, and the repository grew by almost nothing |
 
-### Still to do
+### 📝 Still to do
 
 - A systemd timer that runs this nightly, and an alert when the last success is more than a day old.
 - The second and third copies: an offsite one (Backblaze B2, or a machine on your Tailscale network).
 - Run it for real on my server.
 
-## Restore drills
+## 🏋️ Restore drills
 
 A backup you have never restored is a guess.
 

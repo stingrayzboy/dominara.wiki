@@ -1,13 +1,16 @@
-# Jellyfin
+![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-services.svg)
 
+# 🎬 Jellyfin
+
+> [!NOTE]
 > **Verified:** running, `12.4.0`, setup wizard complete, the container reports healthy. **Not
 > verified:** hardware transcoding. Docs: https://jellyfin.org/docs/
 
-## What it is
+## 👋 What it is
 
 A media server for your own movies, TV and music, with apps for phones, TVs and browsers.
 
-## How it is set up
+## ⚙️ How it is set up
 
 | | |
 | --- | --- |
@@ -18,7 +21,7 @@ A media server for your own movies, TV and music, with apps for phones, TVs and 
 | Network | Its own network: ports 8096 and UDP 7359 published. Quirk: `localhost:8096` on the server itself fails; see the [Network Audit](Network-Audit) |
 | Updates | The unit follows the `12.4` tag and is labelled for weekly auto-update, meant to roll back if the new image is not healthy. **The label is live on my server and `podman auto-update --dry-run` sees it, but the timer is off and no update has ever run.** |
 
-## Machine-specific settings (drop-ins)
+## 🧩 Machine-specific settings (drop-ins)
 
 Your server's address and any GPU go in `~/.config/containers/systemd/jellyfin.container.d/`, copied from
 `host/quadlet-overrides.example/jellyfin.container.d/` in the repo: `10-local.conf` (the address, always) and **at most one**
@@ -26,7 +29,7 @@ Your server's address and any GPU go in `~/.config/containers/systemd/jellyfin.c
 repeat a line that is in the base unit. **A GPU file on a machine without the device stops Jellyfin from starting**, so copy one only when
 `ls /dev/dri` shows `renderD128` (or `nvidia-smi` works). Tested on a VM with no GPU: Jellyfin starts and answers.
 
-## First run
+## 🚀 First run
 
 1. Open `http://<server-ip>:8096` and finish the wizard.
 2. Add libraries: Movies to `/media/movies`, TV to `/media/tv`, Music to `/media/music`.
@@ -34,7 +37,7 @@ repeat a line that is in the base unit. **A GPU file on a machine without the de
    Its documentation lists the rules for TV and music.
 4. Install the Jellyfin app on your TV or phone and sign in.
 
-## Hardware transcoding
+## 🎞️ Hardware transcoding
 
 Optional, off by default, and easy to get half right: Jellyfin silently falls back to the CPU. The full guide is
 [Hardware Acceleration](Hardware-Acceleration). Verified on my server: Intel graphics, a hardware encode inside the container. Not verified: a

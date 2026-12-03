@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Decision chart for choosing a hardware acceleration path">
+<title>Decision chart for choosing a hardware acceleration path</title>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="640" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="40" y="48" font-size="28" font-weight="800" fill="#0f172a" text-anchor="start" >Which GPU path is yours?</text>
+<rect x="40" y="72" width="340" height="80" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="210.0" y="102" font-size="17" font-weight="800" fill="#334155" text-anchor="middle" >1. Look</text>
+<text x="210.0" y="124" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">lspci -nn | grep -i -E 'vga|3d|display'</text>
+<defs><marker id="a26477" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#475569"/></marker></defs><path d="M382 112L418 112" stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a26477)"/>
+<rect x="420" y="72" width="250" height="80" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="545.0" y="108" font-size="17" font-weight="800" fill="#1e3a8a" text-anchor="middle" >Is a GPU listed?</text>
+<defs><marker id="a33912" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#475569"/></marker></defs><path d="M470 154L470 198" stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a33912)"/>
+<text x="482" y="182" font-size="15" font-weight="700" fill="#475569" text-anchor="start" >no</text>
+<rect x="200" y="200" width="400" height="100" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="400.0" y="230" font-size="17" font-weight="800" fill="#334155" text-anchor="middle" >No GPU</text>
+<text x="400.0" y="252" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >a VM, or the iGPU is off in the BIOS</text>
+<text x="400.0" y="274" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >Copy NO GPU file: CPU transcoding</text>
+<defs><marker id="a62951" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#475569"/></marker></defs><path d="M672 112L738 112" stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a62951)"/>
+<text x="704" y="100" font-size="15" font-weight="700" fill="#475569" text-anchor="start" >yes</text>
+<rect x="740" y="72" width="220" height="80" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="850.0" y="108" font-size="17" font-weight="800" fill="#1e3a8a" text-anchor="middle" >Which vendor?</text>
+<defs><marker id="a99647" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#0d9488"/></marker></defs><path d="M850 154L550 328" stroke="#0d9488" stroke-width="2" fill="none" marker-end="url(#a99647)"/>
+<rect x="420" y="330" width="260" height="150" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+<text x="550" y="364" font-size="20" font-weight="800" fill="#134e4a" text-anchor="middle" >🟦 Intel</text>
+<text x="550" y="394" font-size="12" font-weight="700" fill="#134e4a" text-anchor="middle" >driver</text>
+<text x="550" y="412" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >intel-media-va-driver</text>
+<text x="550" y="436" font-size="12" font-weight="700" fill="#134e4a" text-anchor="middle" >drop-in file</text>
+<text x="550" y="454" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >20-gpu-intel-or-amd</text>
+<text x="550" y="474" font-size="14" font-weight="700" fill="#134e4a" text-anchor="middle" >✅ verified</text>
+<defs><marker id="a23086" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#475569"/></marker></defs><path d="M550 482L550 518" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a23086)"/>
+<defs><marker id="a30562" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#dc2626"/></marker></defs><path d="M850 154L830 328" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#a30562)"/>
+<rect x="700" y="330" width="260" height="150" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="830" y="364" font-size="20" font-weight="800" fill="#7f1d1d" text-anchor="middle" >🟥 AMD</text>
+<text x="830" y="394" font-size="12" font-weight="700" fill="#7f1d1d" text-anchor="middle" >driver</text>
+<text x="830" y="412" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >mesa-va-drivers</text>
+<text x="830" y="436" font-size="12" font-weight="700" fill="#7f1d1d" text-anchor="middle" >drop-in file</text>
+<text x="830" y="454" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >20-gpu-intel-or-amd</text>
+<text x="830" y="474" font-size="14" font-weight="700" fill="#7f1d1d" text-anchor="middle" >⚠️ untested</text>
+<defs><marker id="a38148" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#475569"/></marker></defs><path d="M830 482L830 518" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a38148)"/>
+<defs><marker id="a28083" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#16a34a"/></marker></defs><path d="M850 154L1110 328" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#a28083)"/>
+<rect x="980" y="330" width="260" height="150" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="1110" y="364" font-size="20" font-weight="800" fill="#14532d" text-anchor="middle" >🟩 NVIDIA</text>
+<text x="1110" y="394" font-size="12" font-weight="700" fill="#14532d" text-anchor="middle" >driver</text>
+<text x="1110" y="412" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >driver + toolkit + CDI</text>
+<text x="1110" y="436" font-size="12" font-weight="700" fill="#14532d" text-anchor="middle" >drop-in file</text>
+<text x="1110" y="454" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle" >20-gpu-nvidia</text>
+<text x="1110" y="474" font-size="14" font-weight="700" fill="#14532d" text-anchor="middle" >⚠️ untested</text>
+<defs><marker id="a90512" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#475569"/></marker></defs><path d="M1110 482L1110 518" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a90512)"/>
+<rect x="40" y="520" width="1200" height="96" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<text x="60" y="552" font-size="17" font-weight="800" fill="#14532d" text-anchor="start" >Then, always:</text>
+<text x="60" y="580" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >① the device shows up in the container   ② switch it ON in Jellyfin (it is off by default)   ③ prove it: the encode test, then a real stream</text>
+<text x="60" y="604" font-size="16" font-weight="600" fill="#dc2626" text-anchor="start" >A transcode log that says  libx264  means the CPU is still doing the work.</text>
+</g>
+</svg>

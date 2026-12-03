@@ -1,17 +1,20 @@
-# Updating and Rollback
+![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-operate.svg)
 
+# 🔄 Updating and Rollback
+
+> [!NOTE]
 > **Status:** the policy below is in the repo and **applied to my server** (3 December): exact pins, healthchecks, `RestartSec`. Jellyfin's weekly
 > auto-update is **configured but not enabled**: the timer is off. `podman auto-update --dry-run` does recognise Jellyfin (policy `registry`, no newer
 > `12.4` image), but no real update or rollback has run anywhere.
 
-## What updates itself
+## 🤖 What updates itself
 
 | What | How |
 | --- | --- |
 | Ubuntu security updates | `unattended-upgrades` (verified enabled) |
 | Jellyfin | Weekly (Sunday, about 04:00) on the `12.4` tag. It is meant to count as updated only once healthy, otherwise roll back. **Configured but never run:** the timer and the rollback are untested. |
 
-## What you update on purpose
+## ✋ What you update on purpose
 
 | Image | Why not automatic |
 | --- | --- |
@@ -19,7 +22,7 @@
 | Nextcloud | Migrates its database, one major version at a time. Pinned to `35.0.3-apache`. |
 | Databases, Valkey, Grafana, Prometheus, node-exporter | Stateful, or no floating tag to follow. |
 
-## How to update one
+## 🪜 How to update one
 
 1. Read the release notes.
 2. Make sure a backup exists that you could restore. If not, stop.
@@ -28,7 +31,10 @@
    [Podman and Quadlet](Podman-and-Quadlet).
 5. Commit, deploy (`scripts/deploy.sh`, then `--apply`), and watch `podman ps` until it is healthy.
 
-## What `scripts/deploy.sh --apply` does
+## 🚀 What `scripts/deploy.sh --apply` does
+
+![The steps deploy.sh takes, in order](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/deploy-flow.svg)
+
 
 Run on your own computer with `export HOMESERVER=<user>@<server-ip>`. In order: it checks that every env file exists on the
 server, **backs up the current units** to `~/.config/containers/systemd.bak-<time>`, copies the changed ones (never touching
@@ -39,7 +45,7 @@ It stops at the first failure. Without `--apply` it only shows what would change
 On the test VM, deploying all 11 units took about 32 seconds. Measured outages are in the
 [Clean-Install Test Report](Clean-Install-Test-Report).
 
-## Rolling back
+## ⏪ Rolling back
 
 - A bad deploy, fastest: put the backed-up units back and restart them. On the test VM this took 33 seconds:
   `rsync -a --delete --exclude='*.d' ~/.config/containers/systemd.bak-<time>/ ~/.config/containers/systemd/`, then

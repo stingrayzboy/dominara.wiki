@@ -1,12 +1,19 @@
-# Podman and Quadlet
+![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-build.svg)
 
+# 📦 Podman and Quadlet
+
+> [!TIP]
+> **The whole idea:** each service is one small text file. Edit it, run `systemctl --user daemon-reload`, restart the unit. That is all of the day-to-day work.
+
+
+> [!NOTE]
 > **Verified:** all 11 containers run this way on my server, with the repo's healthchecks, exact version pins and `RestartSec`
 > (applied 3 December: see the [deploy log](Real-Server-Deploy-Log)), and the units pass Podman's own Quadlet dry run.
 > **Configured but not enabled:** Jellyfin's weekly auto-update. The timer is off, and no update or rollback has ever run.
 
 > Why this project uses Podman and Quadlet instead of Docker Compose: [Why Podman and Quadlet](Why-Podman-and-Quadlet).
 
-## The idea
+## 💡 The idea
 
 Each service is one small text file in `quadlet/`. Podman's **Quadlet** turns it into a systemd
 service. You get restart on failure, start at boot, logs in the journal, and dependency ordering,
@@ -16,7 +23,7 @@ without writing a systemd unit by hand.
 far less power. The cost: you use `systemctl --user` instead of `systemctl`, and you need
 [linger](Base-Setup).
 
-## Anatomy of a unit
+## 🧬 Anatomy of a unit
 
 ```ini
 [Unit]
@@ -39,7 +46,7 @@ TimeoutStartSec=900
 WantedBy=default.target
 ```
 
-## Where files go
+## 🗂️ Where files go
 
 | What | Where |
 | --- | --- |
@@ -47,7 +54,7 @@ WantedBy=default.target
 | Networks | `immich.network`, `nextcloud.network` in the same folder |
 | Secrets | `~/homeserver/appdata/**/*.env`, mode 600 |
 
-## Everyday commands
+## ⌨️ Everyday commands
 
 Coming from Docker? See [Docker to Podman Commands](Docker-to-Podman-Commands).
 
@@ -63,7 +70,7 @@ Coming from Docker? See [Docker to Podman Commands](Docker-to-Podman-Commands).
 `podman inspect` shows a restart policy of `no` for Quadlet containers. That is expected: systemd
 does the restarting.
 
-## Validate before you install (read-only)
+## ✅ Validate before you install (read-only)
 
 ```bash
 D=$(mktemp -d); cp quadlet/* "$D"/
@@ -74,21 +81,30 @@ rm -rf "$D"
 
 Nothing is installed or restarted. Use `grep -a` because the output contains bytes grep treats as binary.
 
-## Healthchecks
+## 🩺 Healthchecks
 
 Every unit has a `HealthCmd`. **`podman exec` is not enough to test one.** `exec` skips the shell step Quadlet adds, so a
 command with nested quotes passes under `exec` and then fails as a real healthcheck (`Unterminated quoted string`). That
 happened to the machine-learning container. Prefer commands with no quoting (the Immich ML image ships its own checker,
 `python3 /usr/src/healthcheck.py`), and after deploying check `podman inspect <name> --format '{{.State.Health.Status}}'`.
 
-## Restarts: always set `RestartSec`
+## 🔁 Restarts: always set `RestartSec`
+
+
+
 
 With `Restart=always` and no delay, a container that crashes at start is retried instantly, hits systemd's start limit
 within seconds, and the unit **stays dead** (`Start request repeated too quickly`). Every unit here has `RestartSec=5`.
 Tested: with Prometheus deliberately broken it retried about every 5 seconds for over a minute, and when I repaired it, it
 recovered by itself in 5 seconds.
 
-## Machine-specific settings: drop-ins
+## 🔗 Who restarts with whom
+
+Units that `Require` each other restart together. Measured, not guessed:
+
+![Which units restart together because of Requires](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/requires-chains.svg)
+
+## 🧩 Machine-specific settings: drop-ins
 
 Put things that differ per machine in a drop-in folder next to the unit, `~/.config/containers/systemd/jellyfin.container.d/`: `10-local.conf` for
 Jellyfin's public address, and at most one `20-gpu.conf` for your graphics (see [Hardware Acceleration](Hardware-Acceleration)).

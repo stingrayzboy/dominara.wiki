@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="426" viewBox="0 0 1280 426" role="img" aria-label="How long each service was down">
+<title>How long each service was down</title>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="426" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="40" y="50" font-size="28" font-weight="800" fill="#0f172a" text-anchor="start" >How long each service was down</text>
+<text x="40" y="78" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >Real server, during the 3 December deploy (polled from another computer about every 0.5 s)</text>
+<path d="M360.0 104V364" stroke="#e2e8f0" stroke-width="2"/>
+<text x="360.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >0 s</text>
+<path d="M512.0 104V364" stroke="#e2e8f0" stroke-width="2"/>
+<text x="512.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >6 s</text>
+<path d="M664.0 104V364" stroke="#e2e8f0" stroke-width="2"/>
+<text x="664.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >12 s</text>
+<path d="M816.0 104V364" stroke="#e2e8f0" stroke-width="2"/>
+<text x="816.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >18 s</text>
+<path d="M968.0 104V364" stroke="#e2e8f0" stroke-width="2"/>
+<text x="968.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >24 s</text>
+<path d="M1120.0 104V364" stroke="#e2e8f0" stroke-width="2"/>
+<text x="1120.0" y="98" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" >30 s</text>
+<text x="346" y="138" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Jellyfin</text>
+<rect x="360" y="116" width="633.3333333333334" height="32" rx="8" fill="#7c3aed"/>
+<text x="1005.3333333333334" y="139" font-size="17" font-weight="700" fill="#4c1d95" text-anchor="start" >≈ 25 s</text>
+<text x="346" y="190" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Grafana</text>
+<rect x="360" y="168" width="582.6666666666667" height="32" rx="8" fill="#2563eb"/>
+<text x="954.6666666666667" y="191" font-size="17" font-weight="700" fill="#1e3a8a" text-anchor="start" >≈ 23 s</text>
+<text x="346" y="242" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Immich</text>
+<rect x="360" y="220" width="177.33333333333334" height="32" rx="8" fill="#0d9488"/>
+<text x="549.3333333333334" y="243" font-size="17" font-weight="700" fill="#134e4a" text-anchor="start" >≈ 7 s</text>
+<text x="346" y="294" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Nextcloud</text>
+<rect x="360" y="272" width="50.666666666666664" height="32" rx="8" fill="#16a34a"/>
+<text x="422.6666666666667" y="295" font-size="17" font-weight="700" fill="#14532d" text-anchor="start" >≈ 2 s</text>
+<text x="346" y="346" font-size="17" font-weight="600" fill="#0f172a" text-anchor="end" >Prometheus</text>
+<rect x="360" y="324" width="20.26666666666667" height="32" rx="8" fill="#64748b"/>
+<text x="392.26666666666665" y="347" font-size="17" font-weight="700" fill="#334155" text-anchor="start" >under 1 s</text>
+<text x="40" y="404" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >Jellyfin and Grafana include a deliberate stop to copy their configuration first. The other services only restarted.</text>
+</g>
+</svg>

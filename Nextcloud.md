@@ -1,13 +1,16 @@
-# Nextcloud
+![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-services.svg)
 
+# ☁️ Nextcloud
+
+> [!NOTE]
 > **Verified:** running, version 35.0.3. **Not verified:** sync from a client device, background
 > jobs. Docs: https://docs.nextcloud.com/
 
-## What it is
+## 👋 What it is
 
 File sync and sharing, like a private Dropbox, with calendars, contacts and apps.
 
-## Parts
+## 🧱 Parts
 
 | Container | Job |
 | --- | --- |
@@ -17,7 +20,7 @@ File sync and sharing, like a private Dropbox, with calendars, contacts and apps
 
 Files live in `~/homeserver/data/nextcloud`, the app in `~/homeserver/appdata/nextcloud/html`.
 
-## Settings that trip people up
+## 🪤 Settings that trip people up
 
 - **Trusted domains.** Set `NEXTCLOUD_TRUSTED_DOMAINS` to the address you browse to (the LAN address,
   and the Tailscale name if you use it) or you get an "untrusted domain" page.

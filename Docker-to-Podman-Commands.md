@@ -1,8 +1,11 @@
-# Docker to Podman Commands
+![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-learn.svg)
+
+# 🔁 Docker to Podman Commands
 
 If you know Docker, you already know most of Podman. This page maps the commands you use every day,
 then covers the places where Podman behaves differently, which is where people get stuck.
 
+> [!NOTE]
 > **What I verified (3 December 2026, Podman 5.7.0, systemd 259, Ubuntu 26.04.1 LTS):** on my server I
 > ran `podman ps`, `inspect`, `exec`, `logs`, `stats --no-stream`, `port`, `healthcheck run`,
 > `system df`, `unshare`, `auto-update --dry-run` and `network inspect`, and tested `podman stop` on a
@@ -10,13 +13,13 @@ then covers the places where Podman behaves differently, which is where people g
 > that I have **not** run here. Where a behaviour is my understanding and not something I tested, the
 > page says so.
 
-## Muscle memory: three options
+## 🧠 Muscle memory: three options
 
 1. **Just type `podman`.** It accepts nearly the same options as `docker`.
 2. **`alias docker=podman`** in your shell. Fine for typing; scripts that call `docker` ignore it.
 3. **The `podman-docker` package** installs a real `docker` command that runs Podman. I have not installed it.
 
-## The everyday commands
+## ⌨️ The everyday commands
 
 | Task | Docker | Podman | Note |
 | --- | --- | --- | --- |
@@ -48,7 +51,7 @@ then covers the places where Podman behaves differently, which is where people g
 | Daemon and host info | `docker info` | `podman info` | There is no daemon, so it reports the host |
 | Events | `docker events` | `podman events` | |
 
-## Compose files
+## 📄 Compose files
 
 | Docker | Podman |
 | --- | --- |
@@ -58,7 +61,7 @@ then covers the places where Podman behaves differently, which is where people g
 
 See [Why Podman and Quadlet](Why-Podman-and-Quadlet) for how a Compose service maps to a unit.
 
-## In this project: the Compose habits and their replacements
+## 🔄 In this project: the Compose habits and their replacements
 
 | You would type | Here, type |
 | --- | --- |
@@ -69,7 +72,7 @@ See [Why Podman and Quadlet](Why-Podman-and-Quadlet) for how a Compose service m
 | `docker compose ps` | `podman ps` |
 | `docker compose pull && up -d` | change the tag in `quadlet/`, validate, then deploy. See [Updating and Rollback](Updating-and-Rollback) |
 
-## Where Podman behaves differently
+## ⚠️ Where Podman behaves differently
 
 ### 1. Containers belong to a user
 
@@ -159,7 +162,7 @@ uses bind mounts. Rootless is confirmed: `podman info` reports
 - **`podman generate systemd`:** the older way to make units, now deprecated in favour of Quadlet.
 - **Docker Desktop on a Mac:** Podman uses `podman machine`, a small Linux VM.
 
-## Podman-only commands worth knowing
+## ✨ Podman-only commands worth knowing
 
 | Command | What it does |
 | --- | --- |
@@ -169,7 +172,7 @@ uses bind mounts. Rootless is confirmed: `podman info` reports
 | `podman unshare` | Runs a command inside the rootless user namespace |
 | `podman pod` | Groups containers that share a network, like a Kubernetes pod |
 
-## When something is confusing
+## 🆘 When something is confusing
 
 1. `podman ps -a`, with and without `sudo`. Is it under the other user?
 2. `systemctl --user status <name>` and `journalctl --user -u <name> -n 100`.
