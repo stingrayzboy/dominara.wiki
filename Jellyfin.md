@@ -31,7 +31,7 @@ repeat a line that is in the base unit. **A GPU file on a machine without the de
 
 ## 🚀 First run
 
-1. Open `http://<server-ip>:8096` and finish the wizard.
+1. Open `http://<server-ip>:8096` and finish the wizard. In the address drop-in (`10-local.conf`) keep the `:8096`, or apps that discover the server on your network get an address with no port.
 2. Add libraries: Movies to `/media/movies`, TV to `/media/tv`, Music to `/media/music`.
 3. Name files the way Jellyfin expects (for example `Movies/Film Name (2020)/Film Name (2020).mkv`).
    Its documentation lists the rules for TV and music.

@@ -91,6 +91,24 @@ Before this test I told you the real server's Nextcloud data folder was "empty (
 the folder (it is owned by a mapped ID) and printed 4 KB. Measured through `podman unshare`, it is **67 MB in 116 files**,
 including a user folder, and `appdata` is 3.2 GB, not 2.8 GB. The same permission problem is why restic skipped it in problem 6.
 
+## 🔁 Second run: a fresh agent, only the README and AGENTS.md
+
+I repeated the test on a **new VM** with an agent that had never seen the project and was given only the repo. Verdicts, from its report:
+
+| # | Criterion | Verdict |
+| :-: | --- | :-: |
+| 1 | Reach a healthy stack from the docs alone | ⚠️ Partial: first start took 13 min on a slow link, the ML container hit its 300 s start timeout, and some `sed` edits were undocumented |
+| 2, 3 | Services answer, data survives a restart | ✅ Pass |
+| 4 | Reboot and hard-reset recovery | ✅ Pass (one doc gap) |
+| 5 | Secrets handling and drift check | ⚠️ Partial: the drift mask was narrower than documented, and rollback wording was wrong |
+| 6, 8, 9 | Hardware path, no-GPU path, wording checks | ✅ Pass |
+| 7 | Backup and restore | ⚠️ Partial: missing passphrase step and no in-place restore |
+
+It logged 16 findings. All were fixed in the repo (`6a2fb5f`): ML timeout 900 s, exporter `RestartSec=5`, Jellyfin published URL now
+`http://IP:8096` (without the port, LAN discovery returns an address with no port), a wider secret mask, a copy-paste block for the env files,
+the Samba and SMART `sed` steps, the restic passphrase step, and tested in-place restores of a file and of the Immich database
+(47 s to healthy, no errors). Not yet re-run from scratch after those fixes.
+
 ## ➡️ What happens next
 
 The same changes then went to the real server: see the [Real-Server Deploy Log](Real-Server-Deploy-Log). See also the [Roadmap](Roadmap).

@@ -37,7 +37,8 @@ Three copies of your data, on two kinds of storage, with one copy offsite.
 
 ```bash
 sudo apt install restic
-export RESTIC_REPOSITORY=/mnt/backup/restic RESTIC_PASSWORD_FILE=~/.restic-pw   # chmod 600 the passphrase file
+export RESTIC_REPOSITORY=/mnt/backup/restic RESTIC_PASSWORD_FILE=~/.restic-pw
+openssl rand -base64 24 > ~/.restic-pw; chmod 600 ~/.restic-pw   # keep a copy elsewhere: lose it and the backup is unreadable
 restic init                                                                       # once
 
 mkdir -p ~/backup-dumps                                                           # 1. dump the databases first
@@ -75,6 +76,19 @@ dump into `data/photos/backups`, but that is on the same disk, so it is not a ba
 | `restic check` | No errors |
 | Load `immich.sql.gz` into a scratch Postgres container using **the same Immich image** | 86 of 86 tables and 205 of 205 test rows. A plain `postgres` image won't do: Immich needs its vector extensions |
 | A second backup with nothing changed | Seconds, and the repository grew by almost nothing |
+
+### ♻️ Restoring in place (tested on a VM)
+
+```bash
+# one file: same checksum, original owner (33:33)
+podman unshare restic restore latest --target / --include ~/homeserver/data/<path-to-the-file>
+
+# the Immich database: 85 tables, no errors, Immich healthy in 47 s
+systemctl --user stop immich-server.service
+podman exec immich-database psql -U <user> -d postgres -c "DROP DATABASE <db> WITH (FORCE)" -c "CREATE DATABASE <db> OWNER <user>"
+gunzip -c ~/backup-dumps/immich.sql.gz | podman exec -i immich-database psql -U <user> -d <db> -q
+systemctl --user start immich-server.service
+```
 
 ### 📝 Still to do
 
