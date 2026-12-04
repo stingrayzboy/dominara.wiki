@@ -58,6 +58,25 @@ I recorded a checksum, owner and mode for all **28,848 files** and put a marker 
 3. **Nextcloud's database dump could not be loaded** into a fresh database server: its tables belong to a role Nextcloud made itself (`oc_admin`), and a normal dump leaves roles out. The backup now dumps the roles too and the restore loads them first.
 4. Jellyfin and Immich's machine-learning container would not start: their units mount cache folders the backup skips. The rebuild now creates every folder a unit mounts.
 
+## 🧯 The first real run froze my server (4 December)
+
+I started the first backup on my real server in a hot room. About 40 seconds in, the whole machine stopped answering (ping, SSH, everything) with the fans at full speed. I had to power-cycle it. What the evidence said, and what I did:
+
+| Question | Answer from the evidence |
+| --- | --- |
+| Heat? | **No.** Prometheus kept data to the last second: hottest core 81 °C (limit 94), throttle counter unchanged. |
+| Memory or load? | **No.** 4.5 GB free, CPU 45%, load 0.8. |
+| What else was happening? | The automatic `apt-daily-upgrade` job was replacing system packages (the util-linux libraries, rsyslog) and re-executing systemd at the same moment, 16 seconds before the log stops. The package database was left consistent (`dpkg --audit` clean). |
+| Logs? | The journal simply ends: no kernel error, no thermal event, no out-of-memory. A sudden freeze, not a graceful failure. |
+| Cause? | **Not proven.** Two suspects: the upgrade colliding with the backup, or the bus-powered USB drive straining its port. |
+| Was the backup harmed? | No. The repository was intact (1.4 GB written, no snapshot yet, one stale lock). Restic only commits whole snapshots. |
+
+Because the cause is not proven, the scripts now avoid both suspects and add a heat guard: the backup **waits while a package upgrade runs**, uses **at most two cores and 3 GB** at the lowest priority, **clears a stale lock** left by a crashed run, and **pauses restic at 88 °C** and resumes at 80 °C. I tested each on the VM: the guard paused at a pretend 95 °C and resumed at 70 °C and finished cleanly; a killed run left a lock that the next run cleared; with a fake `dpkg` running it waited, then ran; under systemd the limits showed as 2 cores, 3 GB, `GOMAXPROCS=2`.
+The test caught a bug in my own check: the helper called `unattended-upgr` runs on every Ubuntu machine all the time, so waiting for it would have blocked every nightly run forever.
+The first run on the real server will be supervised, in a cool room, with the drive in a rear USB port (or on a powered hub).
+
+**A second discovery from the same event: drive letters are not stable.** After the reboot the SSD was `sdb` and the USB drive `sda`. `smartd` and the SMART exporter were pinned to `sda`, so `smartd` failed ("Unable to register device /dev/sda") and the exporter read the wrong disk: the SSD had **no SMART monitoring** until fixed. Configuration now uses the drive's permanent name under `/dev/disk/by-id/`, and `scripts/drift.sh` flags a letter and a failed `smartd`.
+
 ## 🚀 The setup, in one command
 
 With the USB drive plugged in, on the server:
