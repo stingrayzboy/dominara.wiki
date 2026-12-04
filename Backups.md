@@ -3,9 +3,45 @@
 # 🛟 Backups
 
 > [!WARNING]
-> **Status: no backup is running on my real server yet.** Everything lives on one SSD. If it fails, the photos, files and
-> databases are gone. The procedure below **was run on a clean test VM, including a restore** ([report](Clean-Install-Test-Report)),
-> but I have not set it up on my own server.
+> **Status: the backup is built and tested on a VM; it is not running on my real server yet.** It needs me at the keyboard (sudo, and a typed
+> confirmation before the USB drive is erased). Until then everything on my server lives on one SSD.
+
+## 🚀 The setup, in one command
+
+With the USB drive plugged in, on the server:
+
+```bash
+scripts/setup-backup.sh
+```
+
+It shows the drive and what is on it, **erases it only after you type `ERASE sdb`**, makes one ext4 partition mounted at `/mnt/backup` by UUID (with `nofail`, so a missing drive never blocks boot),
+installs restic, makes the encryption password (typed, or generated and shown once; lose it and the backup cannot be read), starts the encrypted repository and installs these:
+
+| Script | When | What |
+| --- | --- | --- |
+| `backup/backup.sh` | nightly 03:30 | Dumps both databases and checks them, `restic backup` under `podman unshare`, keeps 7 daily / 4 weekly / 12 monthly, writes metrics. **Refuses to run if the right drive is not mounted**. A restic warning counts as a failed backup |
+| `backup/verify.sh` | Sundays 05:30 | `restic check` (a random tenth; everything on the first Sunday of a month), restores the database dumps, restores 20 random files and compares them byte for byte with the live copies |
+| `backup/restore.sh` | when needed | `list`, `ls`, `get` into a new folder (never over live data), `db immich` or `db nextcloud` (`--load` replaces the live database after a typed confirmation) |
+
+The Performance dashboard has a Backup section, and `scripts/drift.sh` fails if a timer stopped, the drive is missing, the last good backup is over 36 hours old or the last restore test failed.
+
+### 🧪 What the test on the VM showed
+
+I used a loop-device file as a fake USB drive (6 GB) and test data that included Nextcloud files owned by uid 33.
+
+| Test | Result |
+| --- | --- |
+| First backup, then a second with nothing changed | 10 s and 6 s |
+| Restore a Nextcloud folder with `restore.sh get` | Identical bytes, owner `33:33` kept |
+| Weekly verify | 20 of 20 random files matched, both database dumps restored and complete |
+| Replace the Immich database from the dump (a table added after the snapshot) | Back to the snapshot (86 tables to 85), Immich healthy in 46 s |
+| **Drive unplugged** | Backup refused, metric set to failed, nothing written to the SSD |
+| **A live file changed behind the backup's back** (same size and date) | Verify reported 1 different file and failed |
+| **A stored pack damaged** | `restic check` named the damaged blobs and verify failed; after putting it back verify passed |
+| **Timer stopped, drive missing, backup 55 h old** | `drift.sh` flagged all three |
+| Typing anything but the confirmation, or naming the system disk | Nothing was changed |
+
+Two things the tests caught in my own scripts: `restic ls` is not recursive unless you ask, so the first version of the weekly check compared 1 file instead of 20, and a 10% random read can miss a damaged pack, hence the full read once a month.
 
 ## 💎 What is irreplaceable
 
@@ -33,7 +69,7 @@ Three copies of your data, on two kinds of storage, with one copy offsite.
 2. A nightly copy to an **external USB drive**.
 3. A copy **offsite**: Backblaze B2, or another machine on your Tailscale network.
 
-## 🧪 The procedure (run and restored on a test VM)
+## 🔧 What the scripts do by hand (for understanding)
 
 ```bash
 sudo apt install restic
@@ -92,9 +128,10 @@ systemctl --user start immich-server.service
 
 ### 📝 Still to do
 
-- A systemd timer that runs this nightly, and an alert when the last success is more than a day old.
-- The second and third copies: an offsite one (Backblaze B2, or a machine on your Tailscale network).
-- Run it for real on my server.
+- Run the setup on my real server, then the first backup (slow on a 5400 rpm USB drive).
+- Alerts: the dashboard shows an old backup, but nothing notifies me yet.
+- The second and third copies: an offsite one (Backblaze B2, or a machine on my Tailscale network). The USB drive is one copy in the same room.
+- SMART monitoring for the USB drive itself.
 
 ## 🏋️ Restore drills
 
@@ -102,6 +139,7 @@ A backup you have never restored is a guess.
 
 - [x] Restore a folder of files to a temporary place and compare checksums (done on a test VM).
 - [x] Restore the Immich database dump into a test container (done on a test VM).
+- [x] Both done again by `verify.sh` on the VM, automatically every week once it is set up.
 - [ ] Do both again from my real server's backup.
 - [ ] Note how long it took: ______
 

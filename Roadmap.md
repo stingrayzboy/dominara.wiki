@@ -9,7 +9,8 @@ What is missing, honestly, in rough order of importance.
 
 | | Item | Why |
 | :-: | --- | --- |
-| [ ] | **A backup of anything that matters** | Nothing irreplaceable is on the server today (`Shared` and `homevideos` are copies of originals kept on another computer, and Immich and Nextcloud hold only trial data). That changes the day I start using them for real. The procedure is tested on a VM: see [Backups](Backups). |
+| [x] | **Backup tooling: nightly, encrypted, restore-tested** | `scripts/setup-backup.sh`, `backup.sh`, `verify.sh` and `restore.sh`, with a dashboard section and a drift check. Built and tested on the VM; see [Backups](Backups). |
+| [ ] | **Run the backup on my real server** | The 1 TB USB drive is attached; the setup needs me at the keyboard. Original item: | Nothing irreplaceable is on the server today (`Shared` and `homevideos` are copies of originals kept on another computer, and Immich and Nextcloud hold only trial data). That changes the day I start using them for real. The procedure is tested on a VM: see [Backups](Backups). |
 | [ ] | **Test the AMD and NVIDIA paths** | The [Hardware Acceleration](Hardware-Acceleration) guide covers them from upstream documentation, but I have no such GPU on a Linux machine. Only Intel is verified. |
 | [ ] | **Change the SSH password** | It is the same as Grafana's and appeared in session logs. |
 | [ ] | **Alerts** (ntfy or Telegram) | SMART and container data is collected, and Prometheus now reports the real SMART exporter as up, but nothing tells me when something fails. |
