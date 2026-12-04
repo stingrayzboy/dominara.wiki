@@ -80,7 +80,7 @@ I started the first backup on my real server. About 40 seconds in, the whole mac
 
 **What I changed:**
 - The backup is **parked** until the cooling is fixed.
-- A small service now sets the CPU to its base speed (no turbo, 30 W sustained, 45 W bursts) so it cannot spike; see `host/system/homeserver-cpu-cap.service`. The cost is speed (single-thread work at 2.1 GHz instead of up to 3.5 GHz), which a home server does not notice.
+- A CPU cap service exists (no turbo, 30 W sustained, 45 W bursts: `host/system/homeserver-cpu-cap.service`), but **I chose not to apply it on my server**: I would rather keep the speed and fix the cooling. That means a big burst of work can trip the thermal protection again, so heavy jobs stay small until the cooling is sorted.
 - The backup scripts keep their own safeguards: they wait for package upgrades, use at most two cores and 3 GB, clear a stale lock and pause restic at 88 °C.
 - Still to do by hand: clean the vents and check the fan and thermal paste on the heatsink. A mini PC this age often has dried paste and a clogged heatsink.
 
