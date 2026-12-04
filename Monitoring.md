@@ -32,6 +32,12 @@ Prometheus runs as user 65534 and Grafana as 472 inside their containers, and ne
 Run the two `podman unshare chown` lines in [Base Setup](Base-Setup), or Prometheus crashes with
 `Unable to create mmap-ed active query log` and Grafana goes down with it.
 
+## 🖥️ The web console (Cockpit)
+
+A browser console for the server: live graphs, logs, services, storage and SMART health, updates, a terminal, and my Podman containers. It listens on **9091**, because Cockpit's default port 9090 is Prometheus's here, and the port setting is installed **before** the package so Cockpit can never take 9090 at boot ahead of Prometheus.
+Treat it like SSH: it can run commands as root for a user with sudo. It is open to my LAN and Tailscale only in `ufw`, never forwarded on the router, signs out after 15 idle minutes, and uses a self-signed certificate (accept the warning once). Steps are in the README, "A web console for the server".
+The Quadlet services restart themselves, so I start and stop them from Cockpit's Services page (User services), not from the Podman page.
+
 ## 📊 Set up Grafana
 
 1. Run `scripts/install-grafana-provisioning.sh` from the repo, then start Grafana. It loads both data sources and both dashboards from files, so a rebuilt server needs no clicking. (Prometheus is at `http://host.containers.internal:9090`, **not `localhost`:** Grafana is on its own network. See the [Network Audit](Network-Audit).)

@@ -2,6 +2,9 @@
 
 # 🛟 Backups
 
+> [!IMPORTANT]
+> **Status on my own server: removed again (4 December).** The first backup shut the machine down twice (see the incident below). Everything on this page was tested on a VM, including a full rebuild, and stays here. I will try again once the cooling is fixed and the CPU cap is applied.
+
 > [!NOTE]
 > **The backup is optional.** Nothing else in the project depends on it: the server installs, runs, updates and passes the drift check without one, and the dashboard's Backup panels just say "Not set up". It is recommended, because one SSD holding everything is a real risk once your photos matter.
 
