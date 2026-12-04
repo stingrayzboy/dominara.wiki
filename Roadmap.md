@@ -25,8 +25,8 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **The SMART exporter's once-a-minute warning** | `smartctl` exit status 4 on every read. Harmless so far, but noise in the Logs dashboard. |
 | [ ] | **Check the CPU's cooling** | It reaches about 95 °C under moderate load. Dust, thermal paste or a BIOS fan setting are the suspects; cause unknown. The new throttling panels show whether it ever costs speed. |
 | [ ] | **Watch two SSD counters** | 148 unexpected power losses and 33 cable (CRC) errors, both lifetime counts. Only a number that grows matters. |
-| [ ] | **Pin the SMART exporter on the real server** | Pinned in git (v0.15.0 plus digest, the version already running) and installed on the VM. The real server's unit is a root-level file, so it needs one sudo step from me. |
-| [ ] | **Switch the real server to Grafana files** | Data sources and both dashboards now load from files in git and the VM was rebuilt that way. The real server still holds them in its database until I run the install script. |
+| [x] | **SMART exporter pinned** | `v0.15.0` plus digest in git and installed on the real server and the VM (the version that was already running). Drift check clean on 4 December. |
+| [x] | **Grafana data sources and dashboards as files** | Loaded from `monitoring/grafana/provisioning` on the real server and the VM; a rebuild needs no clicking. Only Node Exporter Full is still imported by hand. |
 | [ ] | **Second disk**, data apart from the OS | Also makes a local backup easy. |
 | [ ] | **SSH keys only** | Passwords are still accepted. |
 | [ ] | **HTTPS** through Tailscale | The apps are plain HTTP on the LAN. |
