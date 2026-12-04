@@ -39,6 +39,8 @@ Run the two `podman unshare chown` lines in [Base Setup](Base-Setup), or Prometh
 3. Import dashboard ID **1860**, "Node Exporter Full" by hand: it is the only one not kept in git.
 4. Disk health is already inside the Performance dashboard.
 
+**A trap found the day after:** the dashboards used to have a "Data source" picker. When the data sources were recreated from files, their IDs changed, and a bookmark or open tab from before (its address carries `var-ds=<old id>`) turned **every panel into "No data"** with a red warning triangle. It looked like the server was broken when only the link was stale, and it showed up on a phone over Tailscale while the browser on the LAN was fine. The dashboards now point straight at the two fixed data sources and the picker is gone, so an old link is simply ignored. (Node Exporter Full, imported by hand, keeps its own picker: if its panels go blank, choose Prometheus in the box at the top.)
+
 Provisioned dashboards cannot be saved from the browser. To change one, edit `make_performance_dashboard.py`, regenerate, and run the script again.
 One trap, found on the test VM: a data source made by hand with the same name as a provisioned one made Grafana exit at start-up ("data source not found"). The provisioning file now deletes same-named sources first.
 
