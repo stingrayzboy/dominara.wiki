@@ -93,6 +93,15 @@ After the second clean-install run, three more changes went to the real server w
 I deleted the 511 MB `predeploy-<time>` copy. A plain `rm` failed on container-owned files, so it needed `podman unshare rm -rf`. A key-based SSH login
 replaced password logins for this work. The SMART exporter's `RestartSec=5` is a root-level change that needs sudo, so it was left for the owner to apply; a later drift check found it in place.
 
+## 🔁 4 December: Grafana from files
+
+| What changed | What restarted | Checked |
+| --- | --- | --- |
+| `grafana.container` mounts `~/homelab/monitoring/grafana-provisioning`; the two data sources and the Performance and Logs dashboards now load from files | Grafana only (about 45 s to healthy) | Both data sources and both dashboards report `provisioned`; a query through Grafana reaches Prometheus and Loki; Performance and Node Exporter Full screenshots draw live data; drift check clean except the SMART unit |
+
+Before it, I copied `grafana.db` aside (`grafana.db.bak-20261204`) as the way back. This server's hand-made sources were named `prometheus` and `loki`, so the provisioning file also deletes those lowercase names. I first recreated exactly that state on the test VM and confirmed Grafana started. The hand-imported Node Exporter Full dashboard uses a data-source variable, so recreating the data sources did not break it.
+The SMART exporter's image pin is a root-level change, so it was staged in the home folder for the owner to install with sudo.
+
 ## 📌 Still open
 
 - No backup is running. The irreplaceable files are copies of originals elsewhere.
