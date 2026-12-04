@@ -19,19 +19,19 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **Test the real features** | I have not used Immich or Nextcloud for anything beyond the trial data, or played a video in Jellyfin as part of these tests. |
 | [ ] | **UPS** with a clean shutdown | The VM survived a hard reset with no lost commits, but a virtual disk is not my consumer SSD. |
 | [ ] | **Stop the test VM when idle** | Its Jellyfin answers LAN discovery, so apps may list two servers. |
-| [ ] | **Re-run a clean install with the second run's fixes** | Sixteen findings were fixed in the repo and deployed to my server, but nobody has repeated the whole install from scratch with them. |
 | [ ] | **Container and endpoint monitoring** | The [Performance dashboard](Monitoring) lists it as not visible: no per-container CPU or memory, no check that Jellyfin, Immich and Nextcloud answer web requests. |
 | [ ] | **Alerts for the new log counters** | Failed SSH logins, kernel trouble and restart loops are counted on the Logs dashboard, but nothing notifies you. |
 | [ ] | **Traces (only if something can emit them)** | Nothing in this stack produces traces today. See [Monitoring](Monitoring). |
 | [ ] | **The SMART exporter's once-a-minute warning** | `smartctl` exit status 4 on every read. Harmless so far, but noise in the Logs dashboard. |
 | [ ] | **Check the CPU's cooling** | It reaches about 95 °C under moderate load. Dust, thermal paste or a BIOS fan setting are the suspects; cause unknown. The new throttling panels show whether it ever costs speed. |
 | [ ] | **Watch two SSD counters** | 148 unexpected power losses and 33 cable (CRC) errors, both lifetime counts. Only a number that grows matters. |
-| [ ] | **Pin the SMART exporter** | It runs on `:latest`. Its unit is a root-level file, so changing it needs sudo on the server. (`RestartSec=5` is already applied there: the drift check on 3 December found it in place.) |
-| [ ] | **Grafana dashboards as files** | The Performance dashboard's JSON and generator are in git, but Grafana still holds it in its database, so a rebuild means importing it by hand. |
+| [ ] | **Pin the SMART exporter on the real server** | Pinned in git (v0.15.0 plus digest, the version already running) and installed on the VM. The real server's unit is a root-level file, so it needs one sudo step from me. |
+| [ ] | **Switch the real server to Grafana files** | Data sources and both dashboards now load from files in git and the VM was rebuilt that way. The real server still holds them in its database until I run the install script. |
 | [ ] | **Second disk**, data apart from the OS | Also makes a local backup easy. |
 | [ ] | **SSH keys only** | Passwords are still accepted. |
 | [ ] | **HTTPS** through Tailscale | The apps are plain HTTP on the LAN. |
 | [ ] | **Nextcloud background jobs** via cron | Still on the default. |
+| [x] | **Clean install of everything from 4 December, on the VM** | Rebuilt from empty folders with `deploy.sh`: secrets created, 13 containers up, Grafana loaded from files, no drift. See the [report](Clean-Install-Test-Report). Found and fixed one Grafana start-up bug. |
 | [x] | **Fresh-agent clean-install test** | An agent with only the README and `AGENTS.md` built a second fresh VM. Three criteria were partial and sixteen findings came out; all fixed. See the [report](Clean-Install-Test-Report). |
 | [x] | **Intel GPU metrics** | A no-root script feeds node-exporter. Verified on the real server: about 0% busy at idle, 99.7% during a hardware encode. See [Monitoring](Monitoring). |
 | [x] | **Secrets: asked for, or generated and shown once** | `scripts/setup-secrets.sh`, also offered by `deploy.sh --apply` when the password files are missing. Never overwrites, refuses half-finished sets, keeps passwords out of logs when no person is present. See [Podman and Quadlet](Podman-and-Quadlet). |

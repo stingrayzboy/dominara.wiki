@@ -107,7 +107,22 @@ I repeated the test on a **new VM** with an agent that had never seen the projec
 It logged 16 findings. All were fixed in the repo (`6a2fb5f`): ML timeout 900 s, exporter `RestartSec=5`, Jellyfin published URL now
 `http://IP:8096` (without the port, LAN discovery returns an address with no port), a wider secret mask, a copy-paste block for the env files,
 the Samba and SMART `sed` steps, the restic passphrase step, and tested in-place restores of a file and of the Immich database
-(47 s to healthy, no errors). Not yet re-run from scratch after those fixes.
+(47 s to healthy, no errors).
+
+## 🔁 Third run: everything from December 4, rebuilt from empty folders
+
+On the test VM I moved the old state aside (reversible), recreated the empty folders from the README, copied the configs and ran `scripts/deploy.sh --apply` from the Mac. Run by me, not by a fresh agent, so it checks the new pieces rather than whether the README stands alone.
+
+| Check | Result |
+| --- | :-: |
+| `deploy.sh` found no env files, created all five (mode 600, no `CHANGE_ME`) without printing a password | ✅ |
+| 13 containers started; 11 healthy, plus `loki` and `alloy` (no healthcheck by design); all healthy about 100 s in | ✅ |
+| Prometheus targets: node, prometheus, loki, alloy, smartctl all up | ✅ |
+| Grafana data sources `Prometheus` and `Loki` and both dashboards (49 and 19 panels) loaded from files, `provisioned=true`, no clicking | ✅ |
+| Logs reach Loki (8,908 lines in 10 minutes) | ✅ |
+| `scripts/drift.sh`: no drift (after the VM's root-level SMART unit was replaced by the pinned one) | ✅ |
+
+**One real bug found and fixed first:** a data source made by hand with the same name as a provisioned one made Grafana exit at start-up ("data source not found"). It would have hit my real server. The provisioning file now deletes same-named sources first; the second attempt on the VM took over both data sources and both dashboards cleanly.
 
 ## ➡️ What happens next
 

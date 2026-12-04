@@ -34,11 +34,13 @@ Run the two `podman unshare chown` lines in [Base Setup](Base-Setup), or Prometh
 
 ## 📊 Set up Grafana
 
-1. Open `http://<server-ip>:3000`.
-2. Add a Prometheus data source at `http://host.containers.internal:9090`. **Not `localhost`:** Grafana is on its own network, so `localhost` is Grafana itself. (See the [Network Audit](Network-Audit).)
-3. Add a Loki data source at `http://loki:3100` (Grafana and Loki share the `monitoring` network, so the name works).
-4. Import dashboard ID **1860**, "Node Exporter Full", and from the repo's `monitoring/grafana/dashboards/` the `performance.json` and `logs.json` files.
-5. Disk health is already inside the Performance dashboard.
+1. Run `scripts/install-grafana-provisioning.sh` from the repo, then start Grafana. It loads both data sources and both dashboards from files, so a rebuilt server needs no clicking. (Prometheus is at `http://host.containers.internal:9090`, **not `localhost`:** Grafana is on its own network. See the [Network Audit](Network-Audit).)
+2. Open `http://<server-ip>:3000`.
+3. Import dashboard ID **1860**, "Node Exporter Full" by hand: it is the only one not kept in git.
+4. Disk health is already inside the Performance dashboard.
+
+Provisioned dashboards cannot be saved from the browser. To change one, edit `make_performance_dashboard.py`, regenerate, and run the script again.
+One trap, found on the test VM: a data source made by hand with the same name as a provisioned one made Grafana exit at start-up ("data source not found"). The provisioning file now deletes same-named sources first.
 
 ## 🖥️ The Performance dashboard (like Task Manager)
 
