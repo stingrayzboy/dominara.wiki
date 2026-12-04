@@ -6,6 +6,55 @@
 > **Status: the backup is built and tested on a VM; it is not running on my real server yet.** It needs me at the keyboard (sudo, and a typed
 > confirmation before the USB drive is erased). Until then everything on my server lives on one SSD.
 
+## 🧱 What is backed up now: the whole server
+
+About **200 GB** on my server (22% of the 1 TB USB drive): everything under `~/homeserver` (photos, Nextcloud files and app, **movies 47 GB, TV 46 GB, music, home videos 22 GB, `shared` 79 GB**, Jellyfin settings, env files) and `~/homelab` (monitoring configs, Grafana, Prometheus and Loki history, the backup scripts), both databases **with their users**, the unit files and SSH keys that are not in git, and a nightly **root-level snapshot** of `/etc` (Samba and its password database, SMART, SSH, network), the Tailscale identity and lists of packages, disks and network.
+
+Left out on purpose: the live Postgres folders (the dumps replace them), caches that rebuild themselves (Jellyfin's cache, Immich's model cache) and container images (pinned by digest, pulled again).
+
+## 🏗️ Rebuild a dead SSD, or make a copy: `restore-server.sh`
+
+On a fresh Ubuntu install with the same user name and the backup drive attached, with the backup password from your password manager saved as `~/homeserver/appdata/backup/restic-password`:
+
+```bash
+restore-server.sh --mode disaster            # the plan: changes nothing
+restore-server.sh --mode disaster --apply    # asks you to type REBUILD
+```
+
+| Mode | Use it for | Restores machine identity? |
+| --- | --- | --- |
+| `disaster` | Replacing the SSD in **this** machine | Yes: SSH host keys, hostname, Tailscale identity |
+| `clone` | An **additional** server | **No**: it must get its own name, Tailscale device and address, or it would collide with the original |
+
+Neither mode touches `/etc/fstab`, the network config or the user database (the new install's own are right for the new disk; the old ones are copied to `~/restore-host-reference`). It refuses to run over a server that already has data.
+
+### 🌐 Scaling out: what a clone is, and is not
+
+A clone is an **independent copy**. Two copies do not share photos, accounts, watch history or databases, so a load balancer in front of them would show different people different data.
+To scale out for real, the *state* has to leave the box first: the Postgres databases on a shared database server, photos and files on shared storage, Immich and Nextcloud configured for several app servers, and **Jellyfin kept as one instance** (it keeps its library and watch state locally). Stateless helpers such as `immich-machine-learning` can already run on another machine.
+`--mode clone` is then the way to stamp out those app machines with the right software and settings. Today it is a **test copy** or a **warm spare**.
+
+### 🧪 The disaster drill (VM, fake USB drive)
+
+I recorded a checksum, owner and mode for all **28,848 files** and put a marker row in both databases. Then I stopped everything and moved the entire server state aside (the dead SSD), and rebuilt it **from the backup and the password alone**.
+
+| Check | Result |
+| --- | --- |
+| Containers after the rebuild | All 13 healthy |
+| Files | 28,848 of 28,848 present; every photo, video, Nextcloud file and env file byte-identical; the 28,802 Nextcloud files kept owner `33:33` |
+| What differed | 9 files, all rewritten by the apps once they ran again: six `.immich` marker files, two Jellyfin task-state files, one Jellyfin log |
+| Databases | Both marker rows back; 86 and 140 tables; Nextcloud's `oc_admin` role present |
+| `scripts/drift.sh` on the rebuilt server | No drift |
+| `--mode clone` | No SSH host keys, hostname or Tailscale files restored; Samba, SMART and units restored |
+| Wrong password, no mode, a server that already has data | Each refused with a clear message |
+| Time | About 1 minute for 1.1 GB of data. On the real server expect an hour or more from the 5400 rpm drive |
+
+**Four bugs only a full rebuild could find**, all fixed:
+1. Restic exits with an error because it cannot set the owner of `/home` itself (it belongs to the real root). The script now accepts exactly that error and stops on any other.
+2. The first version restored all of `etc/systemd/system`, which would have dragged the old install's snapd, cloud-init and firewall links onto a fresh one. It now restores only what you configured.
+3. **Nextcloud's database dump could not be loaded** into a fresh database server: its tables belong to a role Nextcloud made itself (`oc_admin`), and a normal dump leaves roles out. The backup now dumps the roles too and the restore loads them first.
+4. Jellyfin and Immich's machine-learning container would not start: their units mount cache folders the backup skips. The rebuild now creates every folder a unit mounts.
+
 ## 🚀 The setup, in one command
 
 With the USB drive plugged in, on the server:
@@ -21,6 +70,7 @@ installs restic, makes the encryption password (typed, or generated and shown on
 | --- | --- | --- |
 | `backup/backup.sh` | nightly 03:30 | Dumps both databases and checks them, `restic backup` under `podman unshare`, keeps 7 daily / 4 weekly / 12 monthly, writes metrics. **Refuses to run if the right drive is not mounted**. A restic warning counts as a failed backup |
 | `backup/verify.sh` | Sundays 05:30 | `restic check` (a random tenth; everything on the first Sunday of a month), restores the database dumps, restores 20 random files and compares them byte for byte with the live copies |
+| `backup/host-snapshot.sh` | nightly 03:15, as root | `/etc`, Samba passwords, Tailscale identity and package lists into `~/backup-host` (mode 700). Installed root-owned in `/usr/local/sbin` |
 | `backup/restore.sh` | when needed | `list`, `ls`, `get` into a new folder (never over live data), `db immich` or `db nextcloud` (`--load` replaces the live database after a typed confirmation) |
 
 The Performance dashboard has a Backup section, and `scripts/drift.sh` fails if a timer stopped, the drive is missing, the last good backup is over 36 hours old or the last restore test failed.
@@ -43,7 +93,10 @@ I used a loop-device file as a fake USB drive (6 GB) and test data that included
 
 Two things the tests caught in my own scripts: `restic ls` is not recursive unless you ask, so the first version of the weekly check compared 1 file instead of 20, and a 10% random read can miss a damaged pack, hence the full read once a month.
 
-## 💎 What is irreplaceable
+## 💎 What is irreplaceable (and what the backup now covers)
+
+> The backup is no longer limited to the irreplaceable files. It covers **the whole server**, so a dead SSD means a rebuild, not a rebuild-and-hope. The table below says what matters most; the next section says what is actually backed up.
+
 
 This is the list for a server you really use. **On my own server today** `Shared` (79 GB) and `homevideos` (21 GB) are copies of originals kept on another computer,
 and Immich and Nextcloud hold only trial data, so nothing here is irreplaceable *yet*. The day that changes, set up the backup first.
