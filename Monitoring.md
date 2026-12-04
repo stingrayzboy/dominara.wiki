@@ -38,6 +38,8 @@ A browser console for the server: live graphs, logs, services, storage and SMART
 Treat it like SSH: it can run commands as root for a user with sudo. It is open to my LAN and Tailscale only in `ufw`, never forwarded on the router, signs out after 15 idle minutes, and uses a self-signed certificate (accept the warning once). Steps are in the README, "A web console for the server".
 The Quadlet services restart themselves, so I start and stop them from Cockpit's Services page (User services), not from the Podman page.
 
+**Status:** installed and running on my server. Checked after the install: it answers on 9091 from the LAN, Prometheus kept 9090 with all five scrape targets up, the Podman, storage and update modules are there, and my rootless Podman socket is enabled so the Podman page sees my containers.
+
 ## 🖱️ A desktop in the browser (Webtop)
 
 For when I want a real desktop with mouse and keyboard from any browser, like a remote-desktop app. It is a **Linux desktop (XFCE) in a container**, not the server's own screen: the server stays headless. It runs rootless like everything else, on port **3010** (HTTPS; Grafana has 3000), behind a username and password, capped at 2 cores and 2 GB, and it sees my media and `shared` folders read-only.
