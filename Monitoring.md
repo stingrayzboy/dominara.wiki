@@ -40,21 +40,19 @@ The Quadlet services restart themselves, so I start and stop them from Cockpit's
 
 **Status:** installed and running on my server. Checked after the install: it answers on 9091 from the LAN, Prometheus kept 9090 with all five scrape targets up, the Podman, storage and update modules are there, and my rootless Podman socket is enabled so the Podman page sees my containers.
 
-## 🖱️ A desktop in the browser (Webtop)
+## 🖱️ Tried and removed: a desktop in the browser (Webtop)
 
-For when I want a real desktop with mouse and keyboard from any browser, like a remote-desktop app. It is a **Linux desktop (XFCE) in a container**, not the server's own screen: the server stays headless. It runs rootless like everything else, on port **3010** (HTTPS; Grafana has 3000), behind a username and password, capped at 2 cores and 2 GB, and it sees my media and `shared` folders read-only.
-It is **optional and off by default**: a service in `optional/` runs only if its name is in a local, uncommitted `optional/enabled` file, so nobody who clones the repo gets a desktop they did not ask for. The password goes through the same ask-or-generate flow as the other secrets. Like Cockpit, it is open to my LAN and Tailscale only in `ufw`, never forwarded on the router.
-**Using it**
-- The browser asks for a username and password first (`admin` and the password `deploy.sh` set). That is the desktop's login, not an error.
-- **You are `abc`, not `faraz`.** The desktop is a sandboxed account inside the container, deliberately separate from my server login, so a mistake in it cannot touch my files except the two folders it can read. It cannot be renamed: 14 of the image's start-up scripts name `abc` and re-apply it on every start. For my real shell I run `ssh faraz@<server-ip>` in the desktop's terminal.
-- **The screen is fixed at 1600x900, 96 DPI, 30 fps to start (max 60).** By default the desktop is sized to the browser at its full pixel count: **2944x1600** on my Retina Mac, with tiny text and a lot for the server to encode on its CPU. The fixed size looks larger on my screen and has about 2.7 times fewer pixels to encode, which matters on a machine that has tripped its thermal protection twice. The numbers are `SELKIES_*` variables in the unit; the server locks them, so the page's own resolution picker cannot override them.
+I tried a full Linux desktop (XFCE) in a container, reachable in the browser with mouse and keyboard, and **removed it the same day: I had no use for it.** What I learned:
+- It is a **separate, sandboxed account** (`abc`, the image's built-in user), not my server login, so it could only see the two folders I mounted, and my real shell was an `ssh` away in its own terminal. That is the opposite of what "a desktop for my server" suggests, and it cannot be renamed: 14 of the image's start-up scripts name `abc`.
+- By default it sizes itself to the browser at full pixel count (**2944x1600** on a Retina Mac): tiny text and a lot for the server to encode on its CPU, on a machine that has tripped its thermal protection twice. Fixing that meant a fixed 1600x900 screen, set with `SELKIES_*` variables.
+- **Cockpit already covers what I actually need** from a browser: graphs, logs, services, storage health, updates, a terminal and my containers.
 
-**What went wrong the first time (all mine, all fixed)**
-1. `deploy.sh` used one variable name (`units`) for two things, the staging folder and the restart list. The second use emptied the first, the image lookup failed, and the script stopped after copying the unit but before pulling the image or starting the service. The URL did not open because nothing was listening.
-2. The container's `config` folder did not exist, so Podman refused to start it (`statfs ...: no such file or directory`) and the service retried every 5 seconds. `deploy.sh` now creates every host folder a changed unit mounts.
-3. `Environment=TITLE=Home Server` was split at the space into two settings. Podman's own unit generator showed it in a read-only dry run before anything was deployed. Values with spaces need quotes.
+**Three bugs it exposed in my own tooling, all fixed and worth keeping:**
+1. `deploy.sh` used one variable name (`units`) for the staging folder and for the restart list. The second use emptied the first, the image lookup failed, and the script stopped after copying the unit but before pulling the image or starting the service.
+2. A unit whose mounted host folder does not exist will not start (`statfs ...: no such file or directory`). `deploy.sh` now creates every host folder a changed unit mounts.
+3. `Environment=TITLE=Home Server` was split at the space into two settings. Podman's unit generator showed it in a read-only dry run before anything was deployed. Values with spaces need quotes.
 
-Why a container and not a desktop installed on the host: an installed desktop adds a gigabyte or more of packages and a permanent graphical session on an 8 GB machine that has already tripped its thermal protection twice, and a container can be removed with one command.
+The reusable part stayed: optional services can live in `optional/` and deploy only if named in a local `optional/enabled` file. There are none today.
 
 ## 📊 Set up Grafana
 

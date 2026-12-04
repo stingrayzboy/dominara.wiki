@@ -36,7 +36,6 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **HTTPS** through Tailscale | The apps are plain HTTP on the LAN. |
 | [ ] | **Nextcloud background jobs** via cron | Still on the default. |
 | [x] | **A web console for the server (Cockpit)** | Live graphs, logs, services, storage and SMART health, updates, a terminal and my Podman containers, on port 9091 (Prometheus has 9090). Installed with the port set first, open to my LAN and Tailscale only, signs out after 15 idle minutes. Running; the drift check watches its port. See [Monitoring](Monitoring). |
-| [x] | **A desktop in the browser (Webtop)** | An XFCE desktop in a rootless container on port 3010, optional and off by default, behind a password, capped at 2 cores and 2 GB, fixed at 1600x900. Running on my server. See [Monitoring](Monitoring). |
 | [x] | **Clean install of everything from 4 December, on the VM** | Rebuilt from empty folders with `deploy.sh`: secrets created, 13 containers up, Grafana loaded from files, no drift. See the [report](Clean-Install-Test-Report). Found and fixed one Grafana start-up bug. |
 | [x] | **Fresh-agent clean-install test** | An agent with only the README and `AGENTS.md` built a second fresh VM. Three criteria were partial and sixteen findings came out; all fixed. See the [report](Clean-Install-Test-Report). |
 | [x] | **Intel GPU metrics** | A no-root script feeds node-exporter. Verified on the real server: about 0% busy at idle, 99.7% during a hardware encode. See [Monitoring](Monitoring). |
