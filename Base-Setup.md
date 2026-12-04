@@ -11,42 +11,21 @@
 > connected. **Not configured:** a firewall (I did not check or set one up), and password logins for
 > SSH are still allowed.
 
-## 📦 1. Update and install
+## 📦 What step 2 installs, and why
 
-Security updates (`unattended-upgrades`) are already on in a default Ubuntu Server install, so there is nothing to configure.
-
-```bash
-sudo apt update && sudo apt full-upgrade -y
-sudo apt install -y unattended-upgrades podman samba smbclient smartmontools rsync ffmpeg vainfo
-```
+The commands are in the [README, step 2](https://github.com/stingrayzboy/homeserver#2-install-packages-and-get-this-repo-on-the-server) (one copy-paste block). Security updates (`unattended-upgrades`) are already on in a default Ubuntu Server install.
 
 | Package | Used for |
 | --- | --- |
 | `podman` | Runs the containers |
+| `git` | Fetches this repo |
 | `samba`, `smbclient` | Network shares, and a tool to test them |
 | `smartmontools` | Disk health tests |
-| `rsync` | Copying files and backups |
+| `rsync` | Copying files and deploys |
 | `ffmpeg`, `vainfo` | Video tools, and a way to list what your GPU can encode and decode |
+| `intel-media-va-driver` | Intel integrated graphics for hardware transcoding (AMD: `mesa-va-drivers`; NVIDIA: see [Hardware Acceleration](Hardware-Acceleration); no GPU or a VM: skip) |
 
-## 🎞️ 1b. Graphics driver (only for hardware transcoding)
-
-Pick the line for your machine. Not sure? `lspci -nn | grep -i -E 'vga|3d|display'`, then read [Hardware Acceleration](Hardware-Acceleration).
-
-```bash
-sudo apt install -y intel-media-va-driver intel-gpu-tools    # Intel integrated graphics (5th gen Core and newer): verified
-sudo apt install -y mesa-va-drivers                          # AMD GPU or APU: untested here
-# NVIDIA: driver + NVIDIA Container Toolkit + a CDI spec: see Hardware Acceleration (untested here)
-# No GPU, or a virtual machine: install nothing.
-```
-
-## 🔁 2. Let user services run at boot
-
-```bash
-sudo loginctl enable-linger <user>
-loginctl show-user <user> | grep Linger     # should say Linger=yes
-```
-
-Without linger, rootless containers stop when you log out and do not start at boot.
+`sudo loginctl enable-linger $USER` lets rootless containers keep running after you log out and start at boot. Check it: `loginctl show-user $USER | grep Linger` says `Linger=yes`.
 
 ## 🔑 3. SSH keys
 

@@ -7,7 +7,7 @@
 
 
 > [!NOTE]
-> **Verified:** all 11 containers run this way on my server, with the repo's healthchecks, exact version pins and `RestartSec`
+> **Verified:** all 13 containers run this way on my server, with the repo's healthchecks, exact version pins and `RestartSec`
 > (applied 3 December: see the [deploy log](Real-Server-Deploy-Log)), and the units pass Podman's own Quadlet dry run.
 > **Configured but not enabled:** Jellyfin's weekly auto-update. The timer is off, and no update or rollback has ever run.
 

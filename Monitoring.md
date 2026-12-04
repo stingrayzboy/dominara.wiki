@@ -3,7 +3,7 @@
 # 📈 Monitoring
 
 > [!NOTE]
-> **Verified:** Prometheus scrapes three targets; `smartd` is active; the SMART exporter reports the
+> **Verified:** Prometheus scrapes five targets (itself, node-exporter, the SMART exporter, Loki and Alloy); `smartd` is active; the SMART exporter reports the
 > disk as passing at 43 degrees C. **Not set up:** alerts. Nothing tells you when something fails.
 
 ## 🏃 What runs

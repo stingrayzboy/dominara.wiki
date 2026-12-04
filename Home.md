@@ -7,32 +7,26 @@ Keep your **🎬 movies, 📸 photos and ☁️ files on hardware you own**, and
 what was actually tested.
 
 > [!TIP]
-> **New here?** Follow the 7-step map below, in order. Every step ends with a **"You should see…"** check, so you always know whether it worked.
-> Nothing needs to be done in one sitting.
+> **Building one? Start with the [README Quick start](https://github.com/stingrayzboy/homeserver#-quick-start):** five short steps, copy-paste, about 1 to 2 hours. This wiki is the deeper material: how each part works, what to do when something breaks, and what was actually tested.
 
-## 🗺️ The 7-step map
+```bash
+# on the server, after installing Ubuntu Server (README step 1)
+sudo apt update && sudo apt install -y git podman
+git clone https://github.com/stingrayzboy/homeserver.git ~/homeserver-config && cd ~/homeserver-config && scripts/bootstrap.sh
+```
 
-![The seven steps from install to a working server](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/journey.svg)
-
-| Step | Where to read it |
-| :-: | --- |
-| 💿 **1. Install** | [Installing Ubuntu Server](Installing-Ubuntu-Server) · first, [pick the hardware](Hardware-and-Buying-Guide) |
-| 🔧 **2. Set up** | [Base Setup](Base-Setup) · optional: [Hardware Acceleration](Hardware-Acceleration) |
-| 📥 **3 to 5. Folders, secrets, start** | [Podman and Quadlet](Podman-and-Quadlet), then the service pages below |
-| 📁 **6. Shares** | [Samba Shares](Samba-Shares) |
-| ✅ **7. Check** | [Monitoring](Monitoring) · [Troubleshooting](Troubleshooting) |
+The README has the package list and the checks; `scripts/check.sh` tells you when it all works.
 
 ## 📡 Where things stand
 
 ![Status of each service on the real server](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/status-board.svg)
 
 > [!NOTE]
-> **Honest status, 3 December 2026.** Everything above runs on my real server, and I have followed this guide **from a blank install on a VM** (twice: the second time by
-> an agent that had only the README). There is **no backup running** because nothing irreplaceable is on the server yet, and **nothing alerts you** when a number turns red. One Grafana page now shows CPU, memory, GPU, disk, network and temperatures. Every page says what was *verified* and what was not.
+> **Honest status.** Everything above runs on my real server, and the guide has been followed **from a blank install on a VM** twice (the second time by an agent that had only the README). **Not included:** alerts, and a backup (optional tooling, tested on a VM, paused on my server: see [Backups](Backups)).
 
 ## 🧩 How it fits together
 
-![Your devices reach the server over Wi-Fi or Tailscale; it runs six services on one SSD](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/architecture.svg)
+![Your devices reach the server over Wi-Fi or Tailscale; it runs seven services on one SSD](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/architecture.svg)
 
 ## 🚦 Pick your path
 

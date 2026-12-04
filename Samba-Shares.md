@@ -24,8 +24,9 @@ Folders you can open from a Mac, Windows PC or Linux machine as if they were loc
 ## 🛠️ Setup
 
 ```bash
-sudo cp host/smb.conf.example /etc/samba/smb.conf     # edit YOUR_USER first
-sudo smbpasswd -a <user>      # a Samba password, separate from your login password
+cd ~/homeserver-config
+sudo cp host/smb.conf.example /etc/samba/smb.conf && sudo sed -i "s/YOUR_USER/$USER/g" /etc/samba/smb.conf
+sudo smbpasswd -a $USER       # a Samba password, separate from your login password
 sudo systemctl restart smbd
 smbclient -L //localhost -U <user>                    # lists the shares
 ```

@@ -4,7 +4,7 @@
 
 > [!NOTE]
 > **Verified on my server (3 December 2026):** Podman 5.7.0 and systemd 259 on Ubuntu 26.04.1 LTS; no Docker
-> is installed; 11 containers run rootless; every unit in the repo passes Podman's Quadlet dry run. **Not measured:** speed,
+> is installed; 13 containers run rootless; every unit in the repo passes Podman's Quadlet dry run. **Not measured:** speed,
 > memory or power. This page is about design fit, not benchmarks. Comparisons with Docker and Compose
 > are from their documented behaviour, not from running Docker here.
 
@@ -73,7 +73,7 @@ These are things this repo does that depend on Quadlet.
    `podman exec` before it went in.
 4. **Immich and Nextcloud are ordered correctly.** The app `Requires=` its database and cache, so it
    never starts first.
-5. **Changes are reviewed in git.** Thirteen small files (11 containers and 2 networks), `scripts/drift.sh` to detect hand edits, and a
+5. **Changes are reviewed in git.** Sixteen small files (13 containers and 3 networks), `scripts/drift.sh` to detect hand edits, and a
    dry run that catches mistakes before anything restarts.
 6. **Less privilege.** Rootless containers, no Docker socket to protect. **One exception:** the SMART
    exporter is a root-level Quadlet unit, because reading disk health needs raw device access.
