@@ -38,6 +38,12 @@ A browser console for the server: live graphs, logs, services, storage and SMART
 Treat it like SSH: it can run commands as root for a user with sudo. It is open to my LAN and Tailscale only in `ufw`, never forwarded on the router, signs out after 15 idle minutes, and uses a self-signed certificate (accept the warning once). Steps are in the README, "A web console for the server".
 The Quadlet services restart themselves, so I start and stop them from Cockpit's Services page (User services), not from the Podman page.
 
+## 🖱️ A desktop in the browser (Webtop)
+
+For when I want a real desktop with mouse and keyboard from any browser, like a remote-desktop app. It is a **Linux desktop (XFCE) in a container**, not the server's own screen: the server stays headless. It runs rootless like everything else, on port **3010** (HTTPS; Grafana has 3000), behind a username and password, capped at 2 cores and 2 GB, and it sees my media and `shared` folders read-only.
+It is **optional and off by default**: a service in `optional/` runs only if its name is in a local, uncommitted `optional/enabled` file, so nobody who clones the repo gets a desktop they did not ask for. The password goes through the same ask-or-generate flow as the other secrets. Like Cockpit, it is open to my LAN and Tailscale only in `ufw`, never forwarded on the router.
+Why a container and not a desktop installed on the host: an installed desktop adds a gigabyte or more of packages and a permanent graphical session on an 8 GB machine that has already tripped its thermal protection twice, and a container can be removed with one command.
+
 ## 📊 Set up Grafana
 
 1. Run `scripts/install-grafana-provisioning.sh` from the repo, then start Grafana. It loads both data sources and both dashboards from files, so a rebuilt server needs no clicking. (Prometheus is at `http://host.containers.internal:9090`, **not `localhost`:** Grafana is on its own network. See the [Network Audit](Network-Audit).)
