@@ -58,24 +58,32 @@ I recorded a checksum, owner and mode for all **28,848 files** and put a marker 
 3. **Nextcloud's database dump could not be loaded** into a fresh database server: its tables belong to a role Nextcloud made itself (`oc_admin`), and a normal dump leaves roles out. The backup now dumps the roles too and the restore loads them first.
 4. Jellyfin and Immich's machine-learning container would not start: their units mount cache folders the backup skips. The rebuild now creates every folder a unit mounts.
 
-## 🧯 The first real run froze my server (4 December)
+## 🧯 The first backup shut my server down, twice (4 December)
 
-I started the first backup on my real server in a hot room. About 40 seconds in, the whole machine stopped answering (ping, SSH, everything) with the fans at full speed. I had to power-cycle it. What the evidence said, and what I did:
+I started the first backup on my real server. About 40 seconds in, the whole machine stopped answering (ping, SSH, everything). I power-cycled it, tried again in a cooler room with every safeguard on, and it stopped again after about 90 seconds. After the second one the power light **flashed red 4 times**.
 
-| Question | Answer from the evidence |
+**My first conclusion was wrong.** After the first stop I wrote that heat was ruled out, because Prometheus showed 81 °C at the last sample. That was a mistake: my sensor is read by the operating system about every 15 seconds, and the cut that happened is made by the machine's own hardware protection, which can act within seconds between two readings.
+
+| Evidence | What it says |
 | --- | --- |
-| Heat? | **No.** Prometheus kept data to the last second: hottest core 81 °C (limit 94), throttle counter unchanged. |
-| Memory or load? | **No.** 4.5 GB free, CPU 45%, load 0.8. |
-| What else was happening? | The automatic `apt-daily-upgrade` job was replacing system packages (the util-linux libraries, rsyslog) and re-executing systemd at the same moment, 16 seconds before the log stops. The package database was left consistent (`dpkg --audit` clean). |
-| Logs? | The journal simply ends: no kernel error, no thermal event, no out-of-memory. A sudden freeze, not a graceful failure. |
-| Cause? | **Not proven.** Two suspects: the upgrade colliding with the backup, or the bus-powered USB drive straining its port. |
-| Was the backup harmed? | No. The repository was intact (1.4 GB written, no snapshot yet, one stale lock). Restic only commits whole snapshots. |
+| Both logs simply end, mid-routine, with no error | A hardware power cut, not a software crash. The Linux kernel never got to write anything |
+| The power light flashed red **4 times**, and HP's table says 4 red flashes is the **Thermal** category (4.2 = processor over temperature, 4.3 = ambient over temperature) | The firmware recorded an over-temperature shutdown |
+| The CPU's limits: 35 W sustained, but **92 W for short bursts** (the firmware's default) | A mini PC cools about 35 W. A 92 W burst heats a core by tens of degrees in seconds |
+| The history Prometheus kept: **100 °C** (the chip's critical limit) on 2 December and 96 to 99 °C on 3 December, during a video-transcode test and a language-model test | The cooling had no headroom long before the backup |
+| Both stops came right as restic switched all cores on | A burst is exactly what it does |
+| A hot room in the first attempt, a cooler one in the second | Made no difference, so ambient heat is not the cause: the cooling is marginal |
 
-Because the cause is not proven, the scripts now avoid both suspects and add a heat guard: the backup **waits while a package upgrade runs**, uses **at most two cores and 3 GB** at the lowest priority, **clears a stale lock** left by a crashed run, and **pauses restic at 88 °C** and resumes at 80 °C. I tested each on the VM: the guard paused at a pretend 95 °C and resumed at 70 °C and finished cleanly; a killed run left a lock that the next run cleared; with a fake `dpkg` running it waited, then ran; under systemd the limits showed as 2 cores, 3 GB, `GOMAXPROCS=2`.
-The test caught a bug in my own check: the helper called `unattended-upgr` runs on every Ubuntu machine all the time, so waiting for it would have blocked every nightly run forever.
-The first run on the real server will be supervised, in a cool room, with the drive in a rear USB port (or on a powered hub).
+**What I tried that was not the cause:** the automatic package upgrade running at the same moment (the first time), the USB drive's driver and its power (a drive-driver drop-out turned out to be me replugging it), and the USB drive's bus power. All three were reasonable suspects and none is supported by the evidence.
 
-**A second discovery from the same event: drive letters are not stable.** After the reboot the SSD was `sdb` and the USB drive `sda`. `smartd` and the SMART exporter were pinned to `sda`, so `smartd` failed ("Unable to register device /dev/sda") and the exporter read the wrong disk: the SSD had **no SMART monitoring** until fixed. Configuration now uses the drive's permanent name under `/dev/disk/by-id/`, and `scripts/drift.sh` flags a letter and a failed `smartd`.
+**What I changed:**
+- The backup is **parked** until the cooling is fixed.
+- A small service now sets the CPU to its base speed (no turbo, 30 W sustained, 45 W bursts) so it cannot spike; see `host/system/homeserver-cpu-cap.service`. The cost is speed (single-thread work at 2.1 GHz instead of up to 3.5 GHz), which a home server does not notice.
+- The backup scripts keep their own safeguards: they wait for package upgrades, use at most two cores and 3 GB, clear a stale lock and pause restic at 88 °C.
+- Still to do by hand: clean the vents and check the fan and thermal paste on the heatsink. A mini PC this age often has dried paste and a clogged heatsink.
+
+**A second discovery from the same event: drive letters are not stable.** After the reboot the SSD was `sdb` and the USB drive `sda`. `smartd` and the SMART exporter were pinned to `sda`, so `smartd` failed and the exporter read the wrong disk: the SSD had **no SMART monitoring** until fixed. Configuration now uses the drive's permanent name under `/dev/disk/by-id/`, and `scripts/drift.sh` flags a letter and a failed `smartd`.
+
+**What testing the safeguards taught me:** a check I wrote ("wait while an upgrade is running") would have waited forever on every Ubuntu machine, because a helper called `unattended-upgr` always runs. A test caught it before it shipped.
 
 ## 🚀 The setup, in one command
 
