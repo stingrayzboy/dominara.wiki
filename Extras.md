@@ -53,6 +53,18 @@ sudo ufw allow from 192.168.1.0/24 to any port 9091 proto tcp     # your own LAN
 sudo ufw allow in on tailscale0 to any port 9091 proto tcp        # and Tailscale, if you use it
 ```
 
+**Cockpit says "Cannot refresh cache whilst offline" on the Updates page?** It asks NetworkManager whether you are online, but a stock Ubuntu Server uses another service for the wired port, so the answer is "no". Your updates still work (`unattended-upgrades`, or `sudo apt update && sudo apt upgrade`); only the page complains. To silence it, give NetworkManager a harmless fake connection:
+
+```bash
+printf '[keyfile]\nunmanaged-devices=*,except:type:wifi,except:type:gsm,except:type:cdma,except:type:dummy\n' | sudo tee /etc/NetworkManager/conf.d/20-allow-dummy.conf >/dev/null
+sudo nmcli con add type dummy con-name fake ifname fake0 ip4 1.2.3.4/24 gw4 1.2.3.1
+sudo systemctl restart NetworkManager && sleep 3 && sudo nmcli con up fake && sudo systemctl restart packagekit
+```
+
+It opens no port and carries no traffic (a spare low-priority route, so your real connection wins). Undo: `sudo nmcli con delete fake && sudo rm /etc/NetworkManager/conf.d/20-allow-dummy.conf && sudo systemctl restart NetworkManager`. Cosmetic: skip it if you do not use that page.
+
+**Security note:** a stock Ubuntu Server has **no firewall on**, and Cockpit listens on every network interface, so only your router keeps it private. Never forward port 9091, use a strong password, and stop it when you do not need it (`sudo systemctl disable --now cockpit.socket`; back on with `enable --now`).
+
 Start and stop your services from Cockpit's **Services** page (switch to "User"), not from the Podman page: they restart themselves.
 
 ## 🌍 Remote access (Tailscale)
