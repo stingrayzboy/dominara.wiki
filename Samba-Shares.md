@@ -18,7 +18,7 @@ Folders you can open from a Mac, Windows PC or Linux machine as if they were loc
 ## 🔒 How it is locked down
 
 - `valid users = <you>` on every share, so there is no guest access.
-- The oldest protocol allowed is SMB2, and only NTLMv2 logins.
+- Samba's own defaults apply: SMB2 or newer, NTLMv2 logins only. The example file loosens nothing.
 - Files are created `0664`, folders `0775`.
 
 ## 🛠️ Setup

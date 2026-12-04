@@ -57,7 +57,7 @@ Intel load shows up in Grafana with no extra container: see [Monitoring](Monitor
 
 - The integrated GPU is **disabled in the BIOS** when a graphics card is installed (common on desktop boards).
 - No host driver: the container can't use a GPU the host can't drive.
-- No device in the container: the units map none on purpose, because a missing device stops Jellyfin starting. Add it with a drop-in.
+- No device in the container: `scripts/bootstrap.sh` adds the Intel/AMD drop-in only when `/dev/dri/renderD128` exists (a missing device stops Jellyfin starting). Check `ls -l /dev/dri/renderD128`, and that `id` lists `render`.
 - Rootless Podman drops your groups unless `GroupAdd=keep-groups` is set, so the device exists but is unreadable. Your user must also be in `render`.
 - Hardware transcoding is **off by default** in Jellyfin.
 - Ticking a codec your GPU can't decode makes the stream fail rather than fall back. Tick only what `vainfo` lists.

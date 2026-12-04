@@ -1,36 +1,27 @@
 ### 🏠 [Home](Home)
+**▶ [README Quick start](https://github.com/stingrayzboy/homeserver#-quick-start)**
 
-**🛠️ Build it**
-- 🛒 [Hardware and Buying Guide](Hardware-and-Buying-Guide)
-- 💿 [Installing Ubuntu Server](Installing-Ubuntu-Server)
-- 🔧 [Base Setup](Base-Setup)
-- 📦 [Podman and Quadlet](Podman-and-Quadlet)
-- 🎞️ [Hardware Acceleration](Hardware-Acceleration)
-
-**🧩 The services**
-- 🎬 [Jellyfin](Jellyfin)
-- 📸 [Immich](Immich)
-- ☁️ [Nextcloud](Nextcloud)
-- 📁 [Samba Shares](Samba-Shares)
-- 📈 [Monitoring](Monitoring)
-- 🌍 [Remote Access](Remote-Access-with-Tailscale)
+**🧩 Your services**
+- 🎬 [Jellyfin](Jellyfin) · 📸 [Immich](Immich)
+- ☁️ [Nextcloud](Nextcloud) · 📁 [Samba](Samba-Shares)
 
 **🔧 Run it**
-- 🛟 [Backups](Backups)
-- 🔄 [Updating and Rollback](Updating-and-Rollback)
 - 🩺 [Troubleshooting](Troubleshooting)
+- 🔄 [Updating and Rollback](Updating-and-Rollback)
+- 📈 [Monitoring](Monitoring)
 - ❓ [FAQ](FAQ)
 
-**📚 Understand it**
-- 🐳 [Why Podman and Quadlet](Why-Podman-and-Quadlet)
-- 🔁 [Docker to Podman](Docker-to-Podman-Commands)
-- 🔒 [Network Audit](Network-Audit)
-- 🤖 [Using AI Agents](Using-AI-Agents)
-- 📖 [Glossary](Glossary)
+**➕ Optional**
+- ➕ [Extras](Extras)
+- 🛟 [Backups](Backups)
+- 🎞️ [Hardware Acceleration](Hardware-Acceleration)
+- 🛒 [Buying Guide](Hardware-and-Buying-Guide)
 
-**🧪 Tested**
+**📚 History and background**
+- 🐳 [Why Podman](Why-Podman-and-Quadlet)
+- 🔒 [Network Audit](Network-Audit)
 - 🧪 [Clean-Install Report](Clean-Install-Test-Report)
-- 🚢 [Real-Server Deploy Log](Real-Server-Deploy-Log)
+- 🚢 [Deploy Log](Real-Server-Deploy-Log)
 - 🗺️ [Roadmap](Roadmap)
 
 🔗 [Repository](https://github.com/stingrayzboy/homeserver)

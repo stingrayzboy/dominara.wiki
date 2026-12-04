@@ -9,13 +9,7 @@ what was actually tested.
 > [!TIP]
 > **Building one? Start with the [README Quick start](https://github.com/stingrayzboy/homeserver#-quick-start):** five short steps, copy-paste, about 1 to 2 hours. This wiki is the deeper material: how each part works, what to do when something breaks, and what was actually tested.
 
-```bash
-# on the server, after installing Ubuntu Server (README step 1)
-sudo apt update && sudo apt install -y git podman
-git clone https://github.com/stingrayzboy/homeserver.git ~/homeserver-config && cd ~/homeserver-config && scripts/bootstrap.sh
-```
-
-The README has the package list and the checks; `scripts/check.sh` tells you when it all works.
+The README has the package list, the setup script and the checks; `scripts/check.sh` tells you when it all works.
 
 ## 📡 Where things stand
 
@@ -28,24 +22,21 @@ The README has the package list and the checks; `scripts/check.sh` tells you whe
 
 ![Your devices reach the server over Wi-Fi or Tailscale; it runs seven services on one SSD](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/architecture.svg)
 
-## 🚦 Pick your path
+## 🚦 Where to go next
 
-| 🛠️ **Build it** | 🧩 **Set up the services** | 🔧 **Run it** |
+| 🧩 **Your services** | 🔧 **Run it** | ➕ **Optional** |
 | --- | --- | --- |
-| 🛒 [Hardware and Buying Guide](Hardware-and-Buying-Guide) | 🎬 [Jellyfin](Jellyfin) | 🛟 [Backups](Backups) |
-| 💿 [Installing Ubuntu Server](Installing-Ubuntu-Server) | 📸 [Immich](Immich) | 🔄 [Updating and Rollback](Updating-and-Rollback) |
-| 🔧 [Base Setup](Base-Setup) | ☁️ [Nextcloud](Nextcloud) | 🩺 [Troubleshooting](Troubleshooting) |
-| 📦 [Podman and Quadlet](Podman-and-Quadlet) | 📁 [Samba Shares](Samba-Shares) | ❓ [FAQ](FAQ) |
-| 🎞️ [Hardware Acceleration](Hardware-Acceleration) | 📈 [Monitoring](Monitoring) | 🗺️ [Roadmap](Roadmap) |
-| | 🌍 [Remote Access with Tailscale](Remote-Access-with-Tailscale) | |
+| 🎬 [Jellyfin](Jellyfin) | 🩺 [Troubleshooting](Troubleshooting) | ➕ [Extras](Extras) (SMART, Cockpit, Tailscale, SSH keys) |
+| 📸 [Immich](Immich) | 🔄 [Updating and Rollback](Updating-and-Rollback) | 🛟 [Backups](Backups) |
+| ☁️ [Nextcloud](Nextcloud) | 📈 [Monitoring](Monitoring) | 🎞️ [Hardware Acceleration](Hardware-Acceleration) |
+| 📁 [Samba Shares](Samba-Shares) | ❓ [FAQ](FAQ) · 📖 [Glossary](Glossary) | 🛒 [Hardware and Buying Guide](Hardware-and-Buying-Guide) |
 
-| 📚 **Understand it** | 🧪 **What was tested** |
-| --- | --- |
-| 🐳 [Why Podman and Quadlet](Why-Podman-and-Quadlet) | 🧪 [Clean-Install Test Report](Clean-Install-Test-Report) |
-| 🔁 [Docker to Podman Commands](Docker-to-Podman-Commands) | 🚢 [Real-Server Deploy Log](Real-Server-Deploy-Log) |
-| 🔒 [Network Audit](Network-Audit) | |
-| 🤖 [Using AI Agents](Using-AI-Agents) | |
-| 📖 [Glossary](Glossary) | |
+<details>
+<summary>📚 Project history and background (skip unless curious)</summary>
+
+[Why Podman and Quadlet](Why-Podman-and-Quadlet) · [Docker to Podman commands](Docker-to-Podman-Commands) · [Network Audit](Network-Audit) · [Clean-Install Test Report](Clean-Install-Test-Report) · [Real-Server Deploy Log](Real-Server-Deploy-Log) · [Roadmap](Roadmap) · [Using AI Agents](Using-AI-Agents) · [Installing Ubuntu Server](Installing-Ubuntu-Server) · [Base Setup](Base-Setup) · [Podman and Quadlet](Podman-and-Quadlet) · [Remote Access with Tailscale](Remote-Access-with-Tailscale)
+
+</details>
 
 > [!NOTE]
 > **Reading tip:** a ✅ means *verified on a real machine*, ⚠️ means *written from documentation but not tested here*, and 🟡 means *works with a gap*.

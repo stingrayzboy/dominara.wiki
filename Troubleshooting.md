@@ -14,7 +14,7 @@ podman logs --tail 100 <name>
 | --- | --- | --- |
 | 🔁 Nothing starts after a reboot | Linger is off | `sudo loginctl enable-linger <user>`; check `loginctl show-user <user> \| grep Linger` |
 | 📸 Immich or Nextcloud can't reach its database | Passwords differ between the two env files | Make them match, then restart the app |
-| ☁️ Nextcloud shows "untrusted domain" | Address missing from `NEXTCLOUD_TRUSTED_DOMAINS` | Add it and restart |
+| ☁️ Nextcloud shows "untrusted domain" | Address missing from `NEXTCLOUD_TRUSTED_DOMAINS` | Nextcloud reads its address list only on first install: `podman exec -u www-data nextcloud php occ config:system:set trusted_domains 3 --value=<address>` (next free number; list with `config:system:get trusted_domains`) |
 | 🎬 Jellyfin container won't start | `/dev/dri/renderD128` doesn't exist | `ls /dev/dri`; remove the `AddDevice=` line if you have no Intel GPU |
 | 🧩 A container is `unhealthy` | The app is slow to start or crashed | Read its logs; check `HealthStartPeriod` |
 | 🧩 `systemctl --user` says "failed to connect to bus" | You used `sudo`, or a plain `su` | Log in as the user over SSH |

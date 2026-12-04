@@ -17,7 +17,7 @@ A media server for your own movies, TV and music, with apps for phones, TVs and 
 | Port | 8096, plus UDP 7359 so apps on the LAN can find the server. Published from the container's own network, not the host's |
 | Media | `~/homeserver/media/{movies,tv,music,homevideos}` |
 | Config and cache | `~/homeserver/jellyfin/{config,cache}` |
-| GPU | Not in the tracked unit. If you have an Intel GPU, add `/dev/dri/renderD128` through a drop-in (below). On my server a real hardware H.264 encode ran inside the container after the change |
+| GPU | `scripts/bootstrap.sh` adds the Intel/AMD drop-in when `/dev/dri/renderD128` exists, and your user must be in the `render` group (`sudo usermod -aG render,video $USER`, then reboot). See the drop-in (below). On my server a real hardware H.264 encode ran inside the container after the change |
 | Network | Its own network: ports 8096 and UDP 7359 published. Quirk: `localhost:8096` on the server itself fails; see the [Network Audit](Network-Audit) |
 | Updates | The unit follows the `12.4` tag and is labelled for weekly auto-update, meant to roll back if the new image is not healthy. **The label is live on my server and `podman auto-update --dry-run` sees it, but the timer is off and no update has ever run.** |
 

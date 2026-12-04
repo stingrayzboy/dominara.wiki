@@ -28,35 +28,15 @@ but you are not told.
 
 ## 🔑 Folder ownership (the step people miss)
 
-Prometheus runs as user 65534 and Grafana as 472 inside their containers, and neither can write to a folder you just created.
-Run the two `podman unshare chown` lines in [Base Setup](Base-Setup), or Prometheus crashes with
-`Unable to create mmap-ed active query log` and Grafana goes down with it.
+`scripts/bootstrap.sh` sets it. Prometheus runs as user 65534, Grafana as 472 and Loki as 10001 inside their containers, and none can write to a folder you just created: by hand, Prometheus crashes with `Unable to create mmap-ed active query log` and Grafana goes down with it.
 
 ## 🖥️ The web console (Cockpit)
 
-A browser console for the server: live graphs, logs, services, storage and SMART health, updates, a terminal, and my Podman containers. It listens on **9091**, because Cockpit's default port 9090 is Prometheus's here, and the port setting is installed **before** the package so Cockpit can never take 9090 at boot ahead of Prometheus.
-Treat it like SSH: it can run commands as root for a user with sudo. It is open to my LAN and Tailscale only in `ufw`, never forwarded on the router, signs out after 15 idle minutes, and uses a self-signed certificate (accept the warning once). Steps are in the README, "A web console for the server".
-The Quadlet services restart themselves, so I start and stop them from Cockpit's Services page (User services), not from the Podman page.
-
-**Status:** installed and running on my server. Checked after the install: it answers on 9091 from the LAN, Prometheus kept 9090 with all five scrape targets up, the Podman, storage and update modules are there, and my rootless Podman socket is enabled so the Podman page sees my containers.
-
-## 🖱️ Tried and removed: a desktop in the browser (Webtop)
-
-I tried a full Linux desktop (XFCE) in a container, reachable in the browser with mouse and keyboard, and **removed it the same day: I had no use for it.** What I learned:
-- It is a **separate, sandboxed account** (`abc`, the image's built-in user), not my server login, so it could only see the two folders I mounted, and my real shell was an `ssh` away in its own terminal. That is the opposite of what "a desktop for my server" suggests, and it cannot be renamed: 14 of the image's start-up scripts name `abc`.
-- By default it sizes itself to the browser at full pixel count (**2944x1600** on a Retina Mac): tiny text and a lot for the server to encode on its CPU, on a machine that has tripped its thermal protection twice. Fixing that meant a fixed 1600x900 screen, set with `SELKIES_*` variables.
-- **Cockpit already covers what I actually need** from a browser: graphs, logs, services, storage health, updates, a terminal and my containers.
-
-**Three bugs it exposed in my own tooling, all fixed and worth keeping:**
-1. `deploy.sh` used one variable name (`units`) for the staging folder and for the restart list. The second use emptied the first, the image lookup failed, and the script stopped after copying the unit but before pulling the image or starting the service.
-2. A unit whose mounted host folder does not exist will not start (`statfs ...: no such file or directory`). `deploy.sh` now creates every host folder a changed unit mounts.
-3. `Environment=TITLE=Home Server` was split at the space into two settings. Podman's unit generator showed it in a read-only dry run before anything was deployed. Values with spaces need quotes.
-
-The reusable part stayed: optional services can live in `optional/` and deploy only if named in a local `optional/enabled` file. There are none today.
+A browser console for the server on port **9091** (9090 is Prometheus's): installed and running on my server. Steps and safety notes: [Extras](Extras). It is open to my LAN and Tailscale only, never forwarded on the router, and signs out after 15 idle minutes.
 
 ## 📊 Set up Grafana
 
-1. Run `scripts/install-grafana-provisioning.sh` from the repo, then start Grafana. It loads both data sources and both dashboards from files, so a rebuilt server needs no clicking. (Prometheus is at `http://host.containers.internal:9090`, **not `localhost`:** Grafana is on its own network. See the [Network Audit](Network-Audit).)
+1. Nothing to do: `scripts/bootstrap.sh` puts the data sources and both dashboards in place and Grafana loads them from files. (Changed a dashboard? From your own computer, `scripts/install-grafana-provisioning.sh` pushes it.) (Prometheus is at `http://host.containers.internal:9090`, **not `localhost`:** Grafana is on its own network. See the [Network Audit](Network-Audit).)
 2. Open `http://<server-ip>:3000`.
 3. Import dashboard ID **1860**, "Node Exporter Full" by hand: it is the only one not kept in git.
 4. Disk health is already inside the Performance dashboard.

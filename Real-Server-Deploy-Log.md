@@ -102,6 +102,20 @@ replaced password logins for this work. The SMART exporter's `RestartSec=5` is a
 Before it, I copied `grafana.db` aside (`grafana.db.bak-20261204`) as the way back. This server's hand-made sources were named `prometheus` and `loki`, so the provisioning file also deletes those lowercase names. I first recreated exactly that state on the test VM and confirmed Grafana started. The hand-imported Node Exporter Full dashboard uses a data-source variable, so recreating the data sources did not break it.
 The SMART exporter's image pin is a root-level change, so it was staged in the home folder for the owner to install with sudo.
 
+## 🖱️ Tried and removed: a desktop in the browser (Webtop)
+
+I tried a full Linux desktop (XFCE) in a container, reachable in the browser with mouse and keyboard, and **removed it the same day: I had no use for it.** What I learned:
+- It is a **separate, sandboxed account** (`abc`, the image's built-in user), not my server login, so it could only see the two folders I mounted, and my real shell was an `ssh` away in its own terminal. That is the opposite of what "a desktop for my server" suggests, and it cannot be renamed: 14 of the image's start-up scripts name `abc`.
+- By default it sizes itself to the browser at full pixel count (**2944x1600** on a Retina Mac): tiny text and a lot for the server to encode on its CPU, on a machine that has tripped its thermal protection twice. Fixing that meant a fixed 1600x900 screen, set with `SELKIES_*` variables.
+- **Cockpit already covers what I actually need** from a browser: graphs, logs, services, storage health, updates, a terminal and my containers.
+
+**Three bugs it exposed in my own tooling, all fixed and worth keeping:**
+1. `deploy.sh` used one variable name (`units`) for the staging folder and for the restart list. The second use emptied the first, the image lookup failed, and the script stopped after copying the unit but before pulling the image or starting the service.
+2. A unit whose mounted host folder does not exist will not start (`statfs ...: no such file or directory`). `deploy.sh` now creates every host folder a changed unit mounts.
+3. `Environment=TITLE=Home Server` was split at the space into two settings. Podman's unit generator showed it in a read-only dry run before anything was deployed. Values with spaces need quotes.
+
+The reusable part stayed: optional services can live in `optional/` and deploy only if named in a local `optional/enabled` file. There are none today.
+
 ## 📌 Still open
 
 - No backup is running. The irreplaceable files are copies of originals elsewhere.

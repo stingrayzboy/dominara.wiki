@@ -37,20 +37,8 @@ From your own computer: `ssh-copy-id <user>@<server-ip>`. Optionally turn off pa
 
 Install Tailscale and run `sudo tailscale up`. See [Remote Access with Tailscale](Remote-Access-with-Tailscale).
 
-## 📥 5. Folders
+## 📥 5. Folders and owners
 
-```bash
-mkdir -p ~/homeserver/{data/photos,data/nextcloud,media/{movies,tv,music,homevideos},shared} \
-         ~/homeserver/appdata/{immich/postgres,immich/model-cache,nextcloud/postgres,nextcloud/html,grafana} \
-         ~/homeserver/jellyfin/{config,cache} \
-         ~/homelab/monitoring/{grafana,prometheus/data}
-
-# Prometheus (user 65534) and Grafana (user 472) can't write to a folder you just created: it belongs
-# to "container root". Without these two lines Prometheus crashes at start.
-podman unshare chown -R 65534:65534 ~/homelab/monitoring/prometheus/data
-podman unshare chown -R 472:0 ~/homelab/monitoring/grafana
-```
-
-Found by the [clean-install test](Clean-Install-Test-Report): my server only worked because this had been done by hand.
+`scripts/bootstrap.sh` creates them and gives Prometheus (65534), Grafana (472) and Loki (10001) their folders. Do it by hand and Prometheus crashes at start (`Unable to create mmap-ed active query log`): found by the [clean-install test](Clean-Install-Test-Report).
 
 Next: [Podman and Quadlet](Podman-and-Quadlet).
