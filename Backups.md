@@ -2,8 +2,11 @@
 
 # 🛟 Backups
 
+> [!NOTE]
+> **The backup is optional.** Nothing else in the project depends on it: the server installs, runs, updates and passes the drift check without one, and the dashboard's Backup panels just say "Not set up". It is recommended, because one SSD holding everything is a real risk once your photos matter.
+
 > [!WARNING]
-> **Status: the backup is built and tested on a VM; it is not running on my real server yet.** It needs me at the keyboard (sudo, and a typed
+> **Status on my own server: the backup is built and tested on a VM; it is not running on my real server yet.** It needs me at the keyboard (sudo, and a typed
 > confirmation before the USB drive is erased). Until then everything on my server lives on one SSD.
 
 ## 🧱 What is backed up now: the whole server
