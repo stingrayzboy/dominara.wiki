@@ -27,7 +27,7 @@ What is missing, honestly, in rough order of importance.
 | [ ] | **Alerts for the new log counters** | Failed SSH logins, kernel trouble and restart loops are counted on the Logs dashboard, but nothing notifies you. |
 | [ ] | **Traces (only if something can emit them)** | Nothing in this stack produces traces today. See [Monitoring](Monitoring). |
 | [ ] | **The SMART exporter's once-a-minute warning** | `smartctl` exit status 4 on every read. Harmless so far, but noise in the Logs dashboard. |
-| [ ] | **Check the CPU's cooling (now the top item)** | It reaches about 95 °C under moderate load. Dust, thermal paste or a BIOS fan setting are the suspects; cause unknown. The new throttling panels show whether it ever costs speed. |
+| [ ] | **Check the CPU's cooling (now the top item)** | One GPU transcode took it to 94 to 100 °C while the CPU was only about 40% busy; idle is 52 to 57 °C and heavy CPU work stayed in the 60s. Turning on Intel low-power encoding (HuC) brought the same stream to about 86 °C. Dust and thermal paste are still worth checking, but the transcode was the main cause. See [Hardware Acceleration](Hardware-Acceleration). |
 | [ ] | **Watch two SSD counters** | 148 unexpected power losses and 33 cable (CRC) errors, both lifetime counts. Only a number that grows matters. |
 | [x] | **SMART exporter pinned** | `v0.15.0` plus digest in git and installed on the real server and the VM (the version that was already running). Drift check clean on 4 December. |
 | [x] | **Grafana data sources and dashboards as files** | Loaded from `monitoring/grafana/provisioning` on the real server and the VM; a rebuild needs no clicking. Only Node Exporter Full is still imported by hand. |

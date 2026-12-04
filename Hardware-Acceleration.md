@@ -13,8 +13,7 @@
 > in the repository, next to the drop-in files it refers to. This page is the short version.
 >
 > **Verified:** Intel integrated graphics (an i5-8500T in an HP EliteDesk 800 G4 Mini): the device inside the Jellyfin container, `vainfo`
-> listing the Intel driver, and a real hardware H.264 encode at about 21x real time. **Not verified:** a transcode requested by a real client,
-> and every AMD and NVIDIA path (written from upstream documentation; I have no such GPU on a Linux machine).
+> listing the Intel driver, and a real hardware H.264 encode at about 21x real time, plus a real transcode from an Xbox (HEVC 10-bit to H.264, `-low_power 1` with HuC loaded). **Not verified:** every AMD and NVIDIA path (written from upstream documentation; I have no such GPU on a Linux machine).
 
 Hardware transcoding is the feature most likely to look finished while doing nothing. Jellyfin **silently falls back to the CPU**.
 
@@ -47,6 +46,24 @@ Hardware transcoding is the feature most likely to look finished while doing not
 | The Windows PC hosting the VM (Ryzen 7 5800X, NVIDIA RTX 3060 Ti) | A GPU, **but Hyper-V can't give it to a Linux VM** | Unusable here: "has a GPU" is not "can use it" |
 
 Cheapest reliable choice when buying: a machine with an **Intel CPU that has integrated graphics**. (The Ryzen 5800X is a good CPU with *no* integrated graphics.)
+
+## 🔥 Keep it cool: low-power encoding and a transcode throttle
+
+On my i5-8500T a single 1080p HEVC 10-bit stream transcoded for an Xbox pushed the chip to **94 to 100 °C**. The CPU was only about 40% busy: the heat came from the integrated GPU, which shares the chip and heatsink. Two things fixed most of it. Check what you have first:
+
+```bash
+sudo sh -c 'cat /sys/kernel/debug/dri/*/gt0/uc/huc_info'      # "status: RUNNING" means HuC is loaded
+```
+
+If it says disabled (the default on this CPU generation), load Intel's HuC firmware (it is already in `linux-firmware`), rebuild, and reboot when the server is idle and cool:
+
+```bash
+echo "options i915 enable_guc=2" | sudo tee /etc/modprobe.d/i915.conf && sudo update-initramfs -u && sudo reboot
+```
+
+Undo it with `sudo rm /etc/modprobe.d/i915.conf && sudo update-initramfs -u`. Then in Jellyfin (Dashboard, Playback, Transcoding) turn on **Enable Intel low-power H.264 hardware encoder** and **Throttle transcodes**. Prove it: a running transcode's command line shows `-low_power 1`.
+
+**My result:** the same stream peaked at about **86 °C** instead of 96 to 100 °C, in short bursts. Lower the player's bitrate cap too (a 12 Mbit/s request is high for 1080p), and prefer direct play: a client that plays the file as it is makes no heat at all. Not every chip supports this; if the video fails after switching it on, switch it off again.
 
 ## 📈 Watching the GPU
 
