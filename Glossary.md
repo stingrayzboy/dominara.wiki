@@ -2,20 +2,68 @@
 
 # 📖 Glossary
 
+One idea per row, with the reason it matters on this server.
+
+## 🧱 Containers and services
+
 | Term | Meaning |
 | --- | --- |
-| **3-2-1** | Three copies of data, on two kinds of storage, one offsite. |
 | **Container** | An app packaged with what it needs, run in isolation. |
-| **DHCP reservation** | A router setting that always gives the server the same address. |
-| **Healthcheck** | A small command a container runs to report whether it is working. |
-| **Linger** | A setting that keeps a user's services running without a login session. |
-| **LVM** | Linux's flexible disk layout, which Ubuntu uses by default. |
 | **Podman** | A container tool that runs without root. |
-| **Quadlet** | Podman's way of describing a container as a systemd unit file. |
-| **restic** | A backup tool with encryption and deduplication. |
-| **Rootless** | Containers run as your normal user, not as root. |
-| **SMART** | Self-reporting health data and tests built into disks. |
-| **SMB / Samba** | The protocol, and the software, for Windows-style file shares. |
-| **Tailscale** | A private network between your own devices. |
-| **UPS** | A battery that keeps the server up through short power cuts. |
+| **Rootless** | Containers run as your normal user, not as root. Needs *linger* to start at boot. |
+| **Quadlet** | Podman's way of describing a container as a systemd unit file (`quadlet/*.container`). |
+| **Linger** | Keeps your user's services running without a login session. Without it, nothing starts after a reboot. |
+| **Healthcheck** | A small command a container runs to report whether it works. 11 of 13 containers have one; **Loki and Alloy have none**, so "13 running, 11 healthy" is correct. |
+| **Pinned image** | A container version fixed on purpose. Immich and Nextcloud change their databases when they upgrade, so you choose when. |
 | **Valkey** | A Redis-compatible cache used by Immich and Nextcloud. |
+| **Cockpit** | A web console for the whole server (logs, updates, terminal, containers) on port **9091**. Root-capable: keep it off the internet. |
+| **Drift** | The server no longer matching this repo. `scripts/drift.sh` reports it. |
+
+## 🎞️ Video and the graphics chip
+
+| Term | Meaning |
+| --- | --- |
+| **Direct play** | The player plays the file as it is. **No transcode, almost no CPU or GPU, no heat.** Always the goal. |
+| **Transcode** | Jellyfin re-encodes the video or audio because the player cannot play it. Heavy work. Browsers and some TV apps trigger it most. |
+| **iGPU** | The graphics part inside the CPU chip. It shares the chip, heatsink and fan with the CPU. |
+| **VAAPI / QSV** | VAAPI is the Linux way to reach the GPU's video engine; QSV is Intel's name for that engine (Quick Sync). Jellyfin uses either. |
+| **Hardware transcoding** | The GPU's video engine does the encode instead of the CPU. Faster and cooler than software, but **not cool**: see *iGPU heat*. |
+| **HuC** | A tiny helper processor inside Intel graphics (HEVC/H.264 microcontroller). Its firmware must be **loaded** before the **low-power encoder** works. It is already in `linux-firmware`, but on an 8th-gen chip (Coffee Lake) it is **off by default**. |
+| **GuC** | Intel graphics' scheduler processor, which also loads HuC. `i915.enable_guc` is a bit mask: **2 loads HuC only**, 1 turns on GuC job submission. `enable_guc=2` is what we set. |
+| **Low-power (LP) encoding** | An encoder mode (`-low_power 1` in the ffmpeg command) that uses the GPU's fixed-function hardware. Less power, less heat. Needs HuC. |
+| **Throttle transcodes** | A Jellyfin setting that pauses the encoder once it is a few minutes ahead of playback. Without it ffmpeg races at 5 to 10x real time. |
+| **iGPU heat** | A hardware transcode can heat the chip to 94 to 100 °C while **CPU % shows only about 40%**, because GPU work is not in that number. Judge heat by temperature, not load. |
+| **`jellyfin-uwp`** | The name the Jellyfin Xbox app shows in the logs. It often asks for a transcode of HEVC 10-bit video and Dolby Digital Plus audio. |
+| **HEVC 10-bit / x265** | A compact video format many players cannot decode directly, so it is the usual cause of transcodes. H.264 + AAC plays almost everywhere. |
+
+## 🌡️ Heat and power
+
+| Term | Meaning |
+| --- | --- |
+| **Thermal trip** | The hardware cuts power at about 100 °C. No log is written, which is why a heat stop looks like a freeze. HP shows it as **4 red flashes** (4.2 = CPU over temperature). |
+| **Thermal throttling** | The chip slows itself near its limit to stay under it. The Grafana throttle panels count it. |
+| **PL1 / PL2** | A chip's sustained and burst power limits. The i5-8500T is **35 W sustained, 92 W burst** by the firmware's default, more than a mini PC can cool. |
+| **CPU cap** | An optional service that limits bursts (`host/system/homeserver-cpu-cap.service`). Offered once; my server declined it. |
+| **Sensor sampling** | The OS reads temperature every 15 s or so; a spike between readings is invisible, so "81 °C at the last sample" does not clear the chip. |
+| **debugfs** | A root-only virtual folder of kernel diagnostics. `sudo cat /sys/kernel/debug/dri/*/gt0/uc/huc_info` lives there (use `sudo sh -c`, or the `*` fails). |
+
+## 🌐 Network
+
+| Term | Meaning |
+| --- | --- |
+| **DHCP reservation** | A router setting that always gives the server the same address. |
+| **Link speed** | What the Ethernet port negotiated (`ethtool eno1`). **Expect 1000 Mb/s.** A bad cable often drops it to **100 Mb/s with packet loss**, which looks like buffering and slow pages. |
+| **Packet loss** | Pings that get no answer. Over about 1% on a wired link means a cable, port or switch problem. |
+| **Tailscale** | A private network between your own devices. |
+| **SMB / Samba** | The protocol, and the software, for Windows-style file shares. |
+
+## 💾 Storage and backups
+
+| Term | Meaning |
+| --- | --- |
+| **LVM** | Linux's flexible disk layout, which Ubuntu uses by default. Set `ubuntu-lv` to the maximum size at install. |
+| **`/dev/disk/by-id`** | A disk name that never changes. `sda` and `sdb` swap when a USB drive is attached, so never name a disk by letter. |
+| **SMART** | Self-reporting health data and tests built into disks. |
+| **3-2-1** | Three copies of data, on two kinds of storage, one offsite. |
+| **restic** | A backup tool with encryption and deduplication. |
+| **UPS** | A battery that keeps the server up through short power cuts. |

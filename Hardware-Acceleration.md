@@ -47,6 +47,8 @@ Hardware transcoding is the feature most likely to look finished while doing not
 
 Cheapest reliable choice when buying: a machine with an **Intel CPU that has integrated graphics**. (The Ryzen 5800X is a good CPU with *no* integrated graphics.)
 
+> Terms like HuC, VAAPI and direct play are explained in the [Glossary](Glossary).
+
 ## 🔥 Keep it cool: low-power encoding and a transcode throttle
 
 On my i5-8500T a single 1080p HEVC 10-bit stream transcoded for an Xbox pushed the chip to **94 to 100 °C**. The CPU was only about 40% busy: the heat came from the integrated GPU, which shares the chip and heatsink. Two things fixed most of it. Check what you have first:
