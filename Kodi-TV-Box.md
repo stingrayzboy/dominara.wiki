@@ -31,6 +31,8 @@ Measured on the test VM (7.4 GB RAM, 8 virtual CPUs) with Kodi on the home scree
 - **USB keyboard and mouse:** both work. The mouse is never required: a pointer appears when it moves, and the arrows keep working.
 - **Debug mode, no other device needed:** plug in a keyboard and press **Ctrl+Alt+T** for a login prompt and a terminal. **Ctrl+Alt+F7** returns to Kodi (or `sudo chvt 7`; `sudo systemctl restart kodi-appliance` starts Kodi fresh).
 
+- **No monitor at home, or one plugged in later:** the service just waits quietly until a screen is connected, then starts Kodi within a few seconds. No errors, no restarting. (Tested with a stand-in connector on the VM, not a real monitor yet.)
+
 ## 🛠️ Set it up
 ```bash
 git fetch && git switch feat/kodi-appliance     # until the pull request is merged
