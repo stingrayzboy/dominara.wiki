@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="One box, three situations: server, server and TV together, travel">
+<title>One box, three situations: server, server and TV together, travel</title>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="400" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="640" y="46" font-size="28" font-weight="800" fill="#0f172a" text-anchor="middle" >One box, three situations</text>
+<text x="640" y="74" font-size="16" font-weight="400" fill="#475569" text-anchor="middle" >What is plugged in decides. There is no switch and no setting.</text>
+<rect x="40" y="96" width="392" height="280" rx="16" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+<rect x="40" y="96" width="392" height="70" rx="16" fill="#dbeafe"/>
+<text x="64" y="146" font-size="34" font-weight="400" fill="#0f172a" text-anchor="start" >🏠</text>
+<text x="124" y="134" font-size="22" font-weight="800" fill="#1e3a8a" text-anchor="start" >Server mode</text>
+<text x="124" y="156" font-size="14" font-weight="600" fill="#2563eb" text-anchor="start" >Ethernet only, no screen</text>
+<text x="64" y="202" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >Phones and browsers reach Jellyfin,</text>
+<text x="64" y="230" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >Immich, Nextcloud, Grafana, Samba</text>
+<text x="64" y="258" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >Kodi waits quietly: no X server,</text>
+<text x="64" y="286" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >no errors, no restarts</text>
+<text x="64" y="352" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="start" >the normal state at home</text>
+<rect x="448" y="96" width="392" height="280" rx="16" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="448" y="96" width="392" height="70" rx="16" fill="#ede9fe"/>
+<text x="472" y="146" font-size="34" font-weight="400" fill="#0f172a" text-anchor="start" >🏠📺</text>
+<text x="586" y="134" font-size="22" font-weight="800" fill="#4c1d95" text-anchor="start" >Server and TV together</text>
+<text x="586" y="156" font-size="14" font-weight="600" fill="#7c3aed" text-anchor="start" >Ethernet and a screen</text>
+<text x="472" y="202" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >Everything in server mode</text>
+<text x="472" y="230" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >and Kodi on the screen</text>
+<text x="472" y="258" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >Kodi decodes on the Intel graphics:</text>
+<text x="472" y="286" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >about 340 MB RAM, 12% of a core</text>
+<text x="472" y="352" font-size="14" font-weight="600" fill="#4c1d95" text-anchor="start" >tested; streaming at the same time is not</text>
+<rect x="856" y="96" width="392" height="280" rx="16" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+<rect x="856" y="96" width="392" height="70" rx="16" fill="#ccfbf1"/>
+<text x="880" y="146" font-size="34" font-weight="400" fill="#0f172a" text-anchor="start" >🧳</text>
+<text x="940" y="134" font-size="22" font-weight="800" fill="#134e4a" text-anchor="start" >Travel mode</text>
+<text x="940" y="156" font-size="14" font-weight="600" fill="#0d9488" text-anchor="start" >HDMI to a TV, no Ethernet</text>
+<text x="880" y="202" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >A set-top box: Kodi plays the whole</text>
+<text x="880" y="230" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >library with no network at all</text>
+<text x="880" y="258" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >Kodi's service up at 22 s,</text>
+<text x="880" y="286" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start" >a picture about 30 s after boot</text>
+<text x="880" y="352" font-size="14" font-weight="600" fill="#134e4a" text-anchor="start" >untested on a TV: 4K, HEVC, sound level</text>
+</g>
+</svg>

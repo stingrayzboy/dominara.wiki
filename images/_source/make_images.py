@@ -71,25 +71,28 @@ for i, (em, name, sub, tm) in enumerate(steps):
 save("journey.svg", svg(1280, 250, "\n".join(body), "The seven steps from install to a working server"))
 
 # ---------------------------------------------------------------- status board
-tiles = [("🎬", "Jellyfin", "Running", "green", "GPU encode verified"), ("📸", "Immich", "Running", "green", "trial data only"),
-         ("☁️", "Nextcloud", "Running", "green", "trial data only"), ("📁", "Samba", "Running", "green", "5 shares"),
-         ("📈", "Prometheus", "Running", "green", "5 targets, 30 d kept"), ("📊", "Grafana", "Running", "green", "metrics + logs, 2 dashboards"),
-         ("💽", "Disk health", "Collecting", "amber", "SMART + GPU shown, no alerts"), ("🌍", "Tailscale", "Connected", "green", "no router ports open"),
-         ("🛟", "Backups", "Not running", "red", "nothing irreplaceable yet")]
-body = [box(0, 0, 1280, 470, PAPER, LINE, 18), t(40, 50, "Where things stand", 28, 800), t(1240, 50, "3 December 2026", 16, 400, MUTED, "end")]
+tiles = [("🎬", "Jellyfin", "Running", "green", "12.4.0, GPU verified"), ("📸", "Immich", "Running", "green", "v3.4.2, nightly dump"),
+         ("☁️", "Nextcloud", "Running", "green", "35.0.3, no files"), ("📁", "Samba", "Running", "green", "5 shares"),
+         ("📈", "Prometheus", "Running", "green", "5 targets, all up"), ("📊", "Grafana", "Running", "green", "2 dashboards, logs"),
+         ("🖥️", "Cockpit", "Running", "green", "console, port 9091"), ("💽", "Disk health", "Passing", "amber", "SMART, no alerts"),
+         ("🌍", "Tailscale", "Connected", "green", "no router ports"), ("📺", "Kodi TV box", "Working", "green", "VA-API; 4K untested"),
+         ("🛟", "Backups", "Not running", "red", "photos are the gap"), ("🔔", "Alerts", "Not set up", "red", "nothing tells me")]
+rows_n = (len(tiles) + 2) // 3
+H = 80 + rows_n * 112 + 56
+body = [box(0, 0, 1280, H, PAPER, LINE, 18), t(40, 50, "Where things stand", 28, 800), t(1240, 50, "8 December 2026", 16, 400, MUTED, "end")]
 for i, (em, name, st, col, note) in enumerate(tiles):
-    x = 40 + (i % 3) * 408; y = 80 + (i // 3) * 112; s, l, d = C[col]
-    body += [box(x, y, 392, 98, "#fff", s, 14, 2), box(x, y, 8, 98, s, None, 4), t(x + 36, y + 62, em, 38), t(x + 92, y + 42, name, 22, 800),
+    x = 40 + (i % 3) * 408; y = 80 + (i // 3) * 112; s_, l, d = C[col]
+    body += [box(x, y, 392, 98, "#fff", s_, 14, 2), box(x, y, 8, 98, s_, None, 4), t(x + 36, y + 62, em, 38), t(x + 92, y + 42, name, 22, 800),
              box(x + 92, y + 52, 128, 28, l, None, 14), t(x + 156, y + 72, st, 15, 700, d, "middle"), t(x + 232, y + 72, note, 14, 400, MUTED)]
-body += [t(40, 442, "🟢 working   🟡 working, with a gap   🔴 missing", 16, 400, MUTED), t(1240, 442, "Details: Roadmap", 16, 400, MUTED, "end")]
-save("status-board.svg", svg(1280, 470, "\n".join(body), "Status of each service on the real server"))
+body += [t(40, H - 28, "🟢 working   🟡 working, with a gap   🔴 missing", 16, 400, MUTED), t(1240, H - 28, "Details: Roadmap", 16, 400, MUTED, "end")]
+save("status-board.svg", svg(1280, H, "\n".join(body), "Status of each service on the real server"))
 
-# ---------------------------------------------------------------- disk usage (stacked bar), 3 Dec
-segs = [("Shared", 78.6, "violet"), ("Movies", 46.3, "blue"), ("TV", 37.7, "teal"), ("Home videos", 21.4, "amber"),
-        ("Container images", 15.8, "slate"), ("Immich + Nextcloud data", 4.7, "red"), ("App data and config", 3.8, "green")]
-used = 209.0; total = 437.0; free = 209.0; reserved = total - used - free
-body = [box(0, 0, 1280, 330, PAPER, LINE, 18), t(40, 50, "Where the 437 GB went", 28, 800), t(1240, 50, "real server, 3 December 2026", 16, 400, MUTED, "end"),
-        t(40, 78, "209 GB used, 209 GB free (51% full). It was 78 GB the day before: the data grew fast.", 16, 400, MUTED),
+# ---------------------------------------------------------------- disk usage (stacked bar), 8 Dec
+segs = [("Shared", 101.0, "violet"), ("TV", 97.0, "teal"), ("Movies", 44.0, "blue"), ("Container images", 8.7, "slate"),
+        ("Immich photos", 5.2, "red"), ("App data and config", 3.7, "green"), ("System and the rest", 8.4, "amber")]
+used = 268.0; total = 437.0; free = 151.0; reserved = total - used - free
+body = [box(0, 0, 1280, 330, PAPER, LINE, 18), t(40, 50, "Where the 437 GB went", 28, 800), t(1240, 50, "real server, 8 December 2026", 16, 400, MUTED, "end"),
+        t(40, 78, "268 GB used, 151 GB free (65% full). It was 209 GB on 3 December and 78 GB on 2 December: the data grows fast.", 16, 400, MUTED),
         '<defs><clipPath id="bar"><rect x="40" y="100" width="1200" height="56" rx="12"/></clipPath>'
         '<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f1f5f9"/><path d="M0 0V8" stroke="#cbd5e1" stroke-width="3"/></pattern></defs>']
 x = 40; W = 1200; bars = []
@@ -103,7 +106,24 @@ body += [box(40, 100, W, 56, "none", "#94a3b8", 12, 2), t(x + fw / 2, 134, f"fre
 for i, (name, gb, col) in enumerate(segs):
     lx = 40 + (i % 4) * 300; ly = 214 + (i // 4) * 54
     body += [box(lx, ly - 18, 22, 22, C[col][0], None, 5), t(lx + 34, ly, f"{name}", 17, 700), t(lx + 34, ly + 20, f"{gb:g} GB", 15, 400, MUTED)]
-save("disk-usage.svg", svg(1280, 330, "\n".join(body), "Disk usage on the real server: 209 GB used of 437 GB"))
+save("disk-usage.svg", svg(1280, 330, "\n".join(body), "Disk usage on the real server: 268 GB used of 437 GB"))
+
+# ---------------------------------------------------------------- the three modes (server, server + TV, travel)
+cards = [("🏠", "Server mode", "Ethernet only, no screen", "blue",
+          ["Phones and browsers reach Jellyfin,", "Immich, Nextcloud, Grafana, Samba", "Kodi waits quietly: no X server,", "no errors, no restarts"], "the normal state at home"),
+         ("🏠📺", "Server and TV together", "Ethernet and a screen", "violet",
+          ["Everything in server mode", "and Kodi on the screen", "Kodi decodes on the Intel graphics:", "about 340 MB RAM, 12% of a core"], "tested; streaming at the same time is not"),
+         ("🧳", "Travel mode", "HDMI to a TV, no Ethernet", "teal",
+          ["A set-top box: Kodi plays the whole", "library with no network at all", "Kodi's service up at 22 s,", "a picture about 30 s after boot"], "untested on a TV: 4K, HEVC, sound level")]
+body = [box(0, 0, 1280, 400, PAPER, LINE, 18), t(640, 46, "One box, three situations", 28, 800, INK, "middle"),
+        t(640, 74, "What is plugged in decides. There is no switch and no setting.", 16, 400, MUTED, "middle")]
+for i, (em, name, cable, col, lines, foot) in enumerate(cards):
+    x = 40 + i * 408; s_, l, d = C[col]
+    body += [box(x, 96, 392, 280, "#fff", s_, 16, 2), box(x, 96, 392, 70, l, None, 16), t(x + 24, 146, em, 34), t(x + 138 if i == 1 else x + 84, 134, name, 22, 800, d),
+             t(x + 138 if i == 1 else x + 84, 156, cable, 14, 600, s_)]
+    for j, ln in enumerate(lines): body.append(t(x + 24, 202 + j * 28, ln, 16, 400, INK))
+    body.append(t(x + 24, 352, foot, 14, 600, d))
+save("modes.svg", svg(1280, 400, "\n".join(body), "One box, three situations: server, server and TV together, travel"))
 
 # ---------------------------------------------------------------- horizontal bar chart helper
 def hbars(name, title, subtitle, rows, unit, maxv, note=None):

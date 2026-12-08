@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-label="Disk usage on the real server: 209 GB used of 437 GB">
-<title>Disk usage on the real server: 209 GB used of 437 GB</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-label="Disk usage on the real server: 268 GB used of 437 GB">
+<title>Disk usage on the real server: 268 GB used of 437 GB</title>
 <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="1280" height="330" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 <text x="40" y="50" font-size="28" font-weight="800" fill="#0f172a" text-anchor="start" >Where the 437 GB went</text>
-<text x="1240" y="50" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >real server, 3 December 2026</text>
-<text x="40" y="78" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >209 GB used, 209 GB free (51% full). It was 78 GB the day before: the data grew fast.</text>
+<text x="1240" y="50" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >real server, 8 December 2026</text>
+<text x="40" y="78" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >268 GB used, 151 GB free (65% full). It was 209 GB on 3 December and 78 GB on 2 December: the data grows fast.</text>
 <defs><clipPath id="bar"><rect x="40" y="100" width="1200" height="56" rx="12"/></clipPath><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f1f5f9"/><path d="M0 0V8" stroke="#cbd5e1" stroke-width="3"/></pattern></defs>
-<g clip-path="url(#bar)"><rect x="40" y="100" width="215.83524027459953" height="56" fill="#7c3aed"/><rect x="255.83524027459953" y="100" width="127.1395881006865" height="56" fill="#2563eb"/><rect x="382.97482837528605" y="100" width="103.52402745995424" height="56" fill="#0d9488"/><rect x="486.4988558352403" y="100" width="58.764302059496565" height="56" fill="#d97706"/><rect x="545.2631578947369" y="100" width="43.38672768878718" height="56" fill="#64748b"/><rect x="588.6498855835241" y="100" width="12.906178489702517" height="56" fill="#dc2626"/><rect x="601.5560640732266" y="100" width="10.434782608695652" height="56" fill="#16a34a"/><rect x="611.9908466819222" y="100" width="573.9130434782609" height="56" fill="#e2e8f0"/><rect x="1185.903890160183" y="100" width="52.17391304347826" height="56" fill="url(#hatch)"/></g>
+<g clip-path="url(#bar)"><rect x="40" y="100" width="277.34553775743706" height="56" fill="#7c3aed"/><rect x="317.34553775743706" y="100" width="266.3615560640732" height="56" fill="#0d9488"/><rect x="583.7070938215103" y="100" width="120.82379862700228" height="56" fill="#2563eb"/><rect x="704.5308924485125" y="100" width="23.89016018306636" height="56" fill="#64748b"/><rect x="728.4210526315788" y="100" width="14.279176201373" height="56" fill="#dc2626"/><rect x="742.7002288329519" y="100" width="10.160183066361556" height="56" fill="#16a34a"/><rect x="752.8604118993135" y="100" width="23.066361556064074" height="56" fill="#d97706"/><rect x="775.9267734553775" y="100" width="414.6453089244851" height="56" fill="#e2e8f0"/><rect x="1190.5720823798626" y="100" width="49.4279176201373" height="56" fill="url(#hatch)"/></g>
 <rect x="40" y="100" width="1200" height="56" rx="12" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<text x="898.9473684210527" y="134" font-size="18" font-weight="600" fill="#475569" text-anchor="middle" >free ≈ 209 GB</text>
-<text x="1211.9908466819222" y="176" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" >reserved ≈ 19 GB</text>
+<text x="983.2494279176201" y="134" font-size="18" font-weight="600" fill="#475569" text-anchor="middle" >free ≈ 151 GB</text>
+<text x="1215.2860411899312" y="176" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" >reserved ≈ 18 GB</text>
 <rect x="40" y="196" width="22" height="22" rx="5" fill="#7c3aed"/>
 <text x="74" y="214" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Shared</text>
-<text x="74" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >78.6 GB</text>
-<rect x="340" y="196" width="22" height="22" rx="5" fill="#2563eb"/>
-<text x="374" y="214" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Movies</text>
-<text x="374" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >46.3 GB</text>
-<rect x="640" y="196" width="22" height="22" rx="5" fill="#0d9488"/>
-<text x="674" y="214" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >TV</text>
-<text x="674" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >37.7 GB</text>
-<rect x="940" y="196" width="22" height="22" rx="5" fill="#d97706"/>
-<text x="974" y="214" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Home videos</text>
-<text x="974" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >21.4 GB</text>
-<rect x="40" y="250" width="22" height="22" rx="5" fill="#64748b"/>
-<text x="74" y="268" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Container images</text>
-<text x="74" y="288" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >15.8 GB</text>
-<rect x="340" y="250" width="22" height="22" rx="5" fill="#dc2626"/>
-<text x="374" y="268" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Immich + Nextcloud data</text>
-<text x="374" y="288" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >4.7 GB</text>
-<rect x="640" y="250" width="22" height="22" rx="5" fill="#16a34a"/>
-<text x="674" y="268" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >App data and config</text>
-<text x="674" y="288" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >3.8 GB</text>
+<text x="74" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >101 GB</text>
+<rect x="340" y="196" width="22" height="22" rx="5" fill="#0d9488"/>
+<text x="374" y="214" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >TV</text>
+<text x="374" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >97 GB</text>
+<rect x="640" y="196" width="22" height="22" rx="5" fill="#2563eb"/>
+<text x="674" y="214" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Movies</text>
+<text x="674" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >44 GB</text>
+<rect x="940" y="196" width="22" height="22" rx="5" fill="#64748b"/>
+<text x="974" y="214" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Container images</text>
+<text x="974" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >8.7 GB</text>
+<rect x="40" y="250" width="22" height="22" rx="5" fill="#dc2626"/>
+<text x="74" y="268" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >Immich photos</text>
+<text x="74" y="288" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >5.2 GB</text>
+<rect x="340" y="250" width="22" height="22" rx="5" fill="#16a34a"/>
+<text x="374" y="268" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >App data and config</text>
+<text x="374" y="288" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >3.7 GB</text>
+<rect x="640" y="250" width="22" height="22" rx="5" fill="#d97706"/>
+<text x="674" y="268" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" >System and the rest</text>
+<text x="674" y="288" font-size="15" font-weight="400" fill="#475569" text-anchor="start" >8.4 GB</text>
 </g>
 </svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="150" viewBox="0 0 1280 150" role="img" aria-label="Roadmap progress: 27 of 49 done">
-<title>Roadmap progress: 27 of 49 done</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="150" viewBox="0 0 1280 150" role="img" aria-label="Roadmap progress: 34 of 60 done">
+<title>Roadmap progress: 34 of 60 done</title>
 <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="1280" height="150" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 <text x="40" y="48" font-size="26" font-weight="800" fill="#0f172a" text-anchor="start" >Roadmap progress</text>
-<text x="1240" y="48" font-size="20" font-weight="800" fill="#16a34a" text-anchor="end" >27 of 49 done</text>
+<text x="1240" y="48" font-size="20" font-weight="800" fill="#16a34a" text-anchor="end" >34 of 60 done</text>
 <rect x="40" y="76" width="1200" height="30" rx="15" fill="#e2e8f0"/>
-<rect x="40" y="76" width="661.2244897959183" height="30" rx="15" fill="#16a34a"/>
-<text x="40" y="136" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >✅ 27 finished      ⬜ 22 still open</text>
+<rect x="40" y="76" width="680.0" height="30" rx="15" fill="#16a34a"/>
+<text x="40" y="136" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >✅ 34 finished      ⬜ 26 still open</text>
 </g>
 </svg>
