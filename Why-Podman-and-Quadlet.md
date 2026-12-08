@@ -3,7 +3,7 @@
 # 🐳 Why Podman and Quadlet (and not Docker Compose)
 
 > [!NOTE]
-> **Verified on my server (3 December 2026):** Podman 5.7.0 and systemd 259 on Ubuntu 26.04.1 LTS; no Docker
+> **Verified on my server (re-checked 8 December 2026):** Podman 5.7.0 and systemd 259 on Ubuntu 26.04.1 LTS; no Docker
 > is installed; 13 containers run rootless; every unit in the repo passes Podman's Quadlet dry run. **Not measured:** speed,
 > memory or power. This page is about design fit, not benchmarks. Comparisons with Docker and Compose
 > are from their documented behaviour, not from running Docker here.

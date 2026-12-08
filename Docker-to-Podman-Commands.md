@@ -119,7 +119,7 @@ set it up.
 
 Rootless images and volumes are stored under `~/.local/share/containers/storage`, not `/var/lib/docker`.
 On my server the store is `/home/<user>/.local/share/containers/storage` and `~/.local/share/containers`
-was 15.8 GB on 3 December (it was 7.8 GB the day before, before more images were added). `podman system df` shows 15 images (11 in use, 8.0 GB, 2% reclaimable;
+was 15.8 GB on 3 December (it was 7.8 GB the day before) and **8.7 GB on 8 December** after old images were removed. `podman system df` showed 15 images on 3 December (11 in use, 8.0 GB, 2% reclaimable; on 8 December it shows 17 images, 13 in use, 8.9 GB, 2% reclaimable;
 I believe the extra four are the old tag names, which share their layers) and 11 containers (1.5 MB), with no named volumes, because every service
 uses bind mounts. Rootless is confirmed: `podman info` reports
 `rootless=true`.

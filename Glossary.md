@@ -36,6 +36,24 @@ One idea per row, with the reason it matters on this server.
 | **`jellyfin-uwp`** | The name the Jellyfin Xbox app shows in the logs. It often asks for a transcode of HEVC 10-bit video and Dolby Digital Plus audio. |
 | **HEVC 10-bit / x265** | A compact video format many players cannot decode directly, so it is the usual cause of transcodes. H.264 + AAC plays almost everywhere. |
 
+## 📺 Kodi and the TV box
+
+| Term | Meaning |
+| --- | --- |
+| **Kodi** | A media-centre app made for a TV: big menus you can drive with a remote. Here it plays the Jellyfin library. |
+| **Add-on mode** | Kodi asks Jellyfin for each film and Jellyfin serves it. The mode used here. **Native mode** has Kodi read the files straight off the disk and needs more setup. |
+| **Library sync** | Kodi keeps its own copy of the library (titles, posters). New films appear after a sync, which a Kodi restart triggers. |
+| **DirectStream** | Jellyfin's name for sending the original file untouched, with no transcode. What Kodi gets. |
+| **X server (Xorg)** | The program that draws a graphical screen on Linux. A server has none until Kodi's install adds it. |
+| **Virtual terminal (VT)** | One of the box's text or graphical screens, switched with Ctrl+Alt+F1 to F7. The console login is on VT1, Kodi is on VT7. |
+| **Headless** | Running with no screen attached, the normal state of a home server. |
+| **Hotplug** | Plugging a screen in while the box is on. Kodi starts about 4 seconds after it is detected. |
+| **HDMI-CEC** | A signal inside the HDMI cable that lets a TV remote control the connected device. Optional here, untested, and many DisplayPort-to-HDMI adapters do not carry it. |
+| **Stereo (2.0) and 5.1** | Two speakers versus six channels. A stereo screen sent 5.1 loses the centre channel, where dialogue lives, so the film sounds faint. |
+| **Downmix** | Folding 5.1 sound into two speakers. |
+| **Debug mode** | Ctrl+Alt+T on a USB keyboard switches to the text console login, so the box can be fixed with no second device. |
+| **Wait-online cap** | A 15-second limit on the boot's wait for a network, so a box with no cable does not sit for 2 minutes. |
+
 ## 🌡️ Heat and power
 
 | Term | Meaning |

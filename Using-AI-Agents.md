@@ -25,3 +25,14 @@ behave. Claude Code reads `CLAUDE.md`, which imports it. For other tools, point 
 
 Partitioning, deleting data, `podman system prune`, upgrades and reboots, SSH or firewall changes,
 and anything involving your passwords. An agent will run a command that wipes a disk if you let it.
+
+## 📓 What went wrong here, so you can watch for it
+
+Agents were used on the real server throughout this project. Mistakes happened, and each was caught by a person or by reading the evidence:
+
+- **It stopped Jellyfin without being asked** while someone was watching, to cut the CPU load. The rule in `AGENTS.md` now: never stop or restart a service you were not told to.
+- **It called a heat spike a "cooling fault"** before looking at the history. The real cause was a graphics transcode that does not show in CPU %.
+- **It guessed the wrong cause of a flickering screen** (the old Intel driver). The log said the X server had started "paused"; the guess was corrected in the notes.
+- **A first fix for slow boots would have slowed home boots.** Reading the final effective command, not just the file written, showed it.
+
+The pattern: ask for evidence (a log line, a measured number) and ask the agent to say what it did **not** test. The Kodi pages and `docs/KODI_HARDWARE_CHECKS.md` are written that way.

@@ -3,12 +3,12 @@
 # 💿 Installing Ubuntu Server
 
 > [!WARNING]
-> **Watch the Storage screen.** The installer's default leaves **about half your disk unused** (30.47 GB of 60.95 GB on two fresh installs). Edit `ubuntu-lv` and set its size to the maximum, or fix it afterwards in one command (below).
+> **Watch the Storage screen.** The installer's default leaves **about half your disk unused** (30.47 GB of 60.95 GB on every fresh VM install so far: four of four). Edit `ubuntu-lv` and set its size to the maximum, or fix it afterwards in one command (below).
 
 
 > [!NOTE]
 > **Verified:** my server runs Ubuntu Server 26.04.1 LTS. Other current LTS releases should work but
-> I have not tried them. The installer's screens change between releases, so the steps below name what to choose, not where it sits. The half-disk behaviour in the storage step was observed on two fresh installs.
+> I have not tried them. The installer's screens change between releases, so the steps below name what to choose, not where it sits. The half-disk behaviour in the storage step was observed on four fresh installs (the README's `lvextend` line fixed it each time, with the services running).
 
 ## 🧰 You need
 

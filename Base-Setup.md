@@ -7,9 +7,9 @@
 
 
 > [!NOTE]
-> **Verified on my server:** `unattended-upgrades` enabled, 0 updates pending, linger on, Tailscale
-> connected. **Not configured:** a firewall (I did not check or set one up), and password logins for
-> SSH are still allowed.
+> **Verified on my server (8 December 2026):** `unattended-upgrades` enabled, linger on, Tailscale connected, Samba and Cockpit running. **Not configured:** a firewall
+> (stock Ubuntu Server leaves it off; I could not read its state without sudo today), and password logins for SSH are still allowed (my SSH config has no
+> `PasswordAuthentication` line, so the default, yes, applies).
 
 ## 📦 What step 2 installs, and why
 
@@ -18,6 +18,8 @@ The commands are in the [README, step 2](https://github.com/stingrayzboy/homeser
 | Package | Used for |
 | --- | --- |
 | `podman` | Runs the containers |
+| `curl`, `pciutils` | Downloads and health checks; listing the graphics card (`lspci`) so the setup can tell whether you have an Intel GPU |
+| `unattended-upgrades` | Applies Ubuntu security updates by itself |
 | `git` | Fetches this repo |
 | `samba`, `smbclient` | Network shares, and a tool to test them |
 | `smartmontools` | Disk health tests |
