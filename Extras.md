@@ -2,11 +2,32 @@
 
 # ➕ Extras
 
-Everything here is optional. Run each block on the server from `~/homeserver-config`.
+Everything here is optional. Run each block on the server from `~/homeserver-config`. (Updated 8 December 2026; every block was run on the real server or a clean VM.)
 
 ## 🎞️ Hardware transcoding
 
 `scripts/bootstrap.sh` already lets Jellyfin use an Intel or AMD GPU it finds, **if your user is in the `render` group** (README step 2 does that; reboot once). Then switch it on **inside Jellyfin**: Dashboard, Playback, Transcoding, VAAPI. Prove it works with the [hardware guide](https://github.com/stingrayzboy/homeserver/blob/main/docs/HARDWARE_ACCELERATION.md). NVIDIA needs extra setup there.
+
+## 📺 A TV box (Kodi)
+
+Turns the same machine into a set-top box: plug in a TV or monitor and it comes up in Kodi, playing your Jellyfin library with no network. Own page, with timings, the three modes (server, server plus TV, travel) and every caveat: **[Kodi TV box](Kodi-TV-Box)**.
+
+```bash
+scripts/setup-kodi.sh            # installs it; Kodi starts now and at every boot
+scripts/setup-kodi.sh --undo     # take it away again
+```
+
+## ⏱️ Boot without waiting for a network cable
+
+Without a cable, Ubuntu waits **2 full minutes** for "network online", which also delays Jellyfin and the other containers (measured on my server: Jellyfin at 128 s instead of 28 s). `scripts/setup-kodi.sh` installs this fix, but it helps any server that is sometimes booted offline. It only puts a time limit on that one wait; a normal boot with the cable in still passes it in under a second.
+
+```bash
+sudo install -d /etc/systemd/system/systemd-networkd-wait-online.service.d
+sudo install -m 644 host/kodi/networkd-wait-online.conf /etc/systemd/system/systemd-networkd-wait-online.service.d/10-short-wait.conf
+sudo systemctl daemon-reload
+```
+
+It sets `TimeoutStartSec=15` and `KillSignal=SIGKILL` and **leaves the command alone** on purpose: netplan already tells it to wait for the real Ethernet port only. (My first version replaced the command and would have made a normal boot wait the full 15 seconds for the Wi-Fi interface; I caught that by reading the effective command.) The log then shows "Failed to start Wait for Network to be Online" after 15 s: expected and harmless. Undo: delete that file and `daemon-reload`.
 
 ## 💽 Disk health (SMART)
 
@@ -20,7 +41,7 @@ sudo sed -i "s/YOUR_DISK/$DISK/g" /etc/smartd.conf /etc/containers/systemd/smart
 sudo systemctl enable --now smartmontools && sudo systemctl daemon-reload && sudo systemctl start smartctl-exporter
 ```
 
-An **NVMe** disk (`nvme-...` in that list) needs `-d nvme` in `/etc/smartd.conf` and no `;sat` in the exporter unit: see `AGENTS.md`. `smartd` only mails `root`, so nothing alerts you yet.
+An **NVMe** disk (`nvme-...` in that list) needs `-d nvme` in `/etc/smartd.conf` and no `;sat` in the exporter unit: see `AGENTS.md`. `smartd` only mails `root`, so nothing alerts you yet. On my server the exporter reads the disk by its permanent name and reports healthy (SMART status passed, about 43 °C).
 
 ## 📈 GPU and heat graphs in Grafana
 
@@ -84,4 +105,4 @@ On your own computer: `ssh-copy-id <user>@<server-ip>`. Then on the server:
 echo 'PasswordAuthentication no' | sudo tee /etc/ssh/sshd_config.d/10-keys-only.conf && sudo systemctl restart ssh
 ```
 
-Open a second terminal and log in before you close the first.
+Open a second terminal and log in before you close the first. **Status on my server:** not done yet, so passwords are still accepted (the server has two keys authorised, and no `PasswordAuthentication` line in its SSH config).

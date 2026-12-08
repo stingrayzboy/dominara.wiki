@@ -55,6 +55,34 @@ It can help a lot, with supervision. See [Using AI Agents](Using-AI-Agents).
 </details>
 
 <details>
+<summary><b>Can I take it travelling and plug it into a TV?</b></summary>
+
+Yes: that is the Kodi TV box mode. With only HDMI plugged in it boots straight into Kodi and plays your Jellyfin library with no network at all (about 30 seconds after the operating system starts, so roughly 45 seconds from pressing the power button, as the firmware takes about 16 of them). The same box is a normal server when it is on your network. See [Kodi TV box](Kodi-TV-Box) for what was measured and what is untested (4K, HDR, a real USB remote).
+
+</details>
+
+<details>
+<summary><b>Will my TV's own remote control it?</b></summary>
+
+Possibly, through HDMI-CEC, but not guaranteed: many DisplayPort-to-HDMI adapters do not carry CEC, and some hotel TVs switch it off. It has not been tested on this box yet. The reliable options are a USB keyboard, or a 2.4 GHz USB remote with a small receiver.
+
+</details>
+
+<details>
+<summary><b>I have no second computer. How do I fix it?</b></summary>
+
+Plug in a keyboard. With Kodi on screen, **Ctrl+Alt+T** gives a login prompt on a text console, and **Ctrl+Alt+F7** returns to Kodi. Without Kodi, a keyboard on the console login does the same.
+
+</details>
+
+<details>
+<summary><b>Does Kodi change how the server works?</b></summary>
+
+No. Jellyfin and the other containers are untouched. Kodi adds one service, about 340 MB of memory while playing, and opens no network ports. With no screen plugged in it just waits. `scripts/setup-kodi.sh --undo` removes it.
+
+</details>
+
+<details>
 <summary><b>Something here is wrong.</b></summary>
 
 Open an issue on the repository. Pages say what I verified, and I would rather correct a page than leave it.

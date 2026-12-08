@@ -3,7 +3,7 @@
 # 🔄 Updating and Rollback
 
 > [!NOTE]
-> **Status:** the policy below is in the repo and **applied to my server** (3 December): exact pins, healthchecks, `RestartSec`. Jellyfin's weekly
+> **Status (re-checked 8 December 2026):** the policy below is in the repo and **applied to my server** (3 December): exact pins, healthchecks, `RestartSec`. Jellyfin's weekly
 > auto-update is **configured but not enabled**: the timer is off. `podman auto-update --dry-run` does recognise Jellyfin (policy `registry`, no newer
 > `12.4` image), but no real update or rollback has run anywhere.
 
@@ -58,12 +58,16 @@ On the test VM, deploying all 11 units took about 32 seconds. Measured outages a
 | 5 | The root-level SMART exporter unit | It differs from the repo copy, with the disk name filled in |
 | 6 | Grafana | A dashboard was edited in the browser or is missing, or a data source points elsewhere |
 
-It exits 1 on any drift. Not checked, on purpose: data (Grafana's database, Prometheus and Loki storage, media, photos).
+It exits 1 on any drift. Not checked, on purpose: data (Grafana's database, Prometheus and Loki storage, media, photos). **Not covered either:** the Kodi TV box's files, which live at root level (`/etc/systemd/system/kodi-appliance.service`, `/usr/local/lib/kodi-appliance/`); update those by `git pull` and `scripts/setup-kodi.sh`, which is safe to re-run.
 
 > [!NOTE]
 > **Tested by planting problems on a test VM, one per group**: an edited unit, an edited config, a stopped container, two pending restarts, a loosened env-file mode
-> and a hand-edited dashboard. Each was caught, the two fake secrets I planted were masked and never appeared in the output, and the exit code was 1. The real server reports clean.
+> and a hand-edited dashboard. Each was caught, the two fake secrets I planted were masked and never appeared in the output, and the exit code was 1. The real server reported clean on 4 December (not re-run since).
 > One false alarm in my first version: Podman drops the tag from an image name that is pinned by tag **and** digest, so two healthy containers looked wrong. The check now compares the normalised form.
+
+## 📺 Updating the Kodi TV box
+
+`git pull`, then `scripts/setup-kodi.sh` again. It is safe to repeat: it reinstalls the small scripts and the service, never overwrites Kodi's own settings, and never touches Jellyfin. Kodi itself comes from Ubuntu's packages, so `sudo apt update && sudo apt upgrade` updates it (the automatic security updates cover only security fixes). To undo everything: `scripts/setup-kodi.sh --undo`.
 
 ## ⏪ Rolling back
 

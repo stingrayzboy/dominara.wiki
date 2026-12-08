@@ -30,5 +30,25 @@ podman logs --tail 100 <name>
 | 📁 Samba refuses your password | No Samba password set | `sudo smbpasswd -a <user>` (it is separate from your login) |
 | 🌍 Can't reach the server away from home | Tailscale is down on one side | `tailscale status` on both |
 | 📈 Disk full | Prometheus data, Immich thumbnails or media | `du -xh --max-depth=2 ~ \| sort -rh \| head` |
+| 🐌 Everything lags, Jellyfin buffers, Grafana is slow, `ping` shows lost packets | A bad Ethernet cable or port: the link negotiated 100 Mb/s instead of 1000 and dropped packets | `cat /sys/class/net/eno1/speed` (should say 1000) and `ping -c 100 <server-ip>` from another machine. Replug or replace the cable; mine went from 100 Mb/s with about 19% loss to 1000 Mb/s with none |
+| 🔥 The CPU runs very hot while someone watches a film | A **hardware transcode** heats the chip without showing in CPU%. One Xbox transcode took mine to 94 to 100 °C | Make the client direct-play (or lower its bitrate), and turn on Intel low-power encoding (HuC). See [Hardware Acceleration](Hardware-Acceleration) |
+| 🔥 A brief 90 °C a minute after power-on | The start-up burst: 13 containers starting at once with turbo on | Normal here (it settles to about 69 °C in two minutes). Only a number that stays high matters |
+| 🕑 Boot takes 2 minutes longer when there is no network cable | `systemd-networkd-wait-online` waits for a network that is not there | The [boot-wait fix in Extras](Extras) |
+| 🖥️ Cockpit's Updates page says "Cannot refresh cache whilst offline" | Cockpit asks NetworkManager, which does not manage the wired port on Ubuntu Server | The fake-connection fix in [Extras](Extras) (cosmetic; updates still work) |
+
+## 📺 Kodi TV box
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| 😵 The screen goes **dim and flickers** right after starting Kodi | The X server started while a console was the active screen, was handed the graphics card "paused", fell back to a generic driver and crashed in a loop | Fixed in `run-kodi` (it switches to screen 7 first). If you see it, `git pull` and re-run `scripts/setup-kodi.sh`; stop the loop with `sudo systemctl stop kodi-appliance` |
+| ⚫ The monitor says **no signal** after you plug it in | The monitor went to standby when it lost the signal | Press the monitor's own power button. The box is already sending the picture |
+| ⚫ Nothing on the screen and `systemctl status kodi-appliance` says active | No screen was detected, so Kodi is waiting (this is normal when headless) | Plug a screen in. `journalctl -t run-kodi` shows "no screen connected; waiting for one" |
+| 🔇 Kodi plays but **no sound** | Kodi starts on a device that is not the HDMI output | Settings, System, Audio: pick the monitor's **HDMI** output, channels **2.0** for a stereo screen |
+| 🔈 Sound is **very quiet**, dialogue missing | 5.1 was chosen for a stereo-only screen: the centre channel (dialogue) goes nowhere | Set channels to 2.0. Small monitor speakers can still be quiet over HDMI; check on a TV and avoid large amplification |
+| 🔑 You cannot get a terminal and there is no other device | Kodi is full screen | Plug in a keyboard and press **Ctrl+Alt+T** for a login prompt; **Ctrl+Alt+F7** (or `sudo chvt 7`) returns to Kodi |
+| 🆕 A new film does not show up in Kodi | Kodi has its own copy of the library, synced from Jellyfin | Restart Kodi (`sudo systemctl restart kodi-appliance`) to re-sync |
+| 🧩 Kodi does not appear **but Jellyfin works** | The service failed ten times in five minutes and gave up | `systemctl status kodi-appliance`, then `sudo systemctl reset-failed kodi-appliance && sudo systemctl start kodi-appliance` |
+
+More on each, with timings: [Kodi TV box](Kodi-TV-Box).
 
 If you are asking an AI agent for help, tell it to read [Using AI Agents](Using-AI-Agents) first.

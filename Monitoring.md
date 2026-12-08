@@ -3,7 +3,7 @@
 # 📈 Monitoring
 
 > [!NOTE]
-> **Verified:** Prometheus scrapes five targets (itself, node-exporter, the SMART exporter, Loki and Alloy); `smartd` is active; the SMART exporter reports the
+> **Verified (re-checked 8 December 2026):** Prometheus scrapes five targets (itself, node-exporter, the SMART exporter, Loki and Alloy); `smartd` is active; the SMART exporter reports the
 > disk as passing at 43 degrees C. **Not set up:** alerts. Nothing tells you when something fails.
 
 ## 🏃 What runs
@@ -150,3 +150,7 @@ that node-exporter's textfile collector serves, so there is no extra container a
 Good first alerts: disk over 80% full, SMART status not passing, a container down, temperature, and
 "no backup in 26 hours" once [backups](Backups) exist. Grafana can send them to a phone through
 ntfy or Telegram. See the [Roadmap](Roadmap).
+
+## 📺 Does Kodi show up here?
+
+No, on purpose. Kodi adds one service and about 340 MB of memory while it plays, and nothing else needs watching: it opens no ports and exports no metrics. You still see its effect on the Performance dashboard (memory, and the CPU temperature, which stayed at 66 to 69 °C while a film played). The one thing to expect: a **short temperature burst near 90 °C about 45 seconds after every boot**, when all 13 containers start at once. It is the server's own start-up burst, seen with Kodi stopped too, and it settles to about 69 °C within two minutes. See [Kodi TV box](Kodi-TV-Box) and [Troubleshooting](Troubleshooting).

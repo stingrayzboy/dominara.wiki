@@ -3,7 +3,7 @@
 # 🔒 Network Audit: Which Containers Use the Host Network
 
 > [!NOTE]
-> **Verified (3 December 2026):** the audit of my real server was read-only. The fixes were tested on a clean test VM running the same
+> **Verified (3 December 2026; the listener table at the end was re-read on 8 December):** the audit of my real server was read-only. The fixes were tested on a clean test VM running the same
 > Ubuntu and Podman 5.7.0 ([report](Clean-Install-Test-Report)) and then **applied to my real server** ([deploy log](Real-Server-Deploy-Log)).
 
 ## ❓ The question
@@ -107,3 +107,24 @@ A rootless container on its own network shows its published ports held by `pasta
 - Moving a container off the host network breaks every setting that says `localhost`: check data sources, URLs and health checks. Test both `localhost` and `127.0.0.1` afterwards.
 
 See also [Podman and Quadlet](Podman-and-Quadlet) and [Monitoring](Monitoring).
+
+## 📡 What answers on the network today (8 December 2026)
+
+Read from the real server (`ss`), apart from addresses that only exist on the loopback or Tailscale interfaces:
+
+| Port | What | Reachable from |
+| --- | --- | --- |
+| 22 | SSH | the LAN (password logins still on) |
+| 139, 445 | Samba | the LAN |
+| 2283 | Immich | the LAN |
+| 3000 | Grafana | the LAN |
+| 8081 | Nextcloud | the LAN |
+| 8096 and UDP 7359 | Jellyfin and its discovery broadcast | the LAN |
+| 9090 | Prometheus | the LAN |
+| 9091 | Cockpit (a root-capable console) | the LAN and Tailscale |
+| 9100 | node-exporter | the LAN |
+| UDP 41641 | Tailscale's own port | Tailscale peers |
+
+There is **no firewall on a stock Ubuntu Server**, so a home router is the only thing keeping these private. That is fine at home. It is why you should not forward any of these ports on your router, and why a box taken onto a network you do not trust is exposed to everyone on it.
+
+**The Kodi TV box adds no ports.** Its three network features (WS-Discovery, Zeroconf and the EventServer) are switched off; the earlier test VM showed Kodi opening UDP 3702 and a local control socket before they were. In **travel mode** (HDMI only, no Ethernet) nothing can reach the box at all, which is the safest way to run it. A firewall script for untrusted networks was written and then dropped from the project, because the box is meant to travel with no network attached.
