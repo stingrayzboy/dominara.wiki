@@ -3,7 +3,7 @@
 # 🛟 Backups
 
 > [!IMPORTANT]
-> **Status on my own server: removed again (4 December).** The first backup shut the machine down twice (see the incident below). Everything on this page was tested on a VM, including a full rebuild, and stays here. I will try again once the cooling is fixed and the CPU cap is applied.
+> **Status on my own server (re-checked 8 December 2026): still not running** (removed on 4 December). The first backup shut the machine down twice (see the incident below). Everything on this page was tested on a VM, including a full rebuild, and stays here. I will try again once the cooling is fixed and the CPU cap is applied.
 
 > [!NOTE]
 > **The backup is optional.** Nothing else in the project depends on it: the server installs, runs, updates and passes the drift check without one, and the dashboard's Backup panels just say "Not set up". It is recommended, because one SSD holding everything is a real risk once your photos matter.
@@ -231,3 +231,7 @@ A backup you have never restored is a guess.
 - [ ] Note how long it took: ______
 
 See the [Roadmap](Roadmap).
+
+## 📏 How big the first backup would be now
+
+My first estimate was about 200 GB. The server holds **268 GB** today (141 GB of movies and TV, 101 GB in the shared folder, 5 GB of photos, 8.7 GB of images), so expect roughly 270 GB and a longer first run on the 1 TB USB drive. The data grows fast, and **nothing irreplaceable is only on this server** (the movies and the shared folder are copies of originals elsewhere); Immich's photos (about 5 GB) **may** be the one set that is not: I have not re-checked whether they are trial data or real, so treat them as irreplaceable until you know.

@@ -116,12 +116,31 @@ I tried a full Linux desktop (XFCE) in a container, reachable in the browser wit
 
 The reusable part stayed: optional services can live in `optional/` and deploy only if named in a local `optional/enabled` file. There are none today.
 
+## 🔁 4 December: cooling, with Intel's low-power encoder
+
+A single Xbox transcode (HEVC 10-bit to H.264) took the chip to 94 to 100 °C at only about 40% CPU, because a hardware transcode heats the graphics part without showing in CPU %. Loading Intel's HuC firmware (`i915.enable_guc=2`, one reboot) and using `-low_power 1` brought the same stream to about 86 °C. I chose not to cap the CPU. See [Hardware Acceleration](Hardware-Acceleration). Mistake worth keeping: I first called it a cooling fault from a hunch, before the temperature history showed the transcode.
+
+## 🔁 4 to 8 December: the network, Cockpit and a Kodi TV box on the real server
+
+| When | What | Result |
+| --- | --- | --- |
+| 4 December | Server slow, Jellyfin buffering, `ping` showed 19% loss | The Ethernet link had negotiated 100 Mb/s. A new cable gave 1000 Mb/s and no loss |
+| 4 December | Cockpit: "Cannot refresh cache whilst offline" | A fake NetworkManager connection and one config line fixed it (in [Extras](Extras)) |
+| 8 December | Installed the Kodi TV box (`scripts/setup-kodi.sh --no-autostart`) | Kodi 21.3, a `kodi` user and one service; all 13 containers stayed healthy and Jellyfin was untouched |
+| 8 December | First start | **Failed**: the screen dimmed and flickered. The X server had started "paused" (a console was the active screen), fell back to a generic driver and crashed, and the service restarted it in a loop (8 restarts). My first theory, the old Intel driver, was wrong; the X log said otherwise. Fixed by switching to screen 7 before starting X |
+| 8 December | Connected Kodi to Jellyfin, played a film | Hardware decoding confirmed (`ff-h264-vaapi`), subtitles work, HDMI audio works once the monitor's output is chosen; 66 to 69 °C over 8 minutes |
+| 8 December | Screen unplugged and plugged in; autostart reboot; headless reboot | The service waited quietly with no screen and had Kodi up 1 to 4 s after one appeared; Kodi came up by itself about 20 s after boot |
+| 8 December | Reboot with the Ethernet cable out | **2 minutes** to Kodi (and to Jellyfin and the containers), because boot waits for "network online". Capped at 15 s: Kodi's service at 22 s. My first version of the cap replaced the wait command and would have slowed normal boots; I caught it by reading the effective command |
+
+Details and the evidence for each row: [Kodi TV box](Kodi-TV-Box) and `docs/KODI_HARDWARE_CHECKS.md` in the repository.
+
 ## 📌 Still open
 
-- No backup is running. The irreplaceable files are copies of originals elsewhere.
+- No backup is running. The irreplaceable files are copies of originals elsewhere, apart from the 5 GB of photos in Immich. See [Backups](Backups).
 - Jellyfin's weekly auto-update is configured but its timer is **not enabled** and the rollback is untested.
-- A real transcode from a client has not been tried; neither has a real power cut on the physical SSD.
-- The SSH password for this server is the same as Grafana's and appeared in session logs: change it (key login now works, so passwords can be turned off).
-- The test VM's Jellyfin also answers LAN discovery, so Jellyfin apps may list two servers ("homelab" and "homeserver") while the VM runs.
+- A real transcode from a client **has** now run (the Xbox, 4 December), but no real power cut has been tried on the physical SSD.
+- The SSH password for this server is the same as Grafana's and appeared in session logs: change it (key login works, so passwords can be turned off). Still open when last checked on 4 December; I have not re-checked since.
+- The test VM's Jellyfin also answers LAN discovery, so Jellyfin apps (and Kodi's server list) may list two servers while the VM runs.
+- Not yet tried on the Kodi box: 4K, HEVC and HDR, the sound level on a TV, a real USB remote, and HDMI-CEC.
 
 See the [Roadmap](Roadmap).

@@ -127,3 +127,17 @@ On the test VM I moved the old state aside (reversible), recreated the empty fol
 ## ➡️ What happens next
 
 The same changes then went to the real server: see the [Real-Server Deploy Log](Real-Server-Deploy-Log). See also the [Roadmap](Roadmap).
+
+## 🔁 Fourth run: 7 December, a fresh VM again, plus the Kodi TV box
+
+A new Ubuntu 26.04.1 VM (64 GB disk) followed the README exactly as written, with nothing changed.
+
+| Step | Result |
+| --- | --- |
+| Step 1, disk | The installer again left half the disk unused (30 of 61 GB). The README's `lvextend -r -l +100%FREE` line grew it to 60 GB with the system running |
+| Step 2, packages and clone | Worked |
+| Step 3, `scripts/bootstrap.sh` | Finished with **13 containers running, 11 healthy** (loki and alloy have no health check); Jellyfin, Immich, Nextcloud, Grafana and Prometheus all answered |
+| Step 5, Samba | The five shares were listed |
+| Cockpit block (Extras) | Answered on 9091; the "Cannot refresh cache whilst offline" fix turned PackageKit from offline to online on a blank machine |
+
+Then the Kodi TV box was built and tested on that VM (virtual remote, keyboard and mouse), and on the real server the next day: see the [deploy log](Real-Server-Deploy-Log) and [Kodi TV box](Kodi-TV-Box). What a VM could not show, and the real server then did: the X server starting "paused" and falling back to a driver that dims the screen, hardware decoding (`ff-h264-vaapi`), HDMI audio, and the 2-minute boot wait with no network cable.
