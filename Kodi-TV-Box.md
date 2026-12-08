@@ -1,7 +1,7 @@
 # 📺 Kodi TV box (experimental)
 
 > [!WARNING]
-> **Experimental.** This is a proof of concept that has only been run on a **virtual machine**. The code is on a branch in an open **draft pull request** ([#1](https://github.com/stingrayzboy/homeserver/pull/1)), not in the main repository yet. Hardware video decoding, HDMI audio and a real remote have **not** been tested.
+> **Experimental.** This is a proof of concept that has only been run on a **virtual machine**. The code is on a branch in an open **pull request** ([#1](https://github.com/stingrayzboy/homeserver/pull/1)) awaiting review, not in the main repository yet. Hardware video decoding, HDMI audio and a real remote have **not** been tested.
 
 Plug the mini PC into a TV or monitor and it comes up in **[Kodi](https://kodi.tv)**, full screen, as a launcher for your Jellyfin library. It is meant for **HDMI only, with no Ethernet or Wi-Fi**: Kodi reads Jellyfin on `127.0.0.1`, and the library is copied into Kodi's own database, so nothing needs a network. Jellyfin is not changed.
 
