@@ -30,7 +30,7 @@ The README has the package list, the setup script and the checks; `scripts/check
 | 📸 [Immich](Immich) | 🔄 [Updating and Rollback](Updating-and-Rollback) | 🛟 [Backups](Backups) |
 | ☁️ [Nextcloud](Nextcloud) | 📈 [Monitoring](Monitoring) | 🎞️ [Hardware Acceleration](Hardware-Acceleration) |
 | 📁 [Samba Shares](Samba-Shares) | ❓ [FAQ](FAQ) · 📖 [Glossary](Glossary) | 🛒 [Hardware and Buying Guide](Hardware-and-Buying-Guide) |
-| | | 📺 [Kodi TV box](Kodi-TV-Box) *(experimental)* |
+| | | 📺 [Kodi TV box](Kodi-TV-Box) *(new: travel and TV mode)* |
 
 <details>
 <summary>📚 Project history and background (skip unless curious)</summary>

@@ -15,7 +15,7 @@
 - ➕ [Extras](Extras)
 - 🛟 [Backups](Backups)
 - 🎞️ [Hardware Acceleration](Hardware-Acceleration)
-- 📺 [Kodi TV box](Kodi-TV-Box) *(experimental)*
+- 📺 [Kodi TV box](Kodi-TV-Box) *(new: travel and TV mode)*
 - 🛒 [Buying Guide](Hardware-and-Buying-Guide)
 
 **📚 History and background**
