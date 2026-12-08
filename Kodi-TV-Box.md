@@ -10,6 +10,8 @@ Plug the mini PC into a TV or monitor and it comes up in **[Kodi](https://kodi.t
 
 ## 🧭 The two jobs, and how the box picks
 
+![What is plugged in decides: server, server and TV together, or travel](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/modes.svg)
+
 There is no switch and no setting. **What is plugged in decides what the box does**, and the two jobs can run **separately or together**:
 
 - **Server job:** Jellyfin, Immich, Nextcloud, Grafana and Samba, reached from your phones and browsers over the network. This is always running.
@@ -56,6 +58,7 @@ With no network cable, Ubuntu waited the full **2 minutes** for "network online"
 ## 🎮 Controls
 - **USB keyboard and mouse:** both work. The mouse is never required: a pointer appears when it moves and the arrow keys keep working.
 - **USB remote** (a 2.4 GHz receiver that looks like a keyboard): arrows, OK, Back, Home, Play/Pause, Stop, Previous/Next and Volume work with Kodi's own defaults. Only Rewind and Fast-forward were changed, to skip instead of playing at 2x. **Not tested with a real remote yet.**
+- **The TV's own remote (HDMI-CEC): maybe, untested.** The TV sends its remote's buttons back down the HDMI cable and Kodi reads them as key presses. That only works if the cable path carries CEC, which many DisplayPort-to-HDMI adapters do not, and some hotel TVs switch it off. Test it once the TV is connected and its CEC feature is on (Anynet+, Bravia Sync, Simplink...): `ls /dev/cec*` on the box, then try the arrows and OK on the TV remote. If there is no `/dev/cec0`, a USB CEC adapter (the Pulse-Eight one is the usual choice) is the fix. Treat CEC as a bonus: a USB keyboard or remote is the dependable control.
 - **Debug mode, no other device needed:** plug in a keyboard and press **Ctrl+Alt+T**. You get a login prompt on a text console; log in as yourself. **Ctrl+Alt+F7** returns to Kodi (or `sudo chvt 7`; `sudo systemctl restart kodi-appliance` starts Kodi fresh).
 
 ## 🛠️ Set it up
@@ -79,4 +82,4 @@ Then connect Kodi to Jellyfin **once**, with a keyboard and mouse. The exact cli
 - **Fan noise** while playing was not reported as a problem, but it is the one thing only your ears can measure.
 
 ## ❓ Not tested yet
-4K, HEVC and HDR (the chip advertises HEVC Main10 decode, nothing was played), the sound level on a TV, a real USB remote and its air-mouse mode, and other devices streaming while Kodi plays. The step-by-step evidence is in [`docs/KODI_HARDWARE_CHECKS.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/KODI_HARDWARE_CHECKS.md).
+4K, HEVC and HDR (the chip advertises HEVC Main10 decode, nothing was played), the sound level on a TV, a real USB remote and its air-mouse mode, the TV's own remote over HDMI-CEC, and other devices streaming while Kodi plays. The step-by-step evidence is in [`docs/KODI_HARDWARE_CHECKS.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/KODI_HARDWARE_CHECKS.md).
