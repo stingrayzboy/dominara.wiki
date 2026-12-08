@@ -4,37 +4,55 @@
 
 ![Roadmap progress](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/roadmap-progress.svg)
 
+**Re-checked against the real server on 8 December 2026.** What is missing, honestly, in rough order of importance, then what is finished. A row stays open until it
+has been run; "built" is not "tested". Lines that depend on something only I can check (like changing a password) say when they were last confirmed.
 
-What is missing, honestly, in rough order of importance.
+## ⬜ Still open
 
 | | Item | Why |
 | :-: | --- | --- |
-| [x] | **Backup tooling: nightly, encrypted, restore-tested** | `scripts/setup-backup.sh`, `backup.sh`, `verify.sh` and `restore.sh`, with a dashboard section and a drift check. Built and tested on the VM; see [Backups](Backups). |
-| [x] | **Full-server backup, rebuild and clone tooling** | Everything (media, `shared`, databases with roles, `/etc`) is backed up, and `restore-server.sh` rebuilt a VM from nothing but the backup and the password. See [Backups](Backups). |
-| [ ] | **Fix SMART monitoring on the real server (needs sudo)** | The SSD became `sdb` after the reboot, so `smartd` failed and the exporter read the wrong disk. The repo now names disks by `/dev/disk/by-id/`; the corrected files are staged on the server, waiting for one sudo command from me. |
-| [ ] | **Fix the cooling, then try the backup again** | The first backup shut the server down twice (a hardware thermal cut, 4 red flashes), so I removed it from my server for now. I chose not to cap the CPU; next is cleaning the vents and checking the fan and thermal paste. The tooling stays in the repo. See [Backups](Backups). |
-| [ ] | **Run the backup on my real server** | The 1 TB USB drive is attached; the setup needs me at the keyboard. Expect about 200 GB and an hour or two for the first run. Why it matters: Nothing irreplaceable is on the server today (`Shared` and `homevideos` are copies of originals kept on another computer, and Immich and Nextcloud hold only trial data). That changes the day I start using them for real. The procedure is tested on a VM: see [Backups](Backups). |
+| [ ] | **Fix the cooling, then try the backup again** | The first backup shut the server down twice (a hardware thermal cut, 4 red flashes), so I removed it from my server. I chose not to cap the CPU. The transcode heat is now handled (next row), but the box still peaks near **90 °C for a few seconds at every boot** (13 containers starting at once, turbo on) and I have not yet cleaned the vents or checked the fan and thermal paste. The tooling stays in the repo. See [Backups](Backups). |
+| [ ] | **Check the CPU's cooling (now the top item)** | One GPU transcode took it to 94 to 100 °C while the CPU was only about 40% busy; idle is 52 to 57 °C and heavy CPU work stayed in the 60s. Turning on Intel low-power encoding (HuC) brought the same stream to about 86 °C, and playing through Kodi (decode only) stays at 66 to 69 °C. Dust and thermal paste are still worth checking. See [Hardware Acceleration](Hardware-Acceleration). |
+| [ ] | **Run the backup on my real server** | The 1 TB USB drive is attached; the setup needs me at the keyboard. Expect about **270 GB** (the server holds 268 GB today) and a few hours for the first run. Why it matters: `Shared` and the movies and TV are copies of originals kept elsewhere, but **Immich's photos (about 5 GB) may not be**, and Nextcloud holds nothing yet. That changes the day I rely on them. The procedure is tested on a VM: see [Backups](Backups). |
 | [ ] | **Test the AMD and NVIDIA paths** | The [Hardware Acceleration](Hardware-Acceleration) guide covers them from upstream documentation, but I have no such GPU on a Linux machine. Only Intel is verified. |
-| [ ] | **Change the SSH password** | It is the same as Grafana's and appeared in session logs. |
+| [ ] | **Change the SSH password** | It is the same as Grafana's and appeared in session logs. Still open when last checked on 4 December; not re-checked since. |
 | [ ] | **Alerts** (ntfy or Telegram) | SMART and container data is collected, and Prometheus now reports the real SMART exporter as up, but nothing tells me when something fails. |
 | [ ] | **Decide about `EnableIPv6` in Jellyfin** | `localhost:8096` on the server itself fails; setting `EnableIPv6` to true fixes it (tested on a VM). Not changed on my server. See the [Network Audit](Network-Audit). |
-| [ ] | **Test a real transcode from a Jellyfin client** | The GPU works inside the container (a hardware H.264 encode ran), but no client has asked for a transcode. |
 | [ ] | **Test Jellyfin's weekly auto-update and its rollback** | The label is in the unit; the timer is not enabled and nothing has ever run it. |
-| [ ] | **Test the real features** | I have not used Immich or Nextcloud for anything beyond the trial data, or played a video in Jellyfin as part of these tests. |
+| [ ] | **Test the real features** | Jellyfin has now played from an Xbox and from Kodi. I have **not verified** an Immich phone backup end to end, a restore from its nightly dumps, or Nextcloud sync (Nextcloud holds no files yet). |
 | [ ] | **UPS** with a clean shutdown | The VM survived a hard reset with no lost commits, but a virtual disk is not my consumer SSD. |
-| [ ] | **Stop the test VM when idle** | Its Jellyfin answers LAN discovery, so apps may list two servers. |
+| [ ] | **Stop the test VM when idle** | Its Jellyfin answers LAN discovery, so apps (and Kodi's server list) may list two servers while it runs. It was off on 8 December. |
 | [ ] | **Container and endpoint monitoring** | The [Performance dashboard](Monitoring) lists it as not visible: no per-container CPU or memory, no check that Jellyfin, Immich and Nextcloud answer web requests. |
 | [ ] | **Alerts for the new log counters** | Failed SSH logins, kernel trouble and restart loops are counted on the Logs dashboard, but nothing notifies you. |
 | [ ] | **Traces (only if something can emit them)** | Nothing in this stack produces traces today. See [Monitoring](Monitoring). |
 | [ ] | **The SMART exporter's once-a-minute warning** | `smartctl` exit status 4 on every read. Harmless so far, but noise in the Logs dashboard. |
-| [ ] | **Check the CPU's cooling (now the top item)** | One GPU transcode took it to 94 to 100 °C while the CPU was only about 40% busy; idle is 52 to 57 °C and heavy CPU work stayed in the 60s. Turning on Intel low-power encoding (HuC) brought the same stream to about 86 °C. Dust and thermal paste are still worth checking, but the transcode was the main cause. See [Hardware Acceleration](Hardware-Acceleration). |
-| [ ] | **Watch two SSD counters** | 148 unexpected power losses and 33 cable (CRC) errors, both lifetime counts. Only a number that grows matters. |
-| [x] | **SMART exporter pinned** | `v0.15.0` plus digest in git and installed on the real server and the VM (the version that was already running). Drift check clean on 4 December. |
-| [x] | **Grafana data sources and dashboards as files** | Loaded from `monitoring/grafana/provisioning` on the real server and the VM; a rebuild needs no clicking. Only Node Exporter Full is still imported by hand. |
+| [ ] | **Watch two SSD counters** | On 8 December: **159 unexpected power losses** (148 on 4 December: it grew by 11, which includes the earlier thermal cuts and hard resets) and **33 cable (CRC) errors** (unchanged), with about 85% of the drive's life left. Only a number that keeps growing matters. |
 | [ ] | **Second disk**, data apart from the OS | Also makes a local backup easy. |
-| [ ] | **SSH keys only** | Passwords are still accepted. |
+| [ ] | **SSH keys only** | Passwords are still accepted (the server has two keys authorised and no `PasswordAuthentication` line, checked 8 December). |
 | [ ] | **HTTPS** through Tailscale | The apps are plain HTTP on the LAN. |
 | [ ] | **Nextcloud background jobs** via cron | Still on the default. |
+| [ ] | **Kodi: test 4K, HEVC and HDR on a real TV** | The chip advertises HEVC Main10 and VP9 decode, but nothing but 1080p H.264 has been played. The 4K TV will also show whether the quiet sound was only this monitor's small speakers. See [Kodi TV box](Kodi-TV-Box). |
+| [ ] | **Kodi: a real USB remote** | Only a virtual remote was tested. Once one is bought: `evtest` every button, adjust the keymap if a key is ignored, check air-mouse mode and that the receiver reconnects after a reboot with no pairing. |
+| [ ] | **Kodi: does the TV's own remote work (HDMI-CEC)?** | It needs CEC on the cable path, which many DisplayPort-to-HDMI adapters lack. Test: `ls /dev/cec*` with the TV connected and its CEC feature on. A USB CEC adapter is the fallback. |
+| [ ] | **Kodi: other devices streaming while Kodi plays** | Server plus TV together was run, but not a second stream at the same time. Kodi decodes on the graphics chip, so it should be fine; not measured. |
+| [ ] | **Kodi: add its files to the drift check** | `drift.sh` does not cover the root-level Kodi service, launcher and sudoers rule. |
+| [ ] | **Kodi: does HDMI audio survive a replug?** | The monitor's output had to be chosen once; whether Kodi keeps it across unplugging and replugging a screen has not been checked. |
+
+## ✅ Done
+
+| | Item | Why |
+| :-: | --- | --- |
+| [x] | **SMART monitoring fixed on the real server** | The repo names the disk by its permanent `/dev/disk/by-id/` name, and that is what is installed. Checked 8 December: `smartd` active, the exporter reports the drive as passing at 43 to 46 °C, and Prometheus shows the SMART target up. |
+| [x] | **A real transcode from a Jellyfin client** | The Xbox app asked for HEVC 10-bit to H.264 on 4 December: it ran on the Intel graphics (that is what heated the chip), and Intel's low-power encoding (HuC) brought it from 96 to 100 °C to about 86 °C. See [Hardware Acceleration](Hardware-Acceleration). |
+| [x] | **A bad Ethernet cable found and fixed** | Server lag and Jellyfin buffering were a link negotiated at 100 Mb/s with about 19% packet loss; a new cable gave 1000 Mb/s and no loss. Now in [Troubleshooting](Troubleshooting) and the [Glossary](Glossary). |
+| [x] | **Kodi TV box: server mode and travel mode** | Plug a TV or monitor into the real server and it comes up in Kodi, playing the Jellyfin library with hardware decoding; unplug it and it is the home server again; with HDMI only and no network it is a set-top box. Built and tested on a VM, then tested step by step on the real mini PC; merged on 8 December. See [Kodi TV box](Kodi-TV-Box). |
+| [x] | **The boot's wait for a network capped at 15 s** | With no cable, boot waited 2 minutes (Jellyfin at 128 s, Kodi the same). Now 22 s, and a normal boot is unchanged. See [Extras](Extras) and the [deploy log](Real-Server-Deploy-Log). |
+| [x] | **A fourth clean install, on 7 December** | A fresh VM followed the README unchanged: half-disk fixed with `lvextend`, 13 containers (11 healthy) from `scripts/bootstrap.sh`, five Samba shares, Cockpit and its offline-updates fix. See the [report](Clean-Install-Test-Report). |
+| [x] | **`main` only changes through pull requests** | Branch protection is on (force-pushes and deletion blocked, enforced for admins). The Kodi work went in as three reviewed pull requests. |
+| [x] | **Backup tooling: nightly, encrypted, restore-tested** | `scripts/setup-backup.sh`, `backup.sh`, `verify.sh` and `restore.sh`, with a dashboard section and a drift check. Built and tested on the VM; see [Backups](Backups). |
+| [x] | **Full-server backup, rebuild and clone tooling** | Everything (media, `shared`, databases with roles, `/etc`) is backed up, and `restore-server.sh` rebuilt a VM from nothing but the backup and the password. See [Backups](Backups). |
+| [x] | **SMART exporter pinned** | `v0.15.0` plus digest in git and installed on the real server and the VM (the version that was already running). Drift check clean on 4 December. |
+| [x] | **Grafana data sources and dashboards as files** | Loaded from `monitoring/grafana/provisioning` on the real server and the VM; a rebuild needs no clicking. Only Node Exporter Full is still imported by hand. |
 | [x] | **A web console for the server (Cockpit)** | Live graphs, logs, services, storage and SMART health, updates, a terminal and my Podman containers, on port 9091 (Prometheus has 9090). Installed with the port set first, open to my LAN and Tailscale only, signs out after 15 idle minutes. Running; the drift check watches its port. See [Monitoring](Monitoring). |
 | [x] | **Clean install of everything from 4 December, on the VM** | Rebuilt from empty folders with `deploy.sh`: secrets created, 13 containers up, Grafana loaded from files, no drift. See the [report](Clean-Install-Test-Report). Found and fixed one Grafana start-up bug. |
 | [x] | **Fresh-agent clean-install test** | An agent with only the README and `AGENTS.md` built a second fresh VM. Three criteria were partial and sixteen findings came out; all fixed. See the [report](Clean-Install-Test-Report). |

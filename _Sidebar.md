@@ -4,23 +4,26 @@
 **🧩 Your services**
 - 🎬 [Jellyfin](Jellyfin) · 📸 [Immich](Immich)
 - ☁️ [Nextcloud](Nextcloud) · 📁 [Samba](Samba-Shares)
+- 🌍 [Tailscale](Remote-Access-with-Tailscale)
+
+**📺 The TV box**
+- 📺 [Kodi TV box](Kodi-TV-Box) *(server and travel modes)*
 
 **🔧 Run it**
 - 🩺 [Troubleshooting](Troubleshooting)
 - 🔄 [Updating and Rollback](Updating-and-Rollback)
 - 📈 [Monitoring](Monitoring)
-- ❓ [FAQ](FAQ)
+- 🔒 [Network Audit](Network-Audit)
+- ❓ [FAQ](FAQ) · 📖 [Glossary](Glossary)
 
 **➕ Optional**
 - ➕ [Extras](Extras)
 - 🛟 [Backups](Backups)
 - 🎞️ [Hardware Acceleration](Hardware-Acceleration)
-- 📺 [Kodi TV box](Kodi-TV-Box) *(new: travel and TV mode)*
 - 🛒 [Buying Guide](Hardware-and-Buying-Guide)
 
 **📚 History and background**
 - 🐳 [Why Podman](Why-Podman-and-Quadlet)
-- 🔒 [Network Audit](Network-Audit)
 - 🧪 [Clean-Install Report](Clean-Install-Test-Report)
 - 🚢 [Deploy Log](Real-Server-Deploy-Log)
 - 🗺️ [Roadmap](Roadmap)
