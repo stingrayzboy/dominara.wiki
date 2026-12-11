@@ -11,6 +11,10 @@
 > (stock Ubuntu Server leaves it off; I could not read its state without sudo today), and password logins for SSH are still allowed (my SSH config has no
 > `PasswordAuthentication` line, so the default, yes, applies).
 
+## 🧱 First: check that all your storage is available
+
+After the clone and before `scripts/bootstrap.sh`, run `scripts/preflight.sh`. It is read-only and must end with **"Storage is fully available"**: all of the disk is in use (not half, as the installer's default leaves it), nothing is mounted read-only, every drive in `/etc/fstab` is mounted, and at least 20 GB is free. `bootstrap.sh` runs it itself as the first step and stops if it fails, so a half-empty disk or a missing drive cannot surface weeks later as a full disk. Details and the fix for each line: [Installing Ubuntu Server](Installing-Ubuntu-Server#-the-mandatory-storage-check-scriptspreflightsh).
+
 ## 📦 What step 2 installs, and why
 
 The commands are in the [README, step 2](https://github.com/stingrayzboy/homeserver#2-install-packages-and-get-this-repo-on-the-server) (one copy-paste block). Security updates (`unattended-upgrades`) are already on in a default Ubuntu Server install.

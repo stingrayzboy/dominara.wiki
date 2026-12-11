@@ -3,7 +3,7 @@
 # 💿 Installing Ubuntu Server
 
 > [!WARNING]
-> **Watch the Storage screen.** The installer's default leaves **about half your disk unused** (30.47 GB of 60.95 GB on every fresh VM install so far: four of four). Edit `ubuntu-lv` and set its size to the maximum, or fix it afterwards in one command (below).
+> **Watch the Storage screen.** The installer's default leaves **about half your disk unused** (30.47 GB of 60.95 GB on every fresh VM install so far: five of five). Edit `ubuntu-lv` and set its size to the maximum, or fix it afterwards in one command (below). **This is now a mandatory, automatic check:** `scripts/bootstrap.sh` runs `scripts/preflight.sh` first and refuses to install anything until all of the disk is usable.
 
 
 > [!NOTE]
@@ -44,6 +44,37 @@ sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
 ```
 
 Do it before the services pull about 7 GB of container images.
+
+### ✅ The mandatory storage check (`scripts/preflight.sh`)
+
+You do not have to remember any of the above. After you clone the repo (Base Setup), run this once; it only reads, and changes nothing:
+
+```bash
+scripts/preflight.sh
+```
+
+`scripts/bootstrap.sh` runs it as its very first step and stops, having changed nothing, if it fails. It checks that **all of the server's storage is really available before anything is installed**:
+
+| Check | Why it matters | A failing line tells you |
+| --- | --- | --- |
+| No space left unassigned in the LVM volume group | The installer's default leaves about half the disk unusable | `sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv` |
+| No unpartitioned space at the end of the disk | A bigger virtual or cloned disk is not used until its partition grows | `sudo growpart /dev/sda 3` (package `cloud-guest-utils`), then the line above |
+| The filesystem fills its volume | The volume can be big while the filesystem on it is not | `sudo resize2fs <volume>` (or `xfs_growfs`) |
+| Not mounted read-only | The kernel remounts a disk with errors read-only | look at `dmesg`, then reboot or fix the disk |
+| At least 20 GB free | The images alone are about 7 GB, then your data | free space or add storage (`PREFLIGHT_MIN_FREE_GB=<gb>` lowers the bar) |
+| Every drive in `/etc/fstab` is mounted | A missing drive turns its folder into an empty folder on the system disk, so data lands in the wrong place | check the cable and power, then `sudo mount <folder>` (a `nofail` drive only gets a note) |
+| `~/homeserver` and `~/homelab` are writable folders, not links to a missing drive | The services keep their data there | `ls -l` the link |
+
+Real output on a fresh VM that still had the half-empty disk:
+
+```text
+  ✘ only 10.4 GB free; the images and data need at least 20 GB
+  ✘ 30.5 GB of the LVM volume group on /dev/sda3 is not assigned to any volume (the disk is bigger than the volume on it)
+      Use all of it:  sudo lvextend -r -l +100%FREE /dev/mapper/ubuntu--vg-ubuntu--lv
+3 problem(s) above. Fix them first, ...
+```
+
+Skipping the check on purpose (a disk that is deliberately split): `scripts/bootstrap.sh --skip-storage-check`. It prints a warning and is not recommended.
 
 ## ➡️ Right after
 

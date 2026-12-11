@@ -79,7 +79,8 @@ One idea per row, with the reason it matters on this server.
 
 | Term | Meaning |
 | --- | --- |
-| **LVM** | Linux's flexible disk layout, which Ubuntu uses by default. Set `ubuntu-lv` to the maximum size at install. |
+| **LVM** | Linux's flexible disk layout, which Ubuntu uses by default. Set `ubuntu-lv` to the maximum size at install (`scripts/preflight.sh` checks that you did). |
+| **Preflight** | `scripts/preflight.sh`: the read-only check, run first by `bootstrap.sh`, that all storage is really available (whole disk in use, drives mounted, writable, enough free space). |
 | **`/dev/disk/by-id`** | A disk name that never changes. `sda` and `sdb` swap when a USB drive is attached, so never name a disk by letter. |
 | **SMART** | Self-reporting health data and tests built into disks. |
 | **3-2-1** | Three copies of data, on two kinds of storage, one offsite. |

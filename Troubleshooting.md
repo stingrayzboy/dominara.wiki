@@ -12,6 +12,9 @@ podman logs --tail 100 <name>
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
+| `bootstrap.sh` stops at "0/6 Storage" with ✘ lines | `scripts/preflight.sh` found storage that is not fully available | Each ✘ line prints its fix. Most common: `sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv`. Run `scripts/preflight.sh` again until it says "Storage is fully available". Details: [Installing Ubuntu Server](Installing-Ubuntu-Server#-the-mandatory-storage-check-scriptspreflightsh) |
+| Preflight says a drive "is in /etc/fstab but NOT mounted" | The drive is unplugged, unpowered or failing (drive letters also swap) | Check cable and power, `lsblk -f`, then `sudo mount <folder>`. Never carry on: the services would write into an empty folder on the system disk |
+| Preflight says "mounted READ-ONLY" | The kernel remounted a disk with errors read-only | `dmesg \| tail -30`, then reboot or repair the disk |
 | 🔁 Nothing starts after a reboot | Linger is off | `sudo loginctl enable-linger <user>`; check `loginctl show-user <user> \| grep Linger` |
 | 📸 Immich or Nextcloud can't reach its database | Passwords differ between the two env files | Make them match, then restart the app |
 | ☁️ Nextcloud shows "untrusted domain" | Address missing from `NEXTCLOUD_TRUSTED_DOMAINS` | Nextcloud reads its address list only on first install: `podman exec -u www-data nextcloud php occ config:system:set trusted_domains 3 --value=<address>` (next free number; list with `config:system:get trusted_domains`) |

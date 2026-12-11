@@ -132,6 +132,8 @@ The same changes then went to the real server: see the [Real-Server Deploy Log](
 
 A new Ubuntu 26.04.1 VM (64 GB disk) followed the README exactly as written, with nothing changed.
 
+> **Since this run:** the disk check in step 1 is no longer left to the reader. `scripts/bootstrap.sh` runs `scripts/preflight.sh` first and stops on a half-empty disk, an unmounted drive, a read-only disk or too little free space. A fifth fresh VM (192.168.1.119) again had 30.47 GB of 60.95 GB unassigned, and the check caught it.
+
 | Step | Result |
 | --- | --- |
 | Step 1, disk | The installer again left half the disk unused (30 of 61 GB). The README's `lvextend -r -l +100%FREE` line grew it to 60 GB with the system running |
