@@ -80,6 +80,8 @@ One idea per row, with the reason it matters on this server.
 | Term | Meaning |
 | --- | --- |
 | **LVM** | Linux's flexible disk layout, which Ubuntu uses by default. Set `ubuntu-lv` to the maximum size at install (`scripts/preflight.sh` checks that you did). |
+| **Setting** | A number or choice the scripts use, with a default equal to what they always did; change it in `~/.config/homeserver/<group>.conf`. See [Settings](Settings). |
+| **Drop-in** | A small generated file next to a unit or timer that overrides one thing (a limit, a port, a schedule); written by `scripts/bootstrap.sh` only when a setting differs from git. |
 | **Preflight** | `scripts/preflight.sh`: the read-only check, run first by `bootstrap.sh`, that all storage is really available (whole disk in use, drives mounted, writable, enough free space). |
 | **`/dev/disk/by-id`** | A disk name that never changes. `sda` and `sdb` swap when a USB drive is attached, so never name a disk by letter. |
 | **SMART** | Self-reporting health data and tests built into disks. |

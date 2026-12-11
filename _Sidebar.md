@@ -12,6 +12,7 @@
 **🔧 Run it**
 - 🩺 [Troubleshooting](Troubleshooting)
 - 🔄 [Updating and Rollback](Updating-and-Rollback)
+- ⚙️ [Settings](Settings)
 - 📈 [Monitoring](Monitoring)
 - 🔒 [Network Audit](Network-Audit)
 - ❓ [FAQ](FAQ) · 📖 [Glossary](Glossary)
