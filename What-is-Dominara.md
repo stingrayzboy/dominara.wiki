@@ -1,6 +1,4 @@
-<h1 align="center">DOMINARA</h1>
-<p align="center"><b>Your domain. Your rules.</b></p>
-<p align="center"><sub>SELF-HOSTED &nbsp;·&nbsp; SELF-GOVERNED &nbsp;·&nbsp; SELF-RELIANT</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/stingrayzboy/dominara/main/docs/banner.svg" alt="Dominara. Your domain. Your rules. Self-hosted, self-governed, self-reliant." width="100%"></p>
 
 # 🧭 What is Dominara?
 
