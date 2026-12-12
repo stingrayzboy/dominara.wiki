@@ -15,7 +15,7 @@ A media server for your own movies, TV and music, with apps for phones, TVs, con
 
 | | |
 | --- | --- |
-| Image | `docker.io/jellyfin/jellyfin:12.4` (the unit follows the `12.4` tag) |
+| Image | `ghcr.io/jellyfin/jellyfin:12.4` (the unit follows the `12.4` tag) |
 | Port | 8096, plus UDP 7359 so apps on the LAN can find the server. Published from the container's own network, not the host's |
 | Media | `~/homeserver/media/{movies,tv,music,homevideos}` |
 | Config and cache | `~/homeserver/jellyfin/{config,cache}` (about 490 MB and 100 MB on my server) |

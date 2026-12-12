@@ -31,7 +31,7 @@ Description=Jellyfin Media Server
 After=network-online.target
 
 [Container]
-Image=docker.io/jellyfin/jellyfin:12.4      # a pinned tag, never :latest for stateful apps
+Image=ghcr.io/jellyfin/jellyfin:12.4      # a pinned tag, never :latest for stateful apps
 ContainerName=jellyfin
 Volume=%h/homeserver/media:/media:Z         # %h is your home directory
 EnvironmentFile=%h/homeserver/appdata/...   # secrets live here, never in git

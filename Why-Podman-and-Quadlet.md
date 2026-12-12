@@ -32,7 +32,7 @@
 | --- | --- | --- |
 | **Daemon** | One long-running root daemon that every container depends on | None. Each container is an ordinary process, supervised by systemd |
 | **Privileges** | Containers run through a root daemon. Being in the `docker` group is effectively root on the host. Docker also has a rootless mode, which is not the default | Rootless by default: containers run as your own user |
-| **Images** | OCI images from Docker Hub, ghcr.io and others | **The same images.** This project pulls from `docker.io` and `ghcr.io` |
+| **Images** | OCI images from Docker Hub, ghcr.io and others | **The same images.** This project pulls from `quay.io` and `ghcr.io` (each project's own registry) and uses `docker.io` only for the few images published nowhere else (Grafana, Loki, Alloy, Nextcloud, PostgreSQL). It is a community-run, open-source project and avoids depending on Docker Hub where it can |
 | **Commands** | `docker run`, `docker ps`... | `podman run`, `podman ps`... almost identical |
 | **systemd** | Works, but the daemon sits between systemd and your container | First-class: containers are units |
 | **Ecosystem** | Larger. Most tutorials assume Docker | Smaller, but growing, and compatible with most Docker instructions |

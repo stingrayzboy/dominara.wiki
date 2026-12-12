@@ -26,7 +26,7 @@
 
 1. Read the release notes.
 2. Make sure a backup exists that you could restore. If not, stop.
-3. Check the new tag exists (Docker Hub or ghcr.io).
+3. Check the new tag exists (quay.io, ghcr.io, or Docker Hub).
 4. Change the tag in `quadlet/<service>.container`, then run the dry run in
    [Podman and Quadlet](Podman-and-Quadlet).
 5. Commit, deploy (`scripts/deploy.sh`, then `--apply`), and watch `podman ps` until it is healthy.
