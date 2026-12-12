@@ -39,6 +39,18 @@ podman logs --tail 100 <name>
 | 🕑 Boot takes 2 minutes longer when there is no network cable | `systemd-networkd-wait-online` waits for a network that is not there | The [boot-wait fix in Extras](Extras) |
 | 🖥️ Cockpit's Updates page says "Cannot refresh cache whilst offline" | Cockpit asks NetworkManager, which does not manage the wired port on Ubuntu Server | The fake-connection fix in [Extras](Extras) (cosmetic; updates still work) |
 
+## 🧭 The guided setup and the `dominara` command
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| Setup stops at the storage screen, saying space is missing | The installer left about half the disk unused | Say yes when it offers the one documented `lvextend` command, or run `scripts/preflight.sh` to see what it found |
+| `dominara: command not found` right after installing | The shell started before the command was put on your PATH | The setup restarts your shell for you at the end; otherwise open a new session, or run `~/homeserver-config/scripts/dominara` |
+| A removal ends with a **LEFT** line | Something could not be undone (for example a user account with a running process) | The line says why and prints a "By hand:" command; run it, then `dominara status` |
+| "A restart is needed" at the end | Ubuntu has installed an update that needs a reboot | `sudo reboot` when it suits you; `dominara repair` afterwards starts anything that is installed but not running |
+| You need the database of Immich or Nextcloud | Their passwords are generated; you never typed them | `dominara db immich shell` (or `nextcloud`), `dump`, or `reset-password` |
+| A service is installed but not running | It did not start after a reboot or a failed step | `dominara repair`, then `dominara status` |
+| Not sure what is left to do | | `dominara next` (also saved in `~/SERVER-NEXT-STEPS.txt`) |
+
 ## 📺 Kodi TV box
 
 | Symptom | Likely cause | Fix |

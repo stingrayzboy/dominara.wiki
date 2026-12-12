@@ -53,3 +53,10 @@ The Xbox Jellyfin app asked for HEVC 10-bit to H.264 transcodes, which is what c
 > Stopping or restarting Jellyfin while someone is watching interrupts their stream. Check who is playing first.
 
 Related: [Samba Shares](Samba-Shares) puts files in the same folders; [Kodi TV box](Kodi-TV-Box) plays them on a TV; [Troubleshooting](Troubleshooting).
+
+## 🧩 Add or remove it
+
+```bash
+dominara add media       # installs Jellyfin and nothing else you did not choose
+dominara remove media    # takes it away; your data is kept unless you say otherwise
+```

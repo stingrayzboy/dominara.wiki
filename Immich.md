@@ -49,3 +49,12 @@ so do the first big import in a cool room. Details: [Monitoring](Monitoring) and
 
 Pinned to an exact version on purpose: Immich migrates its database on upgrade. Read the release notes, take a backup, change the tag, then
 [update](Updating-and-Rollback). A database that has migrated forward cannot go back.
+
+## 🧩 Add or remove it
+
+```bash
+dominara add photos       # installs Immich and nothing else you did not choose
+dominara remove photos    # takes it away; your data is kept unless you say otherwise
+```
+
+Its database is reached with `dominara db immich shell` (or `dump`, `reset-password`); the passwords are generated, you never type them. See [Managing your server](Managing-Your-Server).

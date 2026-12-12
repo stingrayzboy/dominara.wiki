@@ -1,5 +1,5 @@
 ### 🏠 [Home](Home)
-**▶ [README Quick start](https://github.com/stingrayzboy/dominara#-quick-start)**
+**▶ [Install in one line](https://github.com/stingrayzboy/dominara#-install-in-one-line)**
 
 **🧩 Your services**
 - 🎬 [Jellyfin](Jellyfin) · 📸 [Immich](Immich)

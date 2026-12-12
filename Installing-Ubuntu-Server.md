@@ -81,4 +81,4 @@ Skipping the check on purpose (a disk that is deliberately split): `scripts/boot
 - In your router, create a **DHCP reservation** so the server keeps the same address.
 - Copy your SSH key across (from your own computer): `ssh-copy-id <user>@<server-ip>`.
 
-Next: [Base Setup](Base-Setup).
+Then run the one-line installer from the [README](https://github.com/stingrayzboy/dominara#-install-in-one-line); the guided setup checks the disk before it installs anything and offers the fix if half of it is unused. More on what it does: [Base Setup](Base-Setup).

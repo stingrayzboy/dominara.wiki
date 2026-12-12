@@ -8,17 +8,17 @@ Keep your **🎬 movies, 📸 photos and ☁️ files on hardware you own**, rea
 [README](https://github.com/stingrayzboy/dominara#readme): how to build it, how each part works, what to do when something breaks, and what was actually tested.
 
 > [!TIP]
-> **Building one? Start with the [README Quick start](https://github.com/stingrayzboy/dominara#-quick-start):** five short steps, copy-paste, about 1 to 2 hours. This wiki is the deeper material.
-
-The README has the package list, the setup script and the checks; `scripts/check.sh` tells you when it all works.
+> **Building one? One command on a fresh Ubuntu Server:**
+> `wget -O- https://raw.githubusercontent.com/stingrayzboy/dominara/main/install.sh | bash`
+> It downloads the latest release, then a guided setup asks what you want (movies, photos, files, shared folders, a TV box, remote access, backups) and installs **only those**. See the [README](https://github.com/stingrayzboy/dominara#-install-in-one-line) for the same steps and [Installing Ubuntu Server](Installing-Ubuntu-Server) if you have no server yet.
 
 ## 📡 Where things stand
 
 ![Status of each service on the real server](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/status-board.svg)
 
 > [!NOTE]
-> **Honest status (8 December 2026).** Everything marked green runs on my real server (an HP EliteDesk 800 G4 Mini, 13 containers). The guide has been followed **from a blank install on a VM four times** (the second by an agent that had only the README); the last run was 7 December.
-> **Not in place:** alerts, and a backup (the tooling is tested on a VM but not running on my server; see [Backups](Backups)). **Untested:** 4K, HEVC and HDR in the TV box, a real USB remote, and the AMD and NVIDIA paths. The [Roadmap](Roadmap) lists every open item.
+> **Honest status (13 December 2026).** The guided setup (`dominara`) was built and tested on clean VMs, and then run on a real machine by its owner: the wizard, adding and removing Jellyfin and other modules, and Tailscale sign-in from a phone all worked, and every problem found was fixed. The services themselves (Jellyfin, Immich, Nextcloud, Grafana, Samba, Kodi) have run on an HP EliteDesk 800 G4 Mini since early December.
+> **Not yet verified:** signing Tailscale out again (`dominara remove remote`), a full reboot-recovery test of a wizard-built server, Kodi on a real screen after the wizard, 4K/HEVC/HDR in the TV box, a real USB remote, the AMD and NVIDIA paths, and a first-time user following only the README. The [Roadmap](Roadmap) lists every open item. Older pages carry their own dates.
 
 ## 🧳 One box, three situations
 
@@ -32,13 +32,13 @@ The same machine is a **home server** (Ethernet, no screen) **and**, whenever a 
 
 ## 🛠️ Set up and manage it with one command
 
-A guided setup and one command, **`dominara`**, now install, check, add, repair and cleanly remove everything here, and keep your data unless you say otherwise: **[Managing your server](Managing-Your-Server)**.
+A guided setup and one command, **`dominara`**, install, check, add, repair and cleanly remove everything here, and keep your data unless you say otherwise: **[Managing your server](Managing-Your-Server)**.
 
 ## 🚦 Where to go next
 
 | 🧩 **Your services** | 🔧 **Run it** | ➕ **Optional** |
 | --- | --- | --- |
-| 🎬 [Jellyfin](Jellyfin) | 🩺 [Troubleshooting](Troubleshooting) | ➕ [Extras](Extras) (Kodi, SMART, Cockpit, Tailscale, SSH keys, boot fix) |
+| 🎬 [Jellyfin](Jellyfin) | 🩺 [Troubleshooting](Troubleshooting) | ➕ [Extras](Extras) (SMART, GPU graphs, SSH keys, boot fix) |
 | 📸 [Immich](Immich) | 🔄 [Updating and Rollback](Updating-and-Rollback) | 📺 [Kodi TV box](Kodi-TV-Box) |
 | ☁️ [Nextcloud](Nextcloud) | 📈 [Monitoring](Monitoring) | 🛟 [Backups](Backups) |
 | 📁 [Samba Shares](Samba-Shares) | ❓ [FAQ](FAQ) · 📖 [Glossary](Glossary) | 🎞️ [Hardware Acceleration](Hardware-Acceleration) |

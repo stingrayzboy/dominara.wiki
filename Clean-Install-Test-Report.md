@@ -3,6 +3,9 @@
 # 🧪 Clean-Install Test Report
 
 > [!NOTE]
+> **Historic page.** This is a dated record from 3 to 7 December 2026, before the guided `dominara` setup and the rename from "Home Server". Commands and names are kept as they were; for today's way of doing things see [Managing your server](Managing-Your-Server).
+
+> [!NOTE]
 > **In one line:** following the guide from a blank install found **seven real problems** that testing on my own server never would have. All are fixed.
 
 

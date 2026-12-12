@@ -4,6 +4,17 @@
 
 One idea per row, with the reason it matters on this server.
 
+## 🧭 Dominara itself
+
+| Term | Meaning |
+| --- | --- |
+| **Dominara** | This project: a guided setup and one command for a home server ("Your domain. Your rules."). See [What is Dominara?](What-is-Dominara). |
+| **Module** | One thing you can add or remove on its own: `media`, `photos`, `files`, `monitoring`, `nas`, `console`, `remote`, `settop`, `backup`. Each lists its own packages, services and data. |
+| **Wizard** | The guided setup (`dominara` on a new server): you tick modules, review exactly what will change, then confirm. |
+| **Receipt** | The record of what a module installed, so removing it takes away only that. |
+| **Storage gate** | The disk check that runs before anything is installed. |
+| **Probe** | `dominara probe`: what this computer is (CPU, GPU, disks) and what the server should do about it. |
+
 ## 🧱 Containers and services
 
 | Term | Meaning |

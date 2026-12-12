@@ -4,13 +4,19 @@
 
 ![Roadmap progress](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/roadmap-progress.svg)
 
-**Re-checked against the real server on 8 December 2026.** What is missing, honestly, in rough order of importance, then what is finished. A row stays open until it
+**Server items re-checked on 8 December 2026; the guided-setup items on 13 December 2026.** What is missing, honestly, in rough order of importance, then what is finished. A row stays open until it
 has been run; "built" is not "tested". Lines that depend on something only I can check (like changing a password) say when they were last confirmed.
 
 ## ⬜ Still open
 
 | | Item | Why |
 | :-: | --- | --- |
+| [ ] | **Social preview image** | `docs/social-preview.png` exists; it has to be uploaded by hand in the repository's Settings, Social preview. |
+| [ ] | **A new release** (for example v2.3) | The one-line installer installs the latest release; the fixes made after v2.2 reach new users only when one is published. |
+| [ ] | **Tailscale sign-out** | Install and phone sign-in are verified on a real machine; `dominara remove remote` and deleting the machine in the admin console are not. |
+| [ ] | **Reboot recovery of a wizard-built server** | Not yet tried on the real machine. |
+| [ ] | **A first-time user trial** | Someone who has never used a terminal follows only the README. |
+| [ ] | **Open design questions** | Whether Cockpit needs all three plugins, whether `--no-install-recommends` is safe (untested), and rewording the remaining on-screen "Home Server" prose. |
 | [ ] | **Fix the cooling, then try the backup again** | The first backup shut the server down twice (a hardware thermal cut, 4 red flashes), so I removed it from my server. I chose not to cap the CPU. The transcode heat is now handled (next row), but the box still peaks near **90 °C for a few seconds at every boot** (13 containers starting at once, turbo on) and I have not yet cleaned the vents or checked the fan and thermal paste. The tooling stays in the repo. See [Backups](Backups). |
 | [ ] | **Check the CPU's cooling (now the top item)** | One GPU transcode took it to 94 to 100 °C while the CPU was only about 40% busy; idle is 52 to 57 °C and heavy CPU work stayed in the 60s. Turning on Intel low-power encoding (HuC) brought the same stream to about 86 °C, and playing through Kodi (decode only) stays at 66 to 69 °C. Dust and thermal paste are still worth checking. See [Hardware Acceleration](Hardware-Acceleration). |
 | [ ] | **Run the backup on my real server** | The 1 TB USB drive is attached; the setup needs me at the keyboard. Expect about **270 GB** (the server holds 268 GB today) and a few hours for the first run. Why it matters: `Shared` and the movies and TV are copies of originals kept elsewhere, but **Immich's photos (about 5 GB) may not be**, and Nextcloud holds nothing yet. That changes the day I rely on them. The procedure is tested on a VM: see [Backups](Backups). |

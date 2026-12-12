@@ -2,19 +2,19 @@
 
 # ➕ Extras
 
-Everything here is optional. Run each block on the server from `~/homeserver-config`. (Updated 8 December 2026; every block was run on the real server or a clean VM.)
+Everything here is optional. **Kodi, Cockpit, Tailscale and backups are now modules**: `dominara add settop`, `console`, `remote` and `backup`, no manual steps. What is left on this page are the extras with no module (hardware transcoding, boot wait, SMART, GPU graphs, SSH keys); run those blocks on the server from `~/homeserver-config`. (Blocks checked on the real server or a clean VM, December 2026.)
 
 ## 🎞️ Hardware transcoding
 
-`scripts/bootstrap.sh` already lets Jellyfin use an Intel or AMD GPU it finds, **if your user is in the `render` group** (README step 2 does that; reboot once). Then switch it on **inside Jellyfin**: Dashboard, Playback, Transcoding, VAAPI. Prove it works with the [hardware guide](https://github.com/stingrayzboy/dominara/blob/main/docs/HARDWARE_ACCELERATION.md). NVIDIA needs extra setup there.
+`scripts/bootstrap.sh` already lets Jellyfin use an Intel or AMD GPU it finds, **if your user is in the `render` group** (the guided setup adds your user to the groups it needs; reboot once). Then switch it on **inside Jellyfin**: Dashboard, Playback, Transcoding, VAAPI. Prove it works with the [hardware guide](https://github.com/stingrayzboy/dominara/blob/main/docs/HARDWARE_ACCELERATION.md). NVIDIA needs extra setup there.
 
 ## 📺 A TV box (Kodi)
 
 Turns the same machine into a set-top box: plug in a TV or monitor and it comes up in Kodi, playing your Jellyfin library with no network. Own page, with timings, the three modes (server, server plus TV, travel) and every caveat: **[Kodi TV box](Kodi-TV-Box)**.
 
 ```bash
-scripts/setup-kodi.sh            # installs it; Kodi starts now and at every boot
-scripts/setup-kodi.sh --undo     # take it away again
+dominara add settop              # installs it; Kodi starts now and at every boot
+dominara remove settop           # take it away again
 ```
 
 ## ⏱️ Boot without waiting for a network cable
@@ -59,13 +59,11 @@ systemctl --user daemon-reload && systemctl --user enable --now gpu-metrics.time
 Graphs, logs, services, storage health, updates, a terminal and your containers, on port **9091** (9090 is Prometheus's). The port setting goes in **before** the package. Then open `https://<server-ip>:9091` and sign in with your server user. It can run commands as root: keep it on your LAN and Tailscale, never forward it on your router.
 
 ```bash
-sudo install -d /etc/systemd/system/cockpit.socket.d /etc/cockpit
-sudo install -m 644 host/system/cockpit.socket.d/listen.conf /etc/systemd/system/cockpit.socket.d/listen.conf
-sudo install -m 644 host/system/cockpit.conf /etc/cockpit/cockpit.conf
-sudo apt-get install -y cockpit cockpit-podman cockpit-storaged cockpit-packagekit
-sudo systemctl daemon-reload && sudo systemctl enable --now cockpit.socket
-systemctl --user enable --now podman.socket
+dominara add console      # installs Cockpit on port 9091 and starts it
+dominara remove console   # takes it away again
 ```
+
+By hand (what the module does): put the port setting in `/etc/systemd/system/cockpit.socket.d/listen.conf` and `/etc/cockpit/cockpit.conf` from `host/system/` **before** installing `cockpit cockpit-podman cockpit-storaged cockpit-packagekit`, then `sudo systemctl enable --now cockpit.socket` and `systemctl --user enable --now podman.socket`.
 
 Only if your firewall is on (`sudo ufw status` says `active`; a stock Ubuntu Server has it off):
 
@@ -90,7 +88,7 @@ Start and stop your services from Cockpit's **Services** page (switch to "User")
 
 ## 🌍 Remote access (Tailscale)
 
-Install Tailscale from [tailscale.com/download](https://tailscale.com/download/linux), then `sudo tailscale up`, and put the app on your phone and laptop. **Nextcloud only reads its address list on first install**, so to open it by the Tailscale name, add that name:
+Run `dominara add remote` (it installs Tailscale and shows a QR code to sign in from your phone), and put the app on your laptop too. See [Remote Access with Tailscale](Remote-Access-with-Tailscale). **Nextcloud only reads its address list on first install**, so to open it by the Tailscale name, add that name:
 
 ```bash
 podman exec -u www-data nextcloud php occ config:system:get trusted_domains                       # the current list

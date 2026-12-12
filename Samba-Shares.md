@@ -3,7 +3,7 @@
 # 📁 Samba Shares
 
 > [!NOTE]
-> **Verified on the real server (8 December 2026):** five shares listed, restricted to one user, SMB1 off. Also verified on clean VMs (the README step lists them).
+> **Verified on the real server (8 December 2026):** five shares listed, restricted to one user, SMB1 off. The `dominara add nas` module is tested on clean VMs.
 > Config example: `host/smb.conf.example` in the repo.
 
 ## 🎁 What it gives you
@@ -25,12 +25,11 @@ Folders you can open from a Mac, Windows PC or Linux machine as if they were loc
 ## 🛠️ Setup
 
 ```bash
-cd ~/homeserver-config
-sudo cp host/smb.conf.example /etc/samba/smb.conf && sudo sed -i "s/YOUR_USER/$USER/g" /etc/samba/smb.conf
-sudo smbpasswd -a $USER       # a Samba password, separate from your login password
-sudo systemctl restart smbd
-smbclient -L //localhost -U <user>                    # lists the shares
+dominara add nas      # installs Samba only, creates the share folders, asks for a Samba password
+dominara status       # shows the address to connect to
 ```
+
+The Samba password is separate from your login password. Nothing else is installed with it (no `smbclient`, no disk-health tools; the old manual steps in `host/smb.conf.example` are what the module applies for you). To take it away: `dominara remove nas` (your files stay).
 
 ## 🔌 Connect
 

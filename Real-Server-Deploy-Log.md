@@ -3,6 +3,9 @@
 # 🚢 Real-Server Deploy Log (3 December 2026)
 
 > [!NOTE]
+> **Historic page.** This is a dated record from 3 to 8 December 2026, before the guided `dominara` setup and the rename from "Home Server". Commands and names are kept as they were; for today's way of doing things see [Managing your server](Managing-Your-Server).
+
+> [!NOTE]
 > **In one line:** it went through with about 25 s of Jellyfin downtime and no data touched, and I made four mistakes on the way, listed below with how each was caught.
 
 

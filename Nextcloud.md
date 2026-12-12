@@ -30,3 +30,12 @@ Files live in `~/homeserver/data/nextcloud`, the app in `~/homeserver/appdata/ne
 - **HTTP only.** On a trusted LAN that is acceptable. For remote use put HTTPS in front (see [Remote Access with Tailscale](Remote-Access-with-Tailscale)).
 
 Next: [Backups](Backups).
+
+## 🧩 Add or remove it
+
+```bash
+dominara add files       # installs Nextcloud and nothing else you did not choose
+dominara remove files    # takes it away; your data is kept unless you say otherwise
+```
+
+Its database is reached with `dominara db nextcloud shell` (or `dump`, `reset-password`); the passwords are generated, you never type them. See [Managing your server](Managing-Your-Server).

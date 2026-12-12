@@ -62,12 +62,12 @@ With no network cable, Ubuntu waited the full **2 minutes** for "network online"
 - **Debug mode, no other device needed:** plug in a keyboard and press **Ctrl+Alt+T**. You get a login prompt on a text console; log in as yourself. **Ctrl+Alt+F7** returns to Kodi (or `sudo chvt 7`; `sudo systemctl restart kodi-appliance` starts Kodi fresh).
 
 ## 🛠️ Set it up
-On the server, with the repository up to date:
+On the server:
 ```bash
-git pull
-scripts/setup-kodi.sh            # installs Kodi; it starts now and at every boot
-scripts/setup-kodi.sh --undo     # take it away again (Jellyfin is never touched)
+dominara add settop      # installs Kodi; it starts now and at every boot
+dominara remove settop   # take it away again (Jellyfin is never touched)
 ```
+(`dominara add settop` runs `scripts/setup-kodi.sh`; the script still works on its own, with `--undo`.) The guided setup installs only Kodi's own packages: no extra tools such as `evtest` or `vainfo`.
 Then connect Kodi to Jellyfin **once**, with a keyboard and mouse. The exact clicks and screenshots are in [`docs/KODI_APPLIANCE.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/KODI_APPLIANCE.md). In short:
 1. First run asks about two add-ons: **Yes** to "Kodi Jellyfin Addons", **No** to "Spectrum".
 2. Wait about a minute, then **Add-ons → Install from repository → Kodi Jellyfin Addons** and install **Jellyfin** (not JellyCon). It needs internet that one time.

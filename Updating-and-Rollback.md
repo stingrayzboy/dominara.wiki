@@ -65,9 +65,15 @@ It exits 1 on any drift. Not checked, on purpose: data (Grafana's database, Prom
 > and a hand-edited dashboard. Each was caught, the two fake secrets I planted were masked and never appeared in the output, and the exit code was 1. The real server reported clean on 4 December (not re-run since).
 > One false alarm in my first version: Podman drops the tag from an image name that is pinned by tag **and** digest, so two healthy containers looked wrong. The check now compares the normalised form.
 
+## 🆕 Updating Dominara itself
+
+Run the one-line installer again (see the [README](https://github.com/stingrayzboy/dominara#-install-in-one-line)). It asks GitHub for the **latest release**, checks the download, moves the earlier release in `~/homeserver-config` aside (your settings and data live elsewhere and are never touched) and starts the guided setup, which shows what is already installed. To stay on a specific release: `install.sh --version v2.2`. Automatic container updates are **off** unless you choose them in the setup (the "keep Jellyfin up to date" question).
+
+Images come from each project's own registry first (quay.io, then ghcr.io), Docker Hub only when there is no other.
+
 ## 📺 Updating the Kodi TV box
 
-`git pull`, then `scripts/setup-kodi.sh` again. It is safe to repeat: it reinstalls the small scripts and the service, never overwrites Kodi's own settings, and never touches Jellyfin. Kodi itself comes from Ubuntu's packages, so `sudo apt update && sudo apt upgrade` updates it (the automatic security updates cover only security fixes). To undo everything: `scripts/setup-kodi.sh --undo`.
+Update Dominara (below), then `dominara add settop` again (or `scripts/setup-kodi.sh`). It is safe to repeat: it reinstalls the small scripts and the service, never overwrites Kodi's own settings, and never touches Jellyfin. Kodi itself comes from Ubuntu's packages, so `sudo apt update && sudo apt upgrade` updates it (the automatic security updates cover only security fixes). To undo everything: `scripts/setup-kodi.sh --undo`.
 
 ## ⏪ Rolling back
 

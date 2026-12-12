@@ -3,6 +3,9 @@
 # 🔒 Network Audit: Which Containers Use the Host Network
 
 > [!NOTE]
+> **Historic page.** This is a dated record from 3 to 8 December 2026, before the guided `dominara` setup and the rename from "Home Server". Commands and names are kept as they were; for today's way of doing things see [Managing your server](Managing-Your-Server).
+
+> [!NOTE]
 > **Verified (3 December 2026; the listener table at the end was re-read on 8 December):** the audit of my real server was read-only. The fixes were tested on a clean test VM running the same
 > Ubuntu and Podman 5.7.0 ([report](Clean-Install-Test-Report)) and then **applied to my real server** ([deploy log](Real-Server-Deploy-Log)).
 

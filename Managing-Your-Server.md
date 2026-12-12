@@ -2,7 +2,7 @@
 
 Everything you do after the first setup is one command, `dominara`. (The product and the command are named in one file, `brand.conf`, so the name can change without a rewrite; the folders and units that already exist on machines keep their older names.)
 
-> **Status (12 December 2026):** built and run end to end on a clean test VM, including with real arrow keys. **Not yet verified:** the Tailscale sign-in through a real phone, a published one-line installer, and a trial by someone who has never used a terminal. See [Roadmap](Roadmap).
+> **Status (13 December 2026):** built and run end to end on clean test VMs and then on a real machine by its owner (setup, adding and removing modules, the phone sign-in for Tailscale). **Not yet verified:** signing Tailscale out again, a trial by someone who has never used a terminal. The one-line installer installs the latest published release. See [Roadmap](Roadmap).
 
 ## The commands
 

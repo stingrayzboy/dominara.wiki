@@ -3,7 +3,7 @@
 # 🛟 Backups
 
 > [!IMPORTANT]
-> **Status on my own server (re-checked 8 December 2026): still not running** (removed on 4 December). The first backup shut the machine down twice (see the incident below). Everything on this page was tested on a VM, including a full rebuild, and stays here. I will try again once the cooling is fixed and the CPU cap is applied.
+> **Status on my own server (last checked 8 December 2026): not running** (removed on 4 December). The first backup shut the machine down twice (see the incident below). Everything on this page was tested on a VM, including a full rebuild, and stays here. I will try again once the cooling is fixed and the CPU cap is applied.
 
 > [!NOTE]
 > **The backup is optional.** Nothing else in the project depends on it: the server installs, runs, updates and passes the drift check without one, and the dashboard's Backup panels just say "Not set up". It is recommended, because one SSD holding everything is a real risk once your photos matter.
@@ -94,7 +94,7 @@ I started the first backup on my real server. About 40 seconds in, the whole mac
 With the USB drive plugged in, on the server:
 
 ```bash
-scripts/setup-backup.sh
+dominara add backup      # the same as scripts/setup-backup.sh, started from the one command
 ```
 
 It shows the drive and what is on it, **erases it only after you type `ERASE sdb`**, makes one ext4 partition mounted at `/mnt/backup` by UUID (with `nofail`, so a missing drive never blocks boot),

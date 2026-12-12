@@ -13,10 +13,12 @@ the internet.
 
 ## 🛠️ Setup
 
-1. Make a free account at tailscale.com.
-2. On the server, install it from tailscale.com/download/linux, then `sudo tailscale up` and sign in.
-3. Install the Tailscale app on each phone and laptop and sign in to the same account.
-4. Use the machine's Tailscale name or `100.x` address in place of the LAN address.
+1. Make a free account at tailscale.com and install the app on your phone and laptop.
+2. On the server: `dominara add remote`. It installs Tailscale and prints a sign-in link **and a QR code**: scan it with your phone and approve.
+3. Use the machine's Tailscale name or `100.x` address in place of the LAN address; `dominara status` shows both.
+
+> [!NOTE]
+> **Verified on a real machine (December 2026):** install and phone sign-in through the guided setup worked. **Not yet verified:** signing out again with `dominara remove remote`, and deleting the machine from the Tailscale admin page afterwards (do the second by hand in the admin console).
 
 ## ✅ Good habits
 
