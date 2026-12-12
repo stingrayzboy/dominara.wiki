@@ -1,6 +1,12 @@
 ![Home Server](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/banner.svg)
 
-# 🏠 Home Server Wiki
+<h1 align="center">DOMINARA</h1>
+<p align="center"><b>Your domain. Your rules.</b></p>
+<p align="center"><sub>SELF-HOSTED &nbsp;·&nbsp; SELF-GOVERNED &nbsp;·&nbsp; SELF-RELIANT</sub></p>
+
+# 🏠 The Dominara wiki
+
+**New here? Start with [What is Dominara?](What-is-Dominara)**: what it is, what it will and will not do, and the questions people ask first.
 
 Keep your **🎬 movies, 📸 photos and ☁️ files on hardware you own**, reach them from any device, and, when you want, **plug the same box into a TV** and watch your library with no network at all. This wiki goes deeper than the
 [README](https://github.com/stingrayzboy/homeserver#readme): how to build it, how each part works, what to do when something breaks, and what was actually tested.

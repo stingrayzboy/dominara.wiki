@@ -12,6 +12,7 @@
 **🔧 Run it**
 - 🩺 [Troubleshooting](Troubleshooting)
 - 🔄 [Updating and Rollback](Updating-and-Rollback)
+- 🧭 [What is Dominara?](What-is-Dominara)
 - 🛠️ [Managing your server](Managing-Your-Server)
 - ⚙️ [Settings](Settings)
 - 📈 [Monitoring](Monitoring)
