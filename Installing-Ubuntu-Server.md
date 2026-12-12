@@ -1,4 +1,4 @@
-![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-build.svg)
+![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-build.svg)
 
 # 💿 Installing Ubuntu Server
 

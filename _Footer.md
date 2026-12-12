@@ -1,1 +1,1 @@
-A hobby project, no warranty. Back up before you trust it. · [Repository](https://github.com/stingrayzboy/homeserver) · [Roadmap](Roadmap) · Last audited against the repo and the real server: 8 December 2026
+A hobby project, no warranty. Back up before you trust it. · [Repository](https://github.com/stingrayzboy/dominara) · [Roadmap](Roadmap) · Last audited against the repo and the real server: 8 December 2026

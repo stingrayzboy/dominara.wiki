@@ -1,4 +1,4 @@
-![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-operate.svg)
+![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-operate.svg)
 
 # 🔄 Updating and Rollback
 
@@ -33,7 +33,7 @@
 
 ## 🚀 What `scripts/deploy.sh --apply` does
 
-![The steps deploy.sh takes, in order](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/deploy-flow.svg)
+![The steps deploy.sh takes, in order](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/deploy-flow.svg)
 
 
 Run on your own computer with `export HOMESERVER=<user>@<server-ip>`. In order: it checks that every env file exists on the

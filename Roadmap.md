@@ -1,8 +1,8 @@
-![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-results.svg)
+![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-results.svg)
 
 # 🗺️ Roadmap
 
-![Roadmap progress](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/roadmap-progress.svg)
+![Roadmap progress](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/roadmap-progress.svg)
 
 **Re-checked against the real server on 8 December 2026.** What is missing, honestly, in rough order of importance, then what is finished. A row stays open until it
 has been run; "built" is not "tested". Lines that depend on something only I can check (like changing a password) say when they were last confirmed.

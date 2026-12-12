@@ -1,4 +1,4 @@
-![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-operate.svg)
+![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-operate.svg)
 
 # 🩺 Troubleshooting
 

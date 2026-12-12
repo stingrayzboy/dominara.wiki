@@ -1,9 +1,9 @@
-![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-operate.svg)
+![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-operate.svg)
 
 # ⚙️ Settings
 
 > [!NOTE]
-> **Status:** this page describes the settings system from [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/PLATFORM_PLAN.md). It is only true once the phase 1 to 3 pull requests are merged, so it was written first and published after.
+> **Status:** this page describes the settings system from [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/PLATFORM_PLAN.md). It is only true once the phase 1 to 3 pull requests are merged, so it was written first and published after.
 
 Every number the scripts use (where the backup drive is, how many snapshots to keep, the free space the install needs, a memory limit, a web port, when the backup runs) is a **setting** with a default equal to what the scripts always did. You change nothing unless you want to.
 
@@ -66,4 +66,4 @@ scripts/module.sh remove photos --delete-data --confirm-delete photos --yes   # 
 - **Interrupted? Run the same command again.** It finishes the job.
 - Container modules (media, photos, files, monitoring) can be removed today. Removing the system modules (TV box, shared folders, console, backup) and remote access comes next.
 
-Design, the reasons for each choice and what was measured: [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/PLATFORM_PLAN.md).
+Design, the reasons for each choice and what was measured: [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/PLATFORM_PLAN.md).

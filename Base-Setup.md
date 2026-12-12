@@ -1,4 +1,4 @@
-![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-build.svg)
+![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-build.svg)
 
 # 🔧 Base Setup
 
@@ -17,7 +17,7 @@ After the clone and before `scripts/bootstrap.sh`, run `scripts/preflight.sh`. I
 
 ## 📦 What step 2 installs, and why
 
-The commands are in the [README, step 2](https://github.com/stingrayzboy/homeserver#2-install-packages-and-get-this-repo-on-the-server) (one copy-paste block). Security updates (`unattended-upgrades`) are already on in a default Ubuntu Server install.
+The commands are in the [README, step 2](https://github.com/stingrayzboy/dominara#2-install-packages-and-get-this-repo-on-the-server) (one copy-paste block). Security updates (`unattended-upgrades`) are already on in a default Ubuntu Server install.
 
 | Package | Used for |
 | --- | --- |

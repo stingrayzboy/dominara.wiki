@@ -1,4 +1,4 @@
-![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-services.svg)
+![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-services.svg)
 
 # 📈 Monitoring
 
@@ -51,7 +51,7 @@ One trap, found on the test VM: a data source made by hand with the same name as
 > [!NOTE]
 > **Two dashboards, on purpose.** *Home Server – Performance* is the home page: everything at a glance. *Node Exporter Full* (Grafana dashboard 1860) stays for deep dives, and the Performance page links to it. The old hand-built SSD dashboard (copy kept in the repo under `monitoring/grafana/dashboards/retired/`) and the GPU dashboard were retired, because every panel moved into Performance.
 
-![The Home Server Performance dashboard](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/performance-dashboard.png)
+![The Performance dashboard](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/performance-dashboard.png)
 
 One page, top to bottom: six **tiles** (CPU, memory, GPU, disk, network, hottest core), a **status strip** (uptime, load per core, free space,
 SSD verdict, SSD life left, sources up), then a section each for CPU, memory (with kernel "stall" pressure), GPU (CPU against GPU, to see who is

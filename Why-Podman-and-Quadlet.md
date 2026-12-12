@@ -1,4 +1,4 @@
-![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-learn.svg)
+![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-learn.svg)
 
 # 🐳 Why Podman and Quadlet (and not Docker Compose)
 

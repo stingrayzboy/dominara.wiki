@@ -1,9 +1,9 @@
-![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-learn.svg)
+![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-learn.svg)
 
 # 🤖 Using AI Agents
 
 Tools such as Claude Code, Cursor and Codex can do a lot of this build for you. The repo's
-[`AGENTS.md`](https://github.com/stingrayzboy/homeserver/blob/main/AGENTS.md) tells them how to
+[`AGENTS.md`](https://github.com/stingrayzboy/dominara/blob/main/AGENTS.md) tells them how to
 behave. Claude Code reads `CLAUDE.md`, which imports it. For other tools, point them at the file.
 
 ## 🛡️ A safe way to work

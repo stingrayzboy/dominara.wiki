@@ -68,8 +68,8 @@ Each is a **module**, added or removed on its own. Nothing else comes along.
 
 **Is it safe to put on the internet?** Dominara never does that. It opens nothing on your router, and you should not either (never forward ports to it). The way to reach your server from outside is Tailscale, a private link between your own devices.
 
-**Where do I start?** [The README](https://github.com/stingrayzboy/homeserver#readme) has the one-line install. Then [Managing your server](Managing-Your-Server) lists every command.
+**Where do I start?** [The README](https://github.com/stingrayzboy/dominara#readme) has the one-line install. Then [Managing your server](Managing-Your-Server) lists every command.
 
 ## 🌱 Help it grow
 
-It is community-run, and it gets better with every machine it meets. A ⭐ on the [repository](https://github.com/stingrayzboy/homeserver) helps others find it. Bugs, hardware reports, clearer wording and new modules are welcome: see [CONTRIBUTING](https://github.com/stingrayzboy/homeserver/blob/main/CONTRIBUTING.md).
+It is community-run, and it gets better with every machine it meets. A ⭐ on the [repository](https://github.com/stingrayzboy/dominara) helps others find it. Bugs, hardware reports, clearer wording and new modules are welcome: see [CONTRIBUTING](https://github.com/stingrayzboy/dominara/blob/main/CONTRIBUTING.md).

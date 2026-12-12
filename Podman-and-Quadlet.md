@@ -1,4 +1,4 @@
-![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-build.svg)
+![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-build.svg)
 
 # 📦 Podman and Quadlet
 
@@ -121,7 +121,7 @@ recovered by itself in 5 seconds.
 
 Units that `Require` each other restart together. Measured, not guessed:
 
-![Which units restart together because of Requires](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/requires-chains.svg)
+![Which units restart together because of Requires](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/requires-chains.svg)
 
 ## 🧩 Machine-specific settings: drop-ins
 

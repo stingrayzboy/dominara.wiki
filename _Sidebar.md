@@ -1,5 +1,5 @@
 ### 🏠 [Home](Home)
-**▶ [README Quick start](https://github.com/stingrayzboy/homeserver#-quick-start)**
+**▶ [README Quick start](https://github.com/stingrayzboy/dominara#-quick-start)**
 
 **🧩 Your services**
 - 🎬 [Jellyfin](Jellyfin) · 📸 [Immich](Immich)
@@ -31,4 +31,4 @@
 - 🚢 [Deploy Log](Real-Server-Deploy-Log)
 - 🗺️ [Roadmap](Roadmap)
 
-🔗 [Repository](https://github.com/stingrayzboy/homeserver)
+🔗 [Repository](https://github.com/stingrayzboy/dominara)

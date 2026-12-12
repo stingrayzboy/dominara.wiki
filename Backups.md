@@ -1,4 +1,4 @@
-![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-operate.svg)
+![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-operate.svg)
 
 # 🛟 Backups
 
@@ -147,7 +147,7 @@ and Immich and Nextcloud hold only trial data, so nothing here is irreplaceable 
 
 ## 3️⃣ The 3-2-1 rule
 
-![The 3-2-1 backup rule](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/backup-321.svg)
+![The 3-2-1 backup rule](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/backup-321.svg)
 
 
 Three copies of your data, on two kinds of storage, with one copy offsite.

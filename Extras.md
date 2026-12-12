@@ -1,4 +1,4 @@
-![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-operate.svg)
+![Run it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-operate.svg)
 
 # ➕ Extras
 
@@ -6,7 +6,7 @@ Everything here is optional. Run each block on the server from `~/homeserver-con
 
 ## 🎞️ Hardware transcoding
 
-`scripts/bootstrap.sh` already lets Jellyfin use an Intel or AMD GPU it finds, **if your user is in the `render` group** (README step 2 does that; reboot once). Then switch it on **inside Jellyfin**: Dashboard, Playback, Transcoding, VAAPI. Prove it works with the [hardware guide](https://github.com/stingrayzboy/homeserver/blob/main/docs/HARDWARE_ACCELERATION.md). NVIDIA needs extra setup there.
+`scripts/bootstrap.sh` already lets Jellyfin use an Intel or AMD GPU it finds, **if your user is in the `render` group** (README step 2 does that; reboot once). Then switch it on **inside Jellyfin**: Dashboard, Playback, Transcoding, VAAPI. Prove it works with the [hardware guide](https://github.com/stingrayzboy/dominara/blob/main/docs/HARDWARE_ACCELERATION.md). NVIDIA needs extra setup there.
 
 ## 📺 A TV box (Kodi)
 

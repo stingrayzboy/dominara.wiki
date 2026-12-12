@@ -1,4 +1,4 @@
-![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-services.svg)
+![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-services.svg)
 
 # 🌍 Remote Access with Tailscale
 

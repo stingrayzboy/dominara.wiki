@@ -1,15 +1,15 @@
-![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-services.svg)
+![The services](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-services.svg)
 
 # 🎞️ Hardware Acceleration
 
 > [!IMPORTANT]
 > **Jellyfin silently falls back to the CPU** if any one of four things is missing. "The container started" is not "it uses the GPU". Prove it with the encode test and a transcode log that does *not* say `libx264`.
 
-![Decision chart: which GPU path is yours](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/gpu-decision.svg)
+![Decision chart: which GPU path is yours](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/gpu-decision.svg)
 
 
 > [!NOTE]
-> The full, versioned guide is [`docs/HARDWARE_ACCELERATION.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/HARDWARE_ACCELERATION.md)
+> The full, versioned guide is [`docs/HARDWARE_ACCELERATION.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/HARDWARE_ACCELERATION.md)
 > in the repository, next to the drop-in files it refers to. This page is the short version.
 >
 > **Verified:** Intel integrated graphics (an i5-8500T in an HP EliteDesk 800 G4 Mini): the device inside the Jellyfin container, `vainfo`

@@ -1,4 +1,4 @@
-![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-results.svg)
+![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-results.svg)
 
 # 🚢 Real-Server Deploy Log (3 December 2026)
 
@@ -32,7 +32,7 @@
 
 ## ⏱️ Measured outages (polled from another computer about every 0.5 s)
 
-![How long each service was down during the real deploy](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/outages.svg)
+![How long each service was down during the real deploy](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/outages.svg)
 
 
 | Service | Estimated downtime |

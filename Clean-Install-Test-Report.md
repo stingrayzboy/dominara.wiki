@@ -1,4 +1,4 @@
-![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-results.svg)
+![What was tested](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-results.svg)
 
 # 🧪 Clean-Install Test Report
 
@@ -18,7 +18,7 @@
 | Host | A Windows gaming PC running Hyper-V (AMD Ryzen 7 5800X, 16 GB RAM) |
 | VM | Generation 2, 8 vCPUs, 7.3 GB RAM (fixed), 60 GB disk, External virtual switch (a LAN address) |
 | Guest OS | Ubuntu Server 26.04.1 LTS, kernel 7.0.0-44, **Podman 5.7.0, systemd 259**: the same versions as my server |
-| Driver | A second computer on the same network, over SSH. It followed the README and [`AGENTS.md`](https://github.com/stingrayzboy/homeserver/blob/main/AGENTS.md) as a new user would |
+| Driver | A second computer on the same network, over SSH. It followed the README and [`AGENTS.md`](https://github.com/stingrayzboy/dominara/blob/main/AGENTS.md) as a new user would |
 | Data | Generated test data only: 40 random "photos", one Nextcloud file, a test database table. **None of my real data was used** |
 
 ## 🐛 Seven problems it found (all fixed)
@@ -39,9 +39,9 @@ than replacing them. The GPU lines now live only in the example.
 
 ## 📊 Results
 
-![First start timeline](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/startup-timeline.svg)
+![First start timeline](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/startup-timeline.svg)
 
-![How fast the system recovers](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/recovery.svg)
+![How fast the system recovers](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/recovery.svg)
 
 
 **Start-up and recovery**

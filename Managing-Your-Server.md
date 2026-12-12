@@ -46,10 +46,10 @@ Immich's and Nextcloud's database passwords are generated and never shown. `domi
 
 ```bash
 sudo apt update && sudo apt install -y git
-git clone https://github.com/stingrayzboy/homeserver.git ~/homeserver-config && cd ~/homeserver-config
+git clone https://github.com/stingrayzboy/dominara.git ~/homeserver-config && cd ~/homeserver-config
 scripts/install-command.sh && ~/.local/bin/dominara
 ```
 
 A release installer (`wget -qO- .../install.sh | bash`) that checks its download against a checksum exists in the repo; **no release is published yet**.
 
-Design, reasons and what was found by running each phase for real: [`docs/WIZARD_PLAN.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/WIZARD_PLAN.md) and [`docs/PROJECT_CONTEXT.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/PROJECT_CONTEXT.md). Want to help? [Contributing](https://github.com/stingrayzboy/homeserver/blob/main/CONTRIBUTING.md), and a ⭐ on the repo helps others find it.
+Design, reasons and what was found by running each phase for real: [`docs/WIZARD_PLAN.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/WIZARD_PLAN.md) and [`docs/PROJECT_CONTEXT.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/PROJECT_CONTEXT.md). Want to help? [Contributing](https://github.com/stingrayzboy/dominara/blob/main/CONTRIBUTING.md), and a ⭐ on the repo helps others find it.

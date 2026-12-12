@@ -1,4 +1,4 @@
-![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-learn.svg)
+![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-learn.svg)
 
 > [!TIP]
 > Click a question to open its answer.

@@ -1,4 +1,4 @@
-![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-learn.svg)
+![Understand it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-learn.svg)
 
 # 🔒 Network Audit: Which Containers Use the Host Network
 
@@ -8,7 +8,7 @@
 
 ## ❓ The question
 
-![Host network versus own network, per container](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/network-modes.svg)
+![Host network versus own network, per container](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/network-modes.svg)
 
 
 `Network=host` puts a container directly on the machine's network: no isolation, and every port it opens is a host port. Some containers

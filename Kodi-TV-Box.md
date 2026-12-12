@@ -2,15 +2,15 @@
 
 Plug the mini PC into a TV or monitor and it comes up in **[Kodi](https://kodi.tv)**, full screen, as a launcher for your Jellyfin library. Unplug the screen and it goes back to being a quiet home server. It is **one box with two jobs that do not get in each other's way**.
 
-![Kodi home screen with the Jellyfin library](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/kodi-library.png)
-![Kodi playing a film from Jellyfin](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/kodi-playing.png)
+![Kodi home screen with the Jellyfin library](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/kodi-library.png)
+![Kodi playing a film from Jellyfin](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/kodi-playing.png)
 
 > [!NOTE]
-> **Status: works on the real mini PC** (HP EliteDesk 800 G4 Mini, Intel UHD 630, a 1080p monitor, a USB keyboard and mouse). It is merged into the repository ([#1](https://github.com/stingrayzboy/homeserver/pull/1), [#2](https://github.com/stingrayzboy/homeserver/pull/2)). **Not tested yet:** 4K, HEVC and HDR on a 4K TV, the sound level on a TV, and a real USB remote (not bought yet). Every number on this page was measured on that one machine.
+> **Status: works on the real mini PC** (HP EliteDesk 800 G4 Mini, Intel UHD 630, a 1080p monitor, a USB keyboard and mouse). It is merged into the repository ([#1](https://github.com/stingrayzboy/dominara/pull/1), [#2](https://github.com/stingrayzboy/dominara/pull/2)). **Not tested yet:** 4K, HEVC and HDR on a 4K TV, the sound level on a TV, and a real USB remote (not bought yet). Every number on this page was measured on that one machine.
 
 ## 🧭 The two jobs, and how the box picks
 
-![What is plugged in decides: server, server and TV together, or travel](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/modes.svg)
+![What is plugged in decides: server, server and TV together, or travel](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/modes.svg)
 
 There is no switch and no setting. **What is plugged in decides what the box does**, and the two jobs can run **separately or together**:
 
@@ -68,7 +68,7 @@ git pull
 scripts/setup-kodi.sh            # installs Kodi; it starts now and at every boot
 scripts/setup-kodi.sh --undo     # take it away again (Jellyfin is never touched)
 ```
-Then connect Kodi to Jellyfin **once**, with a keyboard and mouse. The exact clicks and screenshots are in [`docs/KODI_APPLIANCE.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/KODI_APPLIANCE.md). In short:
+Then connect Kodi to Jellyfin **once**, with a keyboard and mouse. The exact clicks and screenshots are in [`docs/KODI_APPLIANCE.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/KODI_APPLIANCE.md). In short:
 1. First run asks about two add-ons: **Yes** to "Kodi Jellyfin Addons", **No** to "Spectrum".
 2. Wait about a minute, then **Add-ons → Install from repository → Kodi Jellyfin Addons** and install **Jellyfin** (not JellyCon). It needs internet that one time.
 3. Choose **Manually add server** and type **`127.0.0.1:8096`** (never the network address, which will not exist when you travel). Sign in, pick **Add-on** mode and tick **All** libraries.
@@ -82,4 +82,4 @@ Then connect Kodi to Jellyfin **once**, with a keyboard and mouse. The exact cli
 - **Fan noise** while playing was not reported as a problem, but it is the one thing only your ears can measure.
 
 ## ❓ Not tested yet
-4K, HEVC and HDR (the chip advertises HEVC Main10 decode, nothing was played), the sound level on a TV, a real USB remote and its air-mouse mode, the TV's own remote over HDMI-CEC, and other devices streaming while Kodi plays. The step-by-step evidence is in [`docs/KODI_HARDWARE_CHECKS.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/KODI_HARDWARE_CHECKS.md).
+4K, HEVC and HDR (the chip advertises HEVC Main10 decode, nothing was played), the sound level on a TV, a real USB remote and its air-mouse mode, the TV's own remote over HDMI-CEC, and other devices streaming while Kodi plays. The step-by-step evidence is in [`docs/KODI_HARDWARE_CHECKS.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/KODI_HARDWARE_CHECKS.md).

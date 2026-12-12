@@ -1,4 +1,4 @@
-![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/banner-build.svg)
+![Build it](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/banner-build.svg)
 
 # 🛒 Hardware and Buying Guide
 
@@ -25,7 +25,7 @@
 
 Disk use on 8 December: 268 GB of 437 GB (65%), 151 GB free. That is about 141 GB of movies and TV, 101 GB in the shared folder, 5 GB of photos in Immich, and 8.7 GB of container images. It was 78 GB on 2 December and 209 GB on 3 December: the data grew quickly once I started copying files in, so **plan for the disk to fill**.
 
-![Where the 437 GB went on the real server](https://raw.githubusercontent.com/wiki/stingrayzboy/homeserver/images/disk-usage.svg)
+![Where the 437 GB went on the real server](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/disk-usage.svg)
 
 ## 💡 Why a used business mini PC
 
