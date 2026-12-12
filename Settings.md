@@ -42,8 +42,28 @@ The full list, with each default and its type, is in `config/*.example.conf` in 
 
 - **A limit or a port needs a restart** (a running container keeps what it started with). Bootstrap prints the exact line.
 - **A web port is more than one line**, and every place that used the number follows it: `check.sh`, the address Jellyfin announces, `drift.sh`, the Kodi box's Jellyfin address. Apps that used the old port (the Immich phone app, Nextcloud clients, the Jellyfin add-on inside Kodi) need the new one typed once. The monitoring stack's own ports (Prometheus 9090, Loki 3100, Alloy 12345) are fixed.
-- **`SERVICES_ENABLED` only decides what bootstrap starts.** A running service you take out of the list is left running, with a note and the command to stop it yourself.
+- **`SERVICES_ENABLED` only decides what bootstrap starts.** A running service you take out of the list is left running, with a note and the command to stop it yourself. To take a service **off the server** properly, use `scripts/module.sh remove` (next section).
 - **`EXPOSE_*=tailscale` binds a port to the machine's Tailscale address only.** If there is none, bootstrap stops before changing anything. Loki and Alloy have no login: leave them on `localhost`.
 - **`drift.sh` checks the server's drop-ins against the server's own settings**, so the settings live on the machine that runs `bootstrap.sh`.
+
+## Modules: choosing, adding and removing
+
+The server is built from **modules**: media (Jellyfin), photos (Immich), files (Nextcloud), monitoring, and the extras (TV box, shared folders, web console, remote access, backups).
+
+```bash
+scripts/module.sh list                    # what each module is and needs
+scripts/module.sh select media files      # install only these next
+scripts/module.sh install photos          # add a module (keeps what is installed)
+scripts/module.sh status                  # installed and running, per module
+scripts/module.sh remove photos --dry-run # the plan, nothing changed
+scripts/module.sh remove photos --yes     # remove it, KEEP its data (the default)
+scripts/module.sh remove photos --delete-data --confirm-delete photos --yes   # also DELETE its data
+```
+
+- **Removal always shows the plan first.** It stops the containers, removes the unit files and generated drop-ins, the images (and older layers) no other module uses, the module's network, and takes the module out of what bootstrap installs so it does not come back.
+- **Your data is kept unless you ask.** Deleting needs the module's name typed (or `--confirm-delete`); `--copy-to DIR` makes a checked copy first. Links and mounted drives are never followed.
+- **A module another installed module needs is refused** (for example, nothing that Photos needs can be removed while Photos stays). `--all` removes dependents first.
+- **Interrupted? Run the same command again.** It finishes the job.
+- Container modules (media, photos, files, monitoring) can be removed today. Removing the system modules (TV box, shared folders, console, backup) and remote access comes next.
 
 Design, the reasons for each choice and what was measured: [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/homeserver/blob/main/docs/PLATFORM_PLAN.md).
