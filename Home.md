@@ -28,6 +28,10 @@ The same machine is a **home server** (Ethernet, no screen) **and**, whenever a 
 
 ![Your devices reach the server over Wi-Fi or Tailscale; it runs the services on one SSD](https://raw.githubusercontent.com/stingrayzboy/homeserver/main/docs/architecture.svg)
 
+## 🛠️ Set up and manage it with one command
+
+A guided setup and one command, **`dominara`**, now install, check, add, repair and cleanly remove everything here, and keep your data unless you say otherwise: **[Managing your server](Managing-Your-Server)**.
+
 ## 🚦 Where to go next
 
 | 🧩 **Your services** | 🔧 **Run it** | ➕ **Optional** |

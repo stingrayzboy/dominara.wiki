@@ -12,6 +12,7 @@
 **🔧 Run it**
 - 🩺 [Troubleshooting](Troubleshooting)
 - 🔄 [Updating and Rollback](Updating-and-Rollback)
+- 🛠️ [Managing your server](Managing-Your-Server)
 - ⚙️ [Settings](Settings)
 - 📈 [Monitoring](Monitoring)
 - 🔒 [Network Audit](Network-Audit)
