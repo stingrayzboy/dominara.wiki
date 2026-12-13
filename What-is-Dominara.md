@@ -6,6 +6,9 @@
 
 The name comes from *domain*: a space that is yours, and that you govern. This page explains the idea, what it will and will not do, and answers the questions people ask first. For the commands, see [Managing your server](Managing-Your-Server).
 
+![The Dominara guided setup in a terminal: the logo, a look at this computer, and a list of things your server can do](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/wizard-screen.png)
+*The guided setup: it looks at your computer, then asks what you want. Nothing is installed until you say so.*
+
 ## 🏠 The idea, in three words
 
 | | What it means |

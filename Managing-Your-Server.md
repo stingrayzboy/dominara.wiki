@@ -4,6 +4,9 @@ Everything you do after the first setup is one command, `dominara`. (The product
 
 > **Status (13 December 2026):** built and run end to end on clean test VMs and then on a real machine by its owner (setup, adding and removing modules, the phone sign-in for Tailscale). **Not yet verified:** signing Tailscale out again, a trial by someone who has never used a terminal. The one-line installer installs the latest published release. See [Roadmap](Roadmap).
 
+![The Dominara guided setup in a terminal: the logo, a look at this computer, and a list of things your server can do](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/wizard-screen.png)
+*The guided setup: it looks at your computer, then asks what you want. Nothing is installed until you say so.*
+
 ## The commands
 
 | Command | What it does |
