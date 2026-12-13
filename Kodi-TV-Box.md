@@ -6,6 +6,8 @@ Plug the mini PC into a TV or monitor and it comes up in **[Kodi](https://kodi.t
 ![Kodi playing a film from Jellyfin](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/kodi-playing.png)
 
 > [!NOTE]
+> **Also on NVIDIA graphics (13 December 2026):** on a Ryzen 7 5800X with an RTX 3060 Ti the TV box installed unchanged; Kodi drew on the card and started NVIDIA's hardware decoder. A film playing was not checked there.
+>
 > **Status: works on the real mini PC** (HP EliteDesk 800 G4 Mini, Intel UHD 630, a 1080p monitor, a USB keyboard and mouse). It is merged into the repository ([#1](https://github.com/stingrayzboy/dominara/pull/1), [#2](https://github.com/stingrayzboy/dominara/pull/2)). **Not tested yet:** 4K, HEVC and HDR on a 4K TV, the sound level on a TV, and a real USB remote (not bought yet). Every number on this page was measured on that one machine.
 
 ## 🧭 The two jobs, and how the box picks

@@ -22,7 +22,7 @@ Hardware transcoding is the feature most likely to look finished while doing not
 | # | Needed | How to check |
 | :-: | --- | --- |
 | 1 | A GPU the machine can see | `lspci -nn \| grep -i -E 'vga\|3d\|display'` |
-| 2 | A host driver | `vainfo` (Intel, AMD) or `nvidia-smi` (NVIDIA) lists the GPU |
+| 2 | A host driver | `vainfo` (Intel, AMD) or `nvidia-smi` (NVIDIA) lists the GPU. NVIDIA: run `scripts/setup-nvidia.sh` |
 | 3 | The device handed to the container | `podman exec jellyfin ls -l /dev/dri` shows `renderD128` |
 | 4 | Switched on **inside Jellyfin** | Dashboard, Playback, Transcoding. Then the transcode log says `h264_vaapi` or `h264_nvenc`, **not** `libx264` |
 
@@ -31,8 +31,8 @@ Hardware transcoding is the feature most likely to look finished while doing not
 | You have | Use | Host packages | Status |
 | --- | --- | --- | --- |
 | **Intel integrated graphics** | VAAPI or QSV | `intel-media-va-driver` (5th gen Core and newer) | **Verified** |
-| **AMD GPU or APU** | VAAPI | `mesa-va-drivers` | Untested |
-| **NVIDIA GPU** | NVENC / NVDEC | NVIDIA driver, NVIDIA Container Toolkit, a CDI spec | Untested. Consumer cards cap simultaneous NVENC streams |
+| **AMD GPU or APU** | VAAPI | `mesa-va-drivers` | Untested (an AMD *processor* was verified; it has no graphics: see [Hardware Compatibility](Hardware-Compatibility)) |
+| **NVIDIA GPU** | NVENC / NVDEC | NVIDIA driver, NVIDIA Container Toolkit, a CDI spec: all installed by `scripts/setup-nvidia.sh` | **Verified** on an RTX 3060 Ti (13 December 2026): the card is visible inside the Jellyfin container, an NVENC encode ran there, and 12 encodes ran at once with no session limit (about 7 real-time 1080p60 streams in all). Not verified: a transcode started from a real client |
 | **Intel Arc** | VAAPI (iHD) | `intel-media-va-driver`, recent kernel | Untested |
 | **Raspberry Pi, Rockchip, other ARM** | V4L2 / RKMPP | n/a | Not covered |
 | **No GPU, or a virtual machine** | CPU transcoding | none | Verified: Jellyfin runs |

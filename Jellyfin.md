@@ -5,7 +5,7 @@
 > [!NOTE]
 > **Verified on the real server (8 December 2026):** running `12.4.0`, setup wizard done, the container reports healthy and answers `/health`.
 > Played from an Xbox and from **Kodi on the same box** (see [Kodi TV box](Kodi-TV-Box)). Hardware video decode and encode on the
-> Intel graphics both work. **Not verified:** every AMD and NVIDIA path. Docs: https://jellyfin.org/docs/
+> Intel graphics both work. **Verified (13 December 2026):** an NVIDIA RTX 3060 Ti: the guided setup gives Jellyfin the card and switches NVENC on, and an NVENC encode ran inside the container. **Not verified:** a transcode started from a real client, and every AMD graphics path. Docs: https://jellyfin.org/docs/
 
 ## 👋 What it is
 

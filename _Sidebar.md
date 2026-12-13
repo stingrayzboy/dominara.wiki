@@ -24,6 +24,7 @@
 - 🛟 [Backups](Backups)
 - 🎞️ [Hardware Acceleration](Hardware-Acceleration)
 - 🛒 [Buying Guide](Hardware-and-Buying-Guide)
+- 🖥️ [Hardware Compatibility](Hardware-Compatibility)
 
 **📚 History and background**
 - 🐳 [Why Podman](Why-Podman-and-Quadlet)

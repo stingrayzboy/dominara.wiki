@@ -38,7 +38,7 @@ Disk use on 8 December: 268 GB of 437 GB (65%), 151 GB free. That is about 141 G
 
 | Check | Why |
 | --- | --- |
-| **CPU: an Intel chip with integrated graphics** | The cheapest reliable way to get hardware video transcoding in Jellyfin, and the path verified here. Check Intel's spec page for the codecs you need. AMD and NVIDIA work too, with more setup: see [Hardware Acceleration](Hardware-Acceleration). |
+| **CPU: an Intel chip with integrated graphics** (or any CPU plus an NVIDIA card: also verified, see [Hardware Compatibility](Hardware-Compatibility)) | The cheapest reliable way to get hardware video transcoding in Jellyfin, and the path verified here. Check Intel's spec page for the codecs you need. AMD and NVIDIA work too, with more setup: see [Hardware Acceleration](Hardware-Acceleration). |
 | **RAM: 8 GB minimum, 16 GB better** | Immich's machine-learning container and Nextcloud are the hungry parts. Check whether your model's memory is upgradable. |
 | **Storage slots** | Many minis have an M.2 slot plus a 2.5" bay. A second drive lets you separate data from the OS and, later, keep a local copy. Check your exact model. |
 | **BIOS lock** | Ex-corporate machines are sometimes locked with a BIOS or asset password. Ask the seller. |

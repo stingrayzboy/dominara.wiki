@@ -142,7 +142,8 @@ that node-exporter's textfile collector serves, so there is no extra container a
 - **Dashboard:** the GPU section of the Performance dashboard above (busy against CPU, clock, busy gauge). The separate GPU dashboard was retired.
 - **How to read it:** a stream is playing and busy stays near 0%? Jellyfin is using the CPU, so hardware transcoding is off.
 - **Limit:** it shows *that* the GPU works, not *which* engine (video, render). Per-engine needs `intel_gpu_top` with `CAP_PERFMON`: not built.
-- **AMD and NVIDIA:** the script writes nothing there. Upstream options are node-exporter's amdgpu collectors and NVIDIA's `dcgm-exporter`: untested.
+- **NVIDIA:** `gpu-metrics.sh` also writes busy, NVENC and NVDEC busy, temperature, power and its limit, clocks, fan, memory and PCIe link from the driver's own `nvidia-smi` (verified on an RTX 3060 Ti; nothing is written without `nvidia-smi`). A machine with a ready NVIDIA card gets its own dashboard set: see [Hardware Compatibility](Hardware-Compatibility).
+- **AMD graphics:** the script writes nothing there. node-exporter's amdgpu collectors are the upstream option: untested.
 - **A trap I hit:** the node-exporter unit now mounts `~/homelab/monitoring/textfile`. If that folder does not exist, node-exporter does not start, and Prometheus and Grafana go with it.
 
 ## 🔔 The gap: alerts

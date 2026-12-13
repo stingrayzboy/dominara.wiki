@@ -6,7 +6,7 @@ Everything here is optional. **Kodi, Cockpit, Tailscale and backups are now modu
 
 ## 🎞️ Hardware transcoding
 
-`scripts/bootstrap.sh` already lets Jellyfin use an Intel or AMD GPU it finds, **if your user is in the `render` group** (the guided setup adds your user to the groups it needs; reboot once). Then switch it on **inside Jellyfin**: Dashboard, Playback, Transcoding, VAAPI. Prove it works with the [hardware guide](https://github.com/stingrayzboy/dominara/blob/main/docs/HARDWARE_ACCELERATION.md). NVIDIA needs extra setup there.
+`scripts/bootstrap.sh` already lets Jellyfin use an Intel or AMD GPU it finds (and an NVIDIA card once `scripts/setup-nvidia.sh` has been run), **if your user is in the `render` group** (the guided setup adds your user to the groups it needs; reboot once). Then switch it on **inside Jellyfin**: Dashboard, Playback, Transcoding, VAAPI. Prove it works with the [hardware guide](https://github.com/stingrayzboy/dominara/blob/main/docs/HARDWARE_ACCELERATION.md). NVIDIA needs extra setup there.
 
 ## 📺 A TV box (Kodi)
 
@@ -45,7 +45,7 @@ An **NVMe** disk (`nvme-...` in that list) needs `-d nvme` in `/etc/smartd.conf`
 
 ## 📈 GPU and heat graphs in Grafana
 
-Intel graphics for the GPU part; the heat part works on any Intel or AMD machine.
+Intel graphics or an NVIDIA card for the GPU part; the heat part works on any Intel or AMD machine.
 
 ```bash
 mkdir -p ~/.config/systemd/user

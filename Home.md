@@ -42,7 +42,7 @@ A guided setup and one command, **`dominara`**, install, check, add, repair and 
 | 📸 [Immich](Immich) | 🔄 [Updating and Rollback](Updating-and-Rollback) | 📺 [Kodi TV box](Kodi-TV-Box) |
 | ☁️ [Nextcloud](Nextcloud) | 📈 [Monitoring](Monitoring) | 🛟 [Backups](Backups) |
 | 📁 [Samba Shares](Samba-Shares) | ❓ [FAQ](FAQ) · 📖 [Glossary](Glossary) | 🎞️ [Hardware Acceleration](Hardware-Acceleration) |
-| 🌍 [Remote Access with Tailscale](Remote-Access-with-Tailscale) | 🔒 [Network Audit](Network-Audit) | 🛒 [Hardware and Buying Guide](Hardware-and-Buying-Guide) |
+| 🌍 [Remote Access with Tailscale](Remote-Access-with-Tailscale) | 🔒 [Network Audit](Network-Audit) | 🛒 [Hardware and Buying Guide](Hardware-and-Buying-Guide) · 🖥️ [Hardware Compatibility](Hardware-Compatibility) |
 
 <details>
 <summary>📚 Project history and background (skip unless curious)</summary>
