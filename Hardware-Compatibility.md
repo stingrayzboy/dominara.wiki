@@ -27,6 +27,9 @@ Not verified on **any** hardware yet: a film played from a real phone or TV app 
 
 **A liquid cooler's pump** shows as a hardware fan; the NVIDIA dashboards graph it.
 
+## 🧰 The guided setup does this for you
+On a computer with an NVIDIA card or disks that report their health, the setup **offers** the extra steps on its review screen ("Also, because of this computer: ..."), each with a safe default and a plain reason. It asks first, a failing step never stops the modules you chose, and `--yes`, `--dry-run` and `--plain` only name them. A new driver needs a restart: the setup says so and remembers it, and the next time you run `dominara` (or `dominara repair`, or `dominara hardware`) it finishes by itself: Jellyfin gets the card, NVENC is switched on, the NVIDIA dashboards and the GPU numbers for Grafana are used. For a server that is already set up, run **`dominara hardware`**. An older setup that had wrongly told Jellyfin not to use the card is corrected, in the wizard's own settings only.
+
 ## 📊 Its own Grafana dashboards
 A machine whose NVIDIA driver and container toolkit are ready gets a separate set of dashboards (`HOST_PROFILE=auto`): GPU busy, NVENC and NVDEC, power against the card's limit, temperature, fan, PCIe link, fans and pump, NVMe and SATA health, and a Logs row for NVIDIA driver errors, PCIe and machine-check faults, the network port and NVMe errors. Everything else keeps the original dashboards. See [Monitoring](Monitoring).
 

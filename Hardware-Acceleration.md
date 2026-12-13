@@ -22,7 +22,7 @@ Hardware transcoding is the feature most likely to look finished while doing not
 | # | Needed | How to check |
 | :-: | --- | --- |
 | 1 | A GPU the machine can see | `lspci -nn \| grep -i -E 'vga\|3d\|display'` |
-| 2 | A host driver | `vainfo` (Intel, AMD) or `nvidia-smi` (NVIDIA) lists the GPU. NVIDIA: run `scripts/setup-nvidia.sh` |
+| 2 | A host driver | `vainfo` (Intel, AMD) or `nvidia-smi` (NVIDIA) lists the GPU. NVIDIA: the guided setup offers it (`dominara hardware` later), or run `scripts/setup-nvidia.sh` |
 | 3 | The device handed to the container | `podman exec jellyfin ls -l /dev/dri` shows `renderD128` |
 | 4 | Switched on **inside Jellyfin** | Dashboard, Playback, Transcoding. Then the transcode log says `h264_vaapi` or `h264_nvenc`, **not** `libx264` |
 

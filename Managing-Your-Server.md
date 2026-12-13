@@ -16,6 +16,7 @@ Everything you do after the first setup is one command, `dominara`. (The product
 | `dominara next` | **what is left for you to do**, with ticks the server checks live; saved as `~/SERVER-NEXT-STEPS.txt`; a QR code for your phone if `qrencode` is installed |
 | `dominara add [module]` | add something later (a list to tick when you name none) |
 | `dominara remove [module]` | take something off; **data is kept unless you ask**; deleting needs the module's name typed |
+| `dominara hardware` | **set up what this computer's hardware can do** for what you installed: the NVIDIA card for Jellyfin (driver, container toolkit, hardware video) and disk health in Grafana. The wizard offers it by itself; it always asks first, and says when a restart is needed. After the restart, the next `dominara` finishes the job (Jellyfin gets the card, the NVIDIA dashboards are used) |
 | `dominara repair` | start what is installed but not running |
 | `dominara db immich\|nextcloud shell\|dump\|reset-password` | the way into the databases |
 | `dominara probe` | what this computer is and what the server should do about it |
