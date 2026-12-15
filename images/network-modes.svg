@@ -29,9 +29,12 @@
 <rect x="950" y="204" width="272" height="62" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/>
 <text x="966" y="232" font-size="17" font-weight="800" fill="#0f172a" text-anchor="start" >☁️ Nextcloud</text>
 <text x="966" y="253" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >port 8081</text>
-<rect x="662" y="282" width="560" height="62" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<rect x="662" y="282" width="272" height="62" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/>
 <text x="678" y="310" font-size="17" font-weight="800" fill="#0f172a" text-anchor="start" >🗄️ Databases and caches</text>
-<text x="678" y="332" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >no published port at all: only their app can reach them</text>
+<text x="678" y="332" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >no published port at all</text>
+<rect x="950" y="282" width="272" height="62" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<text x="966" y="310" font-size="17" font-weight="800" fill="#0f172a" text-anchor="start" >🧠 AI Server</text>
+<text x="966" y="332" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >port 11434, no login</text>
 <text x="662" y="372.0" font-size="14" font-weight="400" fill="#14532d" text-anchor="start" >Grafana reaches Prometheus at host.containers.internal:9090. It cannot use</text>
 <text x="662" y="390.9" font-size="14" font-weight="400" fill="#14532d" text-anchor="start" >localhost any more, and it cannot reach anything bound to the host's loopback.</text>
 <text x="662" y="428" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >On the server itself,  localhost:8096  fails: use 127.0.0.1 (see the Network Audit).</text>
