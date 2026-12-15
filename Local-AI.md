@@ -77,6 +77,15 @@ In OpenCode's provider settings, use:
 
 The repository, tools and edits stay on your device. `EXPOSE_AI_SERVER=lan` (the default) is what lets it connect; use `tailscale` when away from home.
 
+Or download the ready-made config from the AI server:
+
+```bash
+curl -fsSL http://<server>:11435/opencode.json -o opencode.json
+opencode
+```
+
+The endpoint builds the model URL from the address you reached it on, so it works over the LAN or Tailscale, and the file holds no secret.
+
 ## 🖥️ Use a server on another machine
 
 The chat page does not have to share a machine with the models:
@@ -90,6 +99,7 @@ The chat page does not have to share a machine with the models:
 - The model API on **11434 has no password**: anything that can reach it can use the models or delete them. There is no per-client login in this version.
 - Keep it on your home LAN or Tailscale, and **never forward the port through your router**.
 - The API is **plain HTTP**, not encrypted. A device on the same network could read prompts in transit. Use the Tailscale address for remote access: Tailscale encrypts the tunnel.
+- The config endpoint on **11435** has no login either, but it serves no secret (just the model address).
 - Open WebUI (port 8080) has its own login. Its conversations live in `~/homeserver/appdata/ai-client` and are kept when you remove the module unless you delete the data.
 
 ## 🚧 What is not included yet
