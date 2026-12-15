@@ -13,7 +13,19 @@
 > in the repository, next to the drop-in files it refers to. This page is the short version.
 >
 > **Verified:** Intel integrated graphics (an i5-8500T in an HP EliteDesk 800 G4 Mini): the device inside the Jellyfin container, `vainfo`
-> listing the Intel driver, and a real hardware H.264 encode at about 21x real time, plus a real transcode from an Xbox (HEVC 10-bit to H.264, `-low_power 1` with HuC loaded). **Also verified (8 December 2026): Kodi on the same box decodes H.264 on the Intel graphics** (its Process Info shows `ff-h264-vaapi`; Kodi used about 12% of one core and the graphics chip stayed at its idle clock). The chip advertises HEVC Main10 and VP9 decode, but I have not played HEVC yet. **Not verified:** every AMD and NVIDIA path (written from upstream documentation; I have no such GPU on a Linux machine).
+> listing the Intel driver, and a real hardware H.264 encode at about 21x real time, plus a real transcode from an Xbox (HEVC 10-bit to H.264, `-low_power 1` with HuC loaded). **Also verified (8 December 2026): Kodi on the same box decodes H.264 on the Intel graphics** (its Process Info shows `ff-h264-vaapi`; Kodi used about 12% of one core and the graphics chip stayed at its idle clock). The chip advertises HEVC Main10 and VP9 decode, but I have not played HEVC yet. **NVIDIA** was verified for encoding on an RTX 3060 Ti (13 December 2026). **Not verified:** every AMD path (written from upstream documentation; there is no AMD graphics machine to try), and a transcode started from a real client on NVIDIA.
+
+## 🚀 Why acceleration matters
+
+Every stream is either **direct play** (the player takes the file as it is: no work, no heat, almost no CPU) or a **transcode** (the server re-encodes it because the player cannot). Direct play is always the goal. When a transcode is unavoidable, the question is who does it:
+
+| | Software (CPU) | Hardware (GPU video engine) |
+| --- | --- | --- |
+| Speed | often slower than real time on a small CPU | 10 to 20x real time |
+| Heat | all of it on the CPU cores | on the GPU part of the same chip, but with far less total work |
+| What it costs | steals the CPU from Jellyfin, Immich, Nextcloud and everything else | leaves the CPU free |
+
+On a mini PC, heat is the limit, so the hardware encoder is not a luxury: it is the difference between a server that can serve a stream and one that cooks. On a machine with an NVIDIA card the same chip also runs local AI models ([Local AI](Local-AI)). The rule stays the same: **measure it, do not assume it**. "The container started" is not "the GPU is doing the work".
 
 Hardware transcoding is the feature most likely to look finished while doing nothing. Jellyfin **silently falls back to the CPU**.
 

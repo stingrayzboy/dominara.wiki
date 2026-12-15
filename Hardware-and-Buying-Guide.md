@@ -4,12 +4,11 @@
 
 > [!TIP]
 > **The shortcut:** buy a used business mini PC with an **Intel CPU that has integrated graphics**, **16 GB of RAM**, and room for a **second drive**.
-> That one choice makes hardware video transcoding easy and leaves room to add a backup disk later.
-
+> That one choice makes hardware video transcoding easy and leaves room for a backup disk later. Add an NVIDIA card only if you want local AI.
 
 > [!NOTE]
 > **Verified:** the specs in the first table are read from my running server. The buying advice is
-> general guidance; I have only used the HP.
+> general guidance; I have only used the HP. The AI sizes are planning estimates, not measurements.
 
 ## 🖥️ My build
 
@@ -27,11 +26,21 @@ Disk use on 8 December: 268 GB of 437 GB (65%), 151 GB free. That is about 141 G
 
 ![Where the 437 GB went on the real server](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/disk-usage.svg)
 
+## 🎯 Pick by what you want to run
+
+| Your use case | What matters most | What to look for |
+| --- | --- | --- |
+| **Just stream media** (Jellyfin) | The video engine, not the CPU | Any x86 mini PC with Intel integrated graphics (verified). 8 GB is enough. |
+| **Photos and files too** (Immich, Nextcloud) | Memory | 16 GB, and a disk with room for photos; a second drive if you can. |
+| **The TV box** (Kodi) | What plugs into the TV | The video outputs (DisplayPort or HDMI), an adapter that passes audio, a USB keyboard or mini remote. |
+| **Local AI** | GPU video memory, or a lot of RAM | NVIDIA with 12 GB+ of VRAM is best; 32 GB+ of system RAM for processor-only. See below. |
+| **Travel box** | Small, quiet, bag-friendly | The TV-box needs plus a compact keyboard with a touchpad. |
+| **Always on** | Safety and power | A small UPS, wired Ethernet, and a second disk so data is not on the OS disk. |
+
 ## 💡 Why a used business mini PC
 
 - Cheap, small and quiet compared with a tower or a NAS box.
-- Business models (HP EliteDesk or ProDesk Mini, Dell OptiPlex Micro, Lenovo ThinkCentre Tiny) are
-  built for long daily use.
+- Business models (HP EliteDesk or ProDesk Mini, Dell OptiPlex Micro, Lenovo ThinkCentre Tiny) are built for long daily use.
 - A real x86 PC runs ordinary Ubuntu and most container images without fuss, unlike some ARM boards.
 
 ## 🔍 What to check before you buy
@@ -51,12 +60,29 @@ Only for the [Kodi TV box](Kodi-TV-Box) mode; skip it if the box stays in a cupb
 
 | Check | Why |
 | --- | --- |
-| **Which video outputs it has** | Many minis have DisplayPort only (HDMI is an optional extra). Then you need a **DisplayPort-to-HDMI adapter that passes audio**, and that adapter is part of the travel kit |
-| **A screen that wakes up** | A monitor that went to standby shows "no signal" until you press its power button, even though the box is sending a picture |
-| **Something to type and click with** | A USB keyboard for setup and the Ctrl+Alt+T debug terminal. A **mini keyboard with a touchpad** and a 2.4 GHz dongle does both jobs and fits a bag |
-| **A USB remote (optional, untested here)** | Prefer a 2.4 GHz receiver that looks like a keyboard, with real arrow buttons; avoid Bluetooth-only (pairing) and voice features (they need Android). The receiver's key codes must be checked with `evtest` before you trust it |
-| **HDMI-CEC (optional)** | Lets the TV's own remote drive Kodi, but many adapters do not carry it and it has not been tested on this box |
-| **Memory** | Kodi adds about 340 MB while playing; with 8 GB that is fine, but it is one more reason to prefer 16 GB |
+| **Which video outputs it has** | Many minis have DisplayPort only (HDMI is an optional extra). Then you need a **DisplayPort-to-HDMI adapter that passes audio**, and that adapter is part of the travel kit. |
+| **A screen that wakes up** | A monitor that went to standby shows "no signal" until you press its power button, even though the box is sending a picture. |
+| **Something to type and click with** | A USB keyboard for setup and the Ctrl+Alt+T debug terminal. A **mini keyboard with a touchpad** and a 2.4 GHz dongle does both jobs and fits a bag. |
+| **A USB remote (optional, untested here)** | Prefer a 2.4 GHz receiver that looks like a keyboard, with real arrow buttons; avoid Bluetooth-only (pairing) and voice features (they need Android). Check the receiver's key codes with `evtest` before you trust it. |
+| **HDMI-CEC (optional)** | Lets the TV's own remote drive Kodi, but many adapters do not carry it and it has not been tested on this box. |
+| **Memory** | Kodi adds about 340 MB while playing; with 8 GB that is fine, but it is one more reason to prefer 16 GB. |
+
+## 🧠 If you want local AI
+
+AI is mostly a memory question. The model has to fit, and then the context has to fit beside it:
+
+| 4-bit model class | Model file | Planning total with a 1.5 GB request allowance |
+| --- | --- | --- |
+| about 3B parameters | 2.5 GB | about 4 GB |
+| about 8B | 6 GB | about 7.5 GB |
+| about 14B | 10.5 GB | about 12 GB |
+| about 32B | 20.5 GB | about 22 GB |
+
+- **On an NVIDIA card** that number is video memory. **8 GB** runs a 4B model; **12 GB or more** is what the guide recommends for a comfortable one.
+- **On the processor** it is system memory, and you also leave about 6 GB for the system and the other services. Slower, but it works.
+- **The context is not free.** The AI server runs a 32,768-token context with two parallel slots, and every slot keeps its own cache: that is several GB more than the allowance above. Lower the context if memory runs out.
+- These are estimates for one request. `dominara probe --ai` on the actual machine is the authority, and only **NVIDIA** is verified in this project. The tested AI machine is the Ryzen 7 5800X with 15 GB of RAM and an RTX 3060 Ti (8 GB).
+- What to install and how: [Local AI](Local-AI) and [Hardware Acceleration](Hardware-Acceleration).
 
 ## 🔄 What I would choose differently
 

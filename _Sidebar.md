@@ -1,38 +1,44 @@
 ### 🏠 [Home](Home)
-**▶ [Install in one line](https://github.com/stingrayzboy/dominara#-install-in-one-line)**
 
-**🧩 Your services**
+**▶ Start here**
+- 🧭 [What is Dominara?](What-is-Dominara)
+- 🚀 [Install](https://github.com/stingrayzboy/dominara#-install)
+- 🐧 [Installing Ubuntu Server](Installing-Ubuntu-Server)
+- 🛠️ [Managing your server](Managing-Your-Server)
+
+**🧩 Features**
+- 🧩 [Everything it can run](Features)
 - 🎬 [Jellyfin](Jellyfin) · 📸 [Immich](Immich)
 - ☁️ [Nextcloud](Nextcloud) · 📁 [Samba](Samba-Shares)
-- 🌍 [Tailscale](Remote-Access-with-Tailscale)
+- 📈 [Monitoring](Monitoring) · 🌍 [Tailscale](Remote-Access-with-Tailscale)
+- 📺 [Kodi TV box](Kodi-TV-Box) · 🛟 [Backups](Backups)
+- 🧠 [Local AI](Local-AI)
 
-**🤖 AI**
-- 🧠 [Local AI: server and chat](Local-AI)
+**🏗️ Architecture**
+- 🏗️ [How it is built](Architecture)
+- 🎛️ [Settings](Settings)
+- 🧭 [Why these choices](Design-Decisions) · [Podman vs Docker](Why-Podman-and-Quadlet)
+- 🐳 [Podman and Quadlet](Podman-and-Quadlet)
+- 🔒 [Network audit](Network-Audit)
 
-**📺 The TV box**
-- 📺 [Kodi TV box](Kodi-TV-Box) *(server and travel modes)*
+**🖥️ Hardware**
+- 🖥️ [Hardware overview](Hardware)
+- ⚡ [Hardware acceleration](Hardware-Acceleration)
+- ✅ [What has been tested](Hardware-Compatibility)
+- 🛒 [What to buy](Hardware-and-Buying-Guide)
+- 🧪 [Help test your hardware](Help-Test-Hardware)
 
-**🔧 Run it**
+**🆘 Help**
 - 🩺 [Troubleshooting](Troubleshooting)
-- 🔄 [Updating and Rollback](Updating-and-Rollback)
-- 🧭 [What is Dominara?](What-is-Dominara)
-- 🛠️ [Managing your server](Managing-Your-Server)
-- ⚙️ [Settings](Settings)
-- 📈 [Monitoring](Monitoring)
-- 🔒 [Network Audit](Network-Audit)
+- 🔄 [Updating and rollback](Updating-and-Rollback)
 - ❓ [FAQ](FAQ) · 📖 [Glossary](Glossary)
+- 🤝 [Contributing](Contributing) · 🤖 [Using AI agents](Using-AI-Agents)
 
-**➕ Optional**
-- ➕ [Extras](Extras)
-- 🛟 [Backups](Backups)
-- 🎞️ [Hardware Acceleration](Hardware-Acceleration)
-- 🛒 [Buying Guide](Hardware-and-Buying-Guide)
-- 🖥️ [Hardware Compatibility](Hardware-Compatibility)
-
-**📚 History and background**
-- 🐳 [Why Podman](Why-Podman-and-Quadlet)
-- 🧪 [Clean-Install Report](Clean-Install-Test-Report)
-- 🚢 [Deploy Log](Real-Server-Deploy-Log)
+**📚 History**
 - 🗺️ [Roadmap](Roadmap)
+- 🧪 [Clean-install report](Clean-Install-Test-Report)
+- 🚢 [Deploy log](Real-Server-Deploy-Log)
+- 🐳 [Docker to Podman](Docker-to-Podman-Commands)
+- 🔧 [Base setup](Base-Setup)
 
 🔗 [Repository](https://github.com/stingrayzboy/dominara)
