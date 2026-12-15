@@ -2,7 +2,7 @@
 
 # ➕ Extras
 
-Everything here is optional. **Kodi, Cockpit, Tailscale and backups are now modules**: `dominara add settop`, `console`, `remote` and `backup`, no manual steps. What is left on this page are the extras with no module (hardware transcoding, boot wait, SMART, GPU graphs, SSH keys); run those blocks on the server from `~/homeserver-config`. (Blocks checked on the real server or a clean VM, December 2026.)
+Everything here is optional. **Kodi, Cockpit, Tailscale and backups are now modules**: `dominara add settop`, `console`, `remote` and `backup`, no manual steps. **Local AI has its own page and two modules**: `dominara add ai-server` and `dominara add ai-client` (see [Local AI](Local-AI)). What is left on this page are the extras with no module (hardware transcoding, boot wait, SMART, GPU graphs, SSH keys); run those blocks on the server from `~/homeserver-config`. (Blocks checked on the real server or a clean VM, December 2026.)
 
 ## 🎞️ Hardware transcoding
 

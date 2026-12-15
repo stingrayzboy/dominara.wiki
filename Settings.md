@@ -3,7 +3,7 @@
 # ⚙️ Settings
 
 > [!NOTE]
-> **Status:** this page describes the settings system from [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/PLATFORM_PLAN.md). It is only true once the phase 1 to 3 pull requests are merged, so it was written first and published after.
+> **Status (15 December 2026):** this page describes the settings system in [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/PLATFORM_PLAN.md). The settings system is merged and running on the owner's server.
 
 Every number the scripts use (where the backup drive is, how many snapshots to keep, the free space the install needs, a memory limit, a web port, when the backup runs) is a **setting** with a default equal to what the scripts always did. You change nothing unless you want to.
 
@@ -23,7 +23,7 @@ Put one line in a file named after the group, in either place:
 
 A value set in the environment (`RETAIN_DAILY=14 backup/backup.sh`) beats both. Later wins: defaults, the machine file, the checkout file, the environment. A file is **read, never run**: a line that is not `KEY=value` is an error that names the file and line, and a mistake stops the script before it changes anything. **Passwords never go in these files**: names that look like secrets are refused.
 
-Then run `scripts/bootstrap.sh`. It writes small generated **drop-in** files next to the units and timers (only when a setting differs from git), and prints the one restart line that applies them. **It never restarts or stops anything itself.**
+Then run `dominara apply`. It writes small generated **drop-in** files next to the units and timers (only when a setting differs from git), and prints the one restart line that applies them. **It never restarts or stops anything itself.**
 
 ## The groups
 
@@ -32,8 +32,8 @@ Then run `scripts/bootstrap.sh`. It writes small generated **drop-in** files nex
 | `host.conf` | who this machine is | `HOST_ADDRESS`, `HOST_HOSTNAME` (checked, never changed), `HOST_GPU=auto\|none\|intel\|amd`, `HOMESERVER` (for `deploy.sh` and `drift.sh`) |
 | `storage.conf` | where things are, how much room | `BACKUP_MOUNT`, `PREFLIGHT_MIN_FREE_GB` (the install refuses with less than 20 GB free) |
 | `backup.conf` | the backup policy | `RETAIN_DAILY/WEEKLY/MONTHLY` (7/4/12), `BACKUP_SCHEDULE`, `VERIFY_SCHEDULE`, the heat guard |
-| `services.conf` | what runs, with what limits | `SERVICES_ENABLED`, `SERVICES_OPTIONAL`, `UPDATE_UNITS`, `UPDATE_SCHEDULE`, `SVC_<UNIT>_MEMORY_MAX` and `SVC_<UNIT>_CPUS` for each container |
-| `network.conf` | ports and who can reach them | `PORT_JELLYFIN`, `PORT_IMMICH`, `PORT_NEXTCLOUD`, `PORT_GRAFANA`; `EXPOSE_<SERVICE>=lan\|localhost\|tailscale` |
+| `services.conf` | what runs, with what limits | `SERVICES_ENABLED`, `SERVICES_OPTIONAL`, `UPDATE_UNITS`, `UPDATE_SCHEDULE`, `SVC_<UNIT>_MEMORY_MAX` and `SVC_<UNIT>_CPUS` for each container, `AI_SERVER_URL` |
+| `network.conf` | ports and who can reach them | `PORT_JELLYFIN`, `PORT_IMMICH`, `PORT_NEXTCLOUD`, `PORT_GRAFANA`, `PORT_AI_CLIENT`; `EXPOSE_<SERVICE>=lan\|localhost\|tailscale`, including `EXPOSE_AI_SERVER` and `EXPOSE_AI_CLIENT` |
 | `monitoring.conf` | how long metrics and logs are kept | `PROM_RETENTION`, `LOKI_RETENTION`, `SCRAPE_INTERVAL` |
 
 The full list, with each default and its type, is in `config/*.example.conf` in the repo.
@@ -48,7 +48,7 @@ The full list, with each default and its type, is in `config/*.example.conf` in 
 
 ## Modules: choosing, adding and removing
 
-The server is built from **modules**: media (Jellyfin), photos (Immich), files (Nextcloud), monitoring, and the extras (TV box, shared folders, web console, remote access, backups).
+The server is built from **modules**: media (Jellyfin), photos (Immich), files (Nextcloud), monitoring, AI server and AI chat interface, and the extras (TV box, shared folders, web console, remote access, backups).
 
 ```bash
 scripts/module.sh list                    # what each module is and needs
@@ -64,6 +64,6 @@ scripts/module.sh remove photos --delete-data --confirm-delete photos --yes   # 
 - **Your data is kept unless you ask.** Deleting needs the module's name typed (or `--confirm-delete`); `--copy-to DIR` makes a checked copy first. Links and mounted drives are never followed.
 - **A module another installed module needs is refused** (for example, nothing that Photos needs can be removed while Photos stays). `--all` removes dependents first.
 - **Interrupted? Run the same command again.** It finishes the job.
-- Container modules (media, photos, files, monitoring) can be removed today. Removing the system modules (TV box, shared folders, console, backup) and remote access comes next.
+- Every module can be removed, container or system; removal keeps your data unless you ask to delete it.
 
 Design, the reasons for each choice and what was measured: [`docs/PLATFORM_PLAN.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/PLATFORM_PLAN.md).

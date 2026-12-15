@@ -13,7 +13,9 @@
 | **AMD graphics** (Radeon, or a Ryzen with graphics) | ⚠️ Not tested | The code path exists (VAAPI through `mesa-va-drivers`) but no such machine has been available |
 | **Intel Arc**, **ARM boards** (Raspberry Pi), very old PCs | ⚠️ Not tested | Fixtures for the hardware probe only |
 
-Not verified on **any** hardware yet: a film played from a real phone or TV app while the GPU transcodes it, 4K, HDR and HEVC through Kodi, a USB remote and HDMI-CEC. Remote access sign-out, a reboot test of a wizard-built server and a first-time user are also still open (see the Roadmap in the wiki).
+Not verified on **any** hardware yet: a film played from a real phone or TV app while the GPU transcodes it, 4K, HDR and HEVC through Kodi, a USB remote and HDMI-CEC, and two AI clients (Open WebUI and OpenCode) at the same time. Remote access sign-out, a reboot test of a wizard-built server and a first-time user are also still open (see the Roadmap in the wiki).
+
+**AI:** local inference ran once on the AMD + NVIDIA machine (Ryzen 7 5800X, RTX 3060 Ti). There is no AI result for AMD graphics, Intel Arc or ARM. The modules, the two-session setup and the honest limits are on [Local AI](Local-AI).
 
 ## 🧠 What each kind of machine taught
 

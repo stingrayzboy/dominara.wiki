@@ -9,11 +9,25 @@ One idea per row, with the reason it matters on this server.
 | Term | Meaning |
 | --- | --- |
 | **Dominara** | This project: a guided setup and one command for a home server ("Your domain. Your rules."). See [What is Dominara?](What-is-Dominara). |
-| **Module** | One thing you can add or remove on its own: `media`, `photos`, `files`, `monitoring`, `nas`, `console`, `remote`, `settop`, `backup`. Each lists its own packages, services and data. |
+| **Module** | One thing you can add or remove on its own: `media`, `photos`, `files`, `monitoring`, `nas`, `console`, `remote`, `settop`, `backup`, `ai-server`, `ai-client`. Each lists its own packages, services and data. |
 | **Wizard** | The guided setup (`dominara` on a new server): you tick modules, review exactly what will change, then confirm. |
 | **Receipt** | The record of what a module installed, so removing it takes away only that. |
 | **Storage gate** | The disk check that runs before anything is installed. |
 | **Probe** | `dominara probe`: what this computer is (CPU, GPU, disks) and what the server should do about it. |
+
+## 🧠 AI
+
+| Term | Meaning |
+| --- | --- |
+| **AI Server** | The `ai-server` module: Ollama hosting local models with an OpenAI-compatible API on port 11434. It has **no login of its own**. See [Local AI](Local-AI). |
+| **AI Client** | The `ai-client` module: Open WebUI, the chat page on port 8080. It has its own login and keeps conversations on the machine where it runs. |
+| **Ollama** | The local model runtime: it loads GGUF models and answers requests. It needs no internet at inference time. |
+| **Open WebUI** | The browser chat interface the AI client runs. |
+| **OpenCode** | A separate coding agent that runs on your own device and can use the AI server's API. Dominara does not install it. |
+| **GGUF** | The model file format the runtime reads. `qwen3-4b-q4km` is the reviewed model. |
+| **Context window** | How much text one request can hold: prompt, history, tool definitions and the answer. The AI server is set to 32,768 tokens. A longer conversation or a bigger model needs more memory. |
+| **KV cache** | The memory a model keeps for the text it has already read. It grows with the context and with each parallel request, which is why a large context costs memory. |
+| **Parallel slots** | How many requests the runtime serves at once (two here, for Open WebUI and OpenCode). More requests wait in the queue. |
 
 ## 🧱 Containers and services
 
@@ -92,7 +106,7 @@ One idea per row, with the reason it matters on this server.
 | --- | --- |
 | **LVM** | Linux's flexible disk layout, which Ubuntu uses by default. Set `ubuntu-lv` to the maximum size at install (`scripts/preflight.sh` checks that you did). |
 | **Setting** | A number or choice the scripts use, with a default equal to what they always did; change it in `~/.config/homeserver/<group>.conf`. See [Settings](Settings). |
-| **Drop-in** | A small generated file next to a unit or timer that overrides one thing (a limit, a port, a schedule); written by `scripts/bootstrap.sh` only when a setting differs from git. |
+| **Drop-in** | A small generated file next to a unit or timer that overrides one thing (a limit, a port, a schedule); written by `dominara apply` (`scripts/bootstrap.sh`) only when a setting differs from git. |
 | **Preflight** | `scripts/preflight.sh`: the read-only check, run first by `bootstrap.sh`, that all storage is really available (whole disk in use, drives mounted, writable, enough free space). |
 | **`/dev/disk/by-id`** | A disk name that never changes. `sda` and `sdb` swap when a USB drive is attached, so never name a disk by letter. |
 | **SMART** | Self-reporting health data and tests built into disks. |

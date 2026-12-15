@@ -3,7 +3,7 @@
 # 🔒 Network Audit: Which Containers Use the Host Network
 
 > [!NOTE]
-> **Historic page.** This is a dated record from 3 to 8 December 2026, before the guided `dominara` setup and the rename from "Home Server". Commands and names are kept as they were; for today's way of doing things see [Managing your server](Managing-Your-Server).
+> **Historic page.** This is a dated record from 3 to 8 December 2026, before the guided `dominara` setup and the rename from "Home Server". Commands and names are kept as they were; for today's way of doing things see [Managing your server](Managing-Your-Server). The AI modules (ports 11434 and 8080) came later and are not in the tables here: see [Local AI](Local-AI).
 
 > [!NOTE]
 > **Verified (3 December 2026; the listener table at the end was re-read on 8 December):** the audit of my real server was read-only. The fixes were tested on a clean test VM running the same

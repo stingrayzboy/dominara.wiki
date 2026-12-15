@@ -6,6 +6,9 @@
 - ☁️ [Nextcloud](Nextcloud) · 📁 [Samba](Samba-Shares)
 - 🌍 [Tailscale](Remote-Access-with-Tailscale)
 
+**🤖 AI**
+- 🧠 [Local AI: server and chat](Local-AI)
+
 **📺 The TV box**
 - 📺 [Kodi TV box](Kodi-TV-Box) *(server and travel modes)*
 

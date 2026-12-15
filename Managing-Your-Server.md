@@ -18,8 +18,10 @@ Everything you do after the first setup is one command, `dominara`. (The product
 | `dominara remove [module]` | take something off; **data is kept unless you ask**; deleting needs the module's name typed |
 | `dominara hardware` | **set up what this computer's hardware can do** for what you installed: the NVIDIA card for Jellyfin (driver, container toolkit, hardware video) and disk health in Grafana. The wizard offers it by itself; it always asks first, and says when a restart is needed. After the restart, the next `dominara` finishes the job (Jellyfin gets the card, the NVIDIA dashboards are used) |
 | `dominara repair` | start what is installed but not running |
+| `dominara apply` | apply your settings and module choice: folders, units, configs, passwords, then start (`--no-start`, `--no-secrets`, `--address IP`) |
+| `dominara exec <module> <command>` | a module's own commands; today the AI server's: `list`, `install [model]`, `check`, `gpu enable\|disable\|status` |
 | `dominara db immich\|nextcloud shell\|dump\|reset-password` | the way into the databases |
-| `dominara probe` | what this computer is and what the server should do about it |
+| `dominara probe [--ai]` | what this computer is and what the server should do about it; `--ai` also says whether it suits AI and what to buy first |
 | `dominara module ...` | the engine underneath, every option |
 
 Options on the screens: `--plain` (no colour or boxes: screen readers, slow links), `--dry-run` (the plan only), `--yes` (do not ask to confirm).
@@ -28,7 +30,7 @@ Options on the screens: `--plain` (no colour or boxes: screen readers, slow link
 
 It **looks at your computer** (memory, disk, graphics, network, ports) and says what that means in plain words; asks what you want the server to do; shows **the plan** (what, where, how much memory, and the administrator steps); and **does nothing until you say yes**. It stops, changing nothing, if something must be fixed first (not enough disk, a port already in use). Then it installs and ends with **Your turn**.
 
-The hardware step is a probe and a set of rules, tested against saved copies of eleven kinds of machine. For example: under about 8 GB of memory the photo recognition is left out; Intel graphics are used for video; Intel's low-power encoder is offered where the processor supports it and it is off (it kept a real server about 8 degrees cooler); NVIDIA is explained and left out; Wi-Fi only gets a warning. Anything it cannot tell is shown as **unknown**, never guessed.
+The hardware step is a probe and a set of rules, tested against saved copies of more than twenty machines. For example: under about 8 GB of memory the photo recognition is left out; Intel graphics are used for video; Intel's low-power encoder is offered where the processor supports it and it is off (it kept a real server about 8 degrees cooler); NVIDIA is explained and left out; Wi-Fi only gets a warning. Anything it cannot tell is shown as **unknown**, never guessed.
 
 ## Your turn
 
@@ -36,7 +38,7 @@ The hardware step is a probe and a set of rules, tested against saved copies of 
 
 ## Taking things off
 
-`dominara remove photos` shows every step first. It stops and removes the containers, their unit files, images and old image layers (an image another module uses is kept) and networks; **keeps your data**; never follows a link or crosses a mounted drive; refuses to remove something another installed module needs; and removes **only packages this project installed** (a server built before receipts asks for `--remove-packages`). Deleting data needs `--delete-data` and the module's name typed, and can copy the data somewhere first (`--copy-to`). If it is interrupted, run it again and it finishes. **The backup drive, its repository and the encryption password file are never touched.**
+`dominara remove photos` shows every step first. It stops and removes the containers, their unit files, images and old image layers (an image another module uses is kept) and networks; **keeps your data**; never follows a link or crosses a mounted drive; refuses to remove something another installed module needs; and removes **only packages this project installed** (a server built before receipts asks for `--remove-packages`). Deleting data needs `--delete-data` and the module's name typed, and can copy the data somewhere first (`--copy-to`). If it is interrupted, run it again and it finishes. **The backup drive, its repository and the encryption password file are never touched.** Every module can be removed this way, container or system.
 
 ## Remote access (Tailscale)
 
@@ -54,6 +56,6 @@ git clone https://github.com/stingrayzboy/dominara.git ~/homeserver-config && cd
 scripts/install-command.sh && ~/.local/bin/dominara
 ```
 
-A release installer (`wget -qO- .../install.sh | bash`) that checks its download against a checksum exists in the repo; **no release is published yet**.
+A release installer (`wget -qO- .../install.sh | bash`) that checks its download against a checksum exists in the repo, and the one-line installer installs the latest published release.
 
 Design, reasons and what was found by running each phase for real: [`docs/WIZARD_PLAN.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/WIZARD_PLAN.md) and [`docs/PROJECT_CONTEXT.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/PROJECT_CONTEXT.md). Want to help? [Contributing](https://github.com/stingrayzboy/dominara/blob/main/CONTRIBUTING.md), and a ⭐ on the repo helps others find it.

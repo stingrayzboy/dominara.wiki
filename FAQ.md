@@ -55,6 +55,20 @@ It can help a lot, with supervision. See [Using AI Agents](Using-AI-Agents).
 </details>
 
 <details>
+<summary><b>Can it run AI?</b></summary>
+
+Yes, if you choose it. `ai-server` runs local models with Ollama, and `ai-client` gives you an Open WebUI chat page; OpenCode and other OpenAI-compatible apps can connect from your own devices. It is opt-in, needs a reasonably capable machine, and the model API has **no login of its own**, so keep it on your LAN or Tailscale. `dominara probe --ai` tells you whether this computer suits it. See [Local AI](Local-AI).
+
+</details>
+
+<details>
+<summary><b>Does the AI send my prompts to the cloud?</b></summary>
+
+No. The AI runtime has no outbound network access and there is no cloud fallback: if the model is missing or busy you get an error. The only internet use is the model download you explicitly approve. The API is plain HTTP on your network, so treat the LAN as trusted (or connect through Tailscale).
+
+</details>
+
+<details>
 <summary><b>Can I take it travelling and plug it into a TV?</b></summary>
 
 Yes: that is the Kodi TV box mode. With only HDMI plugged in it boots straight into Kodi and plays your Jellyfin library with no network at all (about 30 seconds after the operating system starts, so roughly 45 seconds from pressing the power button, as the firmware takes about 16 of them). The same box is a normal server when it is on your network. See [Kodi TV box](Kodi-TV-Box) for what was measured and what is untested (4K, HDR, a real USB remote).

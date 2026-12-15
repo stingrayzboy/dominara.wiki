@@ -4,13 +4,15 @@
 
 ![Roadmap progress](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/roadmap-progress.svg)
 
-**Server items re-checked on 8 December 2026; the guided-setup items on 13 December 2026.** What is missing, honestly, in rough order of importance, then what is finished. A row stays open until it
+**Server items re-checked on 8 December 2026; the guided-setup items on 13 December 2026; the AI items on 15 December 2026.** What is missing, honestly, in rough order of importance, then what is finished. A row stays open until it
 has been run; "built" is not "tested". Lines that depend on something only I can check (like changing a password) say when they were last confirmed.
 
 ## ⬜ Still open
 
 | | Item | Why |
 | :-: | --- | --- |
+| [ ] | **AI: run Open WebUI and OpenCode at the same time** | Both AI modules are built and one inference ran on the gaming rig. A real Open WebUI conversation and an OpenCode session together, and the memory they use at a 32k context, have not been verified. See [Local AI](Local-AI). |
+| [ ] | **AI: the Homelab Copilot's read-only tools** | MCP OBSERVE tools (#58), structured diagnostics (#59), operation-bound approvals (#60) and an audit record (#63) are the next AI platform steps. |
 | [ ] | **Social preview image** | `docs/social-preview.png` exists; it has to be uploaded by hand in the repository's Settings, Social preview. |
 | [ ] | **A new release** (for example v2.3) | The one-line installer installs the latest release; the fixes made after v2.2 reach new users only when one is published. |
 | [ ] | **Tailscale sign-out** | Install and phone sign-in are verified on a real machine; `dominara remove remote` and deleting the machine in the admin console are not. |
@@ -48,6 +50,7 @@ has been run; "built" is not "tested". Lines that depend on something only I can
 
 | | Item | Why |
 | :-: | --- | --- |
+| [x] | **AI Server and AI Client modules** | `ai-server` serves Ollama on the LAN with a 32k context and two slots; `ai-client` adds Open WebUI; the model import is reviewed and checksum-checked, and NVIDIA access is opt-in. Local inference was verified once on the gaming rig. See [Local AI](Local-AI). |
 | [x] | **SMART monitoring fixed on the real server** | The repo names the disk by its permanent `/dev/disk/by-id/` name, and that is what is installed. Checked 8 December: `smartd` active, the exporter reports the drive as passing at 43 to 46 °C, and Prometheus shows the SMART target up. |
 | [x] | **A real transcode from a Jellyfin client** | The Xbox app asked for HEVC 10-bit to H.264 on 4 December: it ran on the Intel graphics (that is what heated the chip), and Intel's low-power encoding (HuC) brought it from 96 to 100 °C to about 86 °C. See [Hardware Acceleration](Hardware-Acceleration). |
 | [x] | **A bad Ethernet cable found and fixed** | Server lag and Jellyfin buffering were a link negotiated at 100 Mb/s with about 19% packet loss; a new cable gave 1000 Mb/s and no loss. Now in [Troubleshooting](Troubleshooting) and the [Glossary](Glossary). |

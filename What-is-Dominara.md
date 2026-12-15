@@ -32,6 +32,8 @@ Each is a **module**, added or removed on its own. Nothing else comes along.
 | A web page to manage it | `console` | Cockpit | Updates, disks and a terminal in your browser |
 | To reach it away from home | `remote` | [Tailscale](Remote-Access-with-Tailscale) | A private link to your own devices; nothing opened on your router |
 | Safety copies | `backup` | restic ([Backups](Backups)) | Nightly, encrypted, restore-tested backups to a USB drive |
+| Your own private AI | `ai-server` | [Ollama](Local-AI) | Runs local models on your server; your other devices use them over your network |
+| A chat page for it | `ai-client` | [Open WebUI](Local-AI) | A ChatGPT-style page in your browser, pointed at your AI server |
 
 ## 🔄 How it works
 
@@ -58,6 +60,8 @@ Each is a **module**, added or removed on its own. Nothing else comes along.
 **Is my data sent anywhere?** No. It stays on your computer. The only things that go over the internet are downloads (Ubuntu packages and the software's container images) and, only if you choose remote access, the connection to your own Tailscale account.
 
 **What if I only want Jellyfin?** Tick only Jellyfin. You get Jellyfin and its folders, and nothing more. Photos, files, databases and the rest are not installed, and nothing is left waiting in the background.
+
+**Can it run AI?** Yes, if you tick it: `ai-server` runs local models and `ai-client` gives you a chat page in the browser. It is opt-in, and the model API has no login of its own, so keep it on your own network. See [Local AI](Local-AI).
 
 **Can I change my mind?** Yes. `dominara add` adds a module later; `dominara remove` takes one off. By default your data is kept, so adding it back picks everything up again.
 

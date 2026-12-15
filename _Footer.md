@@ -1,1 +1,1 @@
-A hobby project, no warranty. Back up before you trust it. · [Repository](https://github.com/stingrayzboy/dominara) · [Roadmap](Roadmap) · Wiki last audited against the repo: 13 December 2026 · Apache-2.0
+A hobby project, no warranty. Back up before you trust it. · [Repository](https://github.com/stingrayzboy/dominara) · [Roadmap](Roadmap) · Wiki last audited against the repo: 15 December 2026 · Apache-2.0
