@@ -40,7 +40,7 @@ The same machine is a **home server** (Ethernet, no screen) **and**, whenever a 
 
 ## 🧩 How it fits together
 
-![Your devices reach the server over Wi-Fi or Tailscale; it runs the services on one SSD](https://raw.githubusercontent.com/stingrayzboy/dominara/main/docs/architecture.svg)
+![Your devices reach the server over Wi-Fi or Tailscale; it runs the services on one SSD](https://raw.githubusercontent.com/wiki/stingrayzboy/dominara/images/architecture.svg)
 
 Rootless Podman containers, one Quadlet file each, supervised by systemd. The `dominara` command installs, checks, adds, repairs and removes them. The full picture, layer by layer: [Architecture](Architecture).
 

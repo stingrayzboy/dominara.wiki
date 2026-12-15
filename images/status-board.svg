@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="584" viewBox="0 0 1280 584" role="img" aria-label="Status of each service on the real server">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="696" viewBox="0 0 1280 696" role="img" aria-label="Status of each service on the real server">
 <title>Status of each service on the real server</title>
 <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<rect x="0" y="0" width="1280" height="584" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="0" y="0" width="1280" height="696" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 <text x="40" y="50" font-size="28" font-weight="800" fill="#0f172a" text-anchor="start" >Where things stand</text>
-<text x="1240" y="50" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >8 December 2026</text>
+<text x="1240" y="50" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >8 December 2026 · AI 15 December</text>
 <rect x="40" y="80" width="392" height="98" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
 <rect x="40" y="80" width="8" height="98" rx="4" fill="#16a34a"/>
 <text x="76" y="142" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >🎬</text>
@@ -88,7 +88,21 @@
 <rect x="948" y="468" width="128" height="28" rx="14" fill="#fee2e2"/>
 <text x="1012" y="488" font-size="15" font-weight="700" fill="#7f1d1d" text-anchor="middle" >Not set up</text>
 <text x="1088" y="488" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >nothing tells me</text>
-<text x="40" y="556" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >🟢 working   🟡 working, with a gap   🔴 missing</text>
-<text x="1240" y="556" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >Details: Roadmap</text>
+<rect x="40" y="528" width="392" height="98" rx="14" fill="#fff" stroke="#d97706" stroke-width="2"/>
+<rect x="40" y="528" width="8" height="98" rx="4" fill="#d97706"/>
+<text x="76" y="590" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >🧠</text>
+<text x="132" y="570" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >AI Server</text>
+<rect x="132" y="580" width="128" height="28" rx="14" fill="#fef3c7"/>
+<text x="196" y="600" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle" >New</text>
+<text x="272" y="600" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >Ollama, 32k context</text>
+<rect x="448" y="528" width="392" height="98" rx="14" fill="#fff" stroke="#d97706" stroke-width="2"/>
+<rect x="448" y="528" width="8" height="98" rx="4" fill="#d97706"/>
+<text x="484" y="590" font-size="38" font-weight="400" fill="#0f172a" text-anchor="start" >💬</text>
+<text x="540" y="570" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start" >AI Client</text>
+<rect x="540" y="580" width="128" height="28" rx="14" fill="#fef3c7"/>
+<text x="604" y="600" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle" >New</text>
+<text x="680" y="600" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >Open WebUI, port 8080</text>
+<text x="40" y="668" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >🟢 working   🟡 working, with a gap   🔴 missing</text>
+<text x="1240" y="668" font-size="16" font-weight="400" fill="#475569" text-anchor="end" >Details: Roadmap</text>
 </g>
 </svg>
