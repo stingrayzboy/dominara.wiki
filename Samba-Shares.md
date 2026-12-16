@@ -39,3 +39,39 @@ The Samba password is separate from your login password. Nothing else is install
 
 Folders used by Jellyfin are the same ones the shares expose, so copying a film in appears in [Jellyfin](Jellyfin) after a library scan (and in the
 [Kodi TV box](Kodi-TV-Box) after Kodi syncs).
+
+## nas commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec nas --help
+dominara exec nas shares
+dominara exec nas permissions
+```
+
+`dominara exec nas check` validates Samba configuration and service state. `shares`,
+`connections`, `users`, `permissions` and `storage` inspect share paths,
+clients, Samba accounts and local folders. `password` changes your existing
+Samba password in a terminal. Choose a permanent whole-disk path from
+`disks` for `smart /dev/disk/by-id/ID` when SMART tools are installed.
+Service changes affect `smbd` only and can interrupt transfers.
+
+**Command reference.** Add one entry below after `dominara exec nas`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `shares` | Show Samba share paths. |
+| `connections` | Show active share connections. |
+| `users` | List Samba accounts. |
+| `check` | Validate the configuration and check smbd. |
+| `permissions` | Show shared folder owners and modes. |
+| `storage` | Measure shared folders. |
+| `disks` | List devices with permanent IDs. |
+| `smart /dev/disk/by-id/ID` | Read SMART health for a whole disk from disks. |
+| `password` | change your own Samba password interactively |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

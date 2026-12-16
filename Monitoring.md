@@ -155,3 +155,39 @@ ntfy or Telegram. See the [Roadmap](Roadmap).
 ## 📺 Does Kodi show up here?
 
 No, on purpose. Kodi adds one service and about 340 MB of memory while it plays, and nothing else needs watching: it opens no ports and exports no metrics. You still see its effect on the Performance dashboard (memory, and the CPU temperature, which stayed at 66 to 69 °C while a film played). The one thing to expect: a **short temperature burst near 90 °C about 45 seconds after every boot**, when all 13 containers start at once. It is the server's own start-up burst, seen with Kodi stopped too, and it settles to about 69 °C within two minutes. See [Kodi TV box](Kodi-TV-Box) and [Troubleshooting](Troubleshooting).
+
+## monitoring commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec monitoring --help
+dominara exec monitoring check
+dominara exec monitoring targets
+```
+
+`dominara exec monitoring check` checks Prometheus, Loki and Alloy readiness, Grafana
+database health and required scrape jobs. `targets` reports missing jobs and
+distinguishes the optional SMART exporter. `alerts`, `gpu` and `temperature`
+query Prometheus. GPU readings require a healthy node exporter and a collector
+file no more than a minute old (four 15-second collection cycles).
+`retention` displays configured durations; `dashboards` reads installed
+provisioning files rather than browser edits. `storage` measures local data.
+
+**Command reference.** Add one entry below after `dominara exec monitoring`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `check` | Check service readiness, Grafana health and required scrape targets. |
+| `targets` | Compare scrape jobs with the installed Prometheus configuration. |
+| `alerts` | Show active Prometheus alerts. |
+| `dashboards` | List provisioned Grafana dashboards. |
+| `retention` | Show configured metrics and log retention. |
+| `storage` | Measure monitoring data. |
+| `gpu` | Show current GPU utilization or clock readings. |
+| `temperature` | Show current hardware and GPU temperatures. |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

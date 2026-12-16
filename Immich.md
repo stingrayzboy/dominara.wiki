@@ -58,3 +58,44 @@ dominara remove photos    # takes it away; your data is kept unless you say othe
 ```
 
 Its database is reached with `dominara db immich shell` (or `dump`, `reset-password`); the passwords are generated, you never type them. See [Managing your server](Managing-Your-Server).
+
+## photos commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec photos --help
+dominara exec photos libraries
+dominara exec photos scan --help
+```
+
+`dominara exec photos check` pings Immich. Create an API key in account settings for
+the queries you need and save it privately in `~/.config/homeserver/photos.key`
+(one line, mode 600, owned by you). Revoke it in account settings. Some
+queries require an administrator. Use `statistics`, `users`, `jobs`,
+`thumbnails status` and `libraries` to inspect activity. Use the UUID from
+`libraries` for `scan UUID`. This queues a scan of one external library.
+
+`storage` measures both uploads and application data. Service controls target
+the application; `ml check`, `ml status`, `ml logs` and `ml restart` target
+only the optional machine learning service. A successful ping does not prove
+that a phone upload or a machine learning job succeeded.
+
+**Command reference.** Add one entry below after `dominara exec photos`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `check` | Ping the photo server. |
+| `storage` | Measure photo and application data. |
+| `statistics` | Show photo and video totals. |
+| `users` | List Immich accounts. |
+| `libraries` | List external library names and UUIDs. |
+| `jobs` | Inspect background queue statistics. |
+| `thumbnails status` | Inspect the thumbnail queue. |
+| `scan LIBRARY_UUID [--dry-run]` | Use a UUID from libraries to queue one external rescan. |
+| `ml status\|check\|logs\|start\|stop\|restart` | Manage only the optional learning service. |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

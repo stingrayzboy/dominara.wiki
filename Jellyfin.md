@@ -60,3 +60,43 @@ Related: [Samba Shares](Samba-Shares) puts files in the same folders; [Kodi TV b
 dominara add media       # installs Jellyfin and nothing else you did not choose
 dominara remove media    # takes it away; your data is kept unless you say otherwise
 ```
+
+## media commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec media --help
+dominara exec media sessions
+dominara exec media scan --dry-run
+```
+
+Use `dominara exec media check` for the public health endpoint. For authenticated
+operations create a Jellyfin API key in the administration dashboard and
+save it with a private editor in `~/.config/homeserver/media.key` (one
+line, owned by your account, permissions 600). Revoke it in Jellyfin when
+no longer needed. Queries use the configured local address and port.
+
+`libraries`, `sessions`, `activity` and `transcodes` help explain a missing
+film or high CPU use. `scan` requests a library refresh. `storage` includes
+shared media. `hwaccel status` and `hwaccel check` preview the hardware
+helper's decision; `hwaccel enable` can restart playback services. Check a
+real stream with `transcodes` after changing acceleration.
+
+**Command reference.** Add one entry below after `dominara exec media`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `check` | Check Jellyfin's public health endpoint. |
+| `libraries` | List library names and paths. |
+| `sessions` | Show devices and current playback. |
+| `activity` | Show the latest 20 activity entries. |
+| `transcodes` | List sessions using the transcoder. |
+| `storage` | Measure media and application data. |
+| `scan [--dry-run]` | Request a library refresh. |
+| `hwaccel status\|check\|enable [--dry-run]` | Inspect acceleration or enable it with a possible restart. |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

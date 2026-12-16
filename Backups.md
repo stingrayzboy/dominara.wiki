@@ -235,3 +235,40 @@ See the [Roadmap](Roadmap).
 ## 📏 How big the first backup would be now
 
 My first estimate was about 200 GB. The server holds **268 GB** today (141 GB of movies and TV, 101 GB in the shared folder, 5 GB of photos, 8.7 GB of images), so expect roughly 270 GB and a longer first run on the 1 TB USB drive. The data grows fast, and **nothing irreplaceable is only on this server** (the movies and the shared folder are copies of originals elsewhere); Immich's photos (about 5 GB) **may** be the one set that is not: I have not re-checked whether they are trial data or real, so treat them as irreplaceable until you know.
+
+## backup commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec backup --help
+dominara exec backup status
+dominara exec backup restore latest ~/recovered --dry-run
+```
+
+`dominara exec backup status` reports the marked drive, most recent backup outcome,
+the latest restore attempt, the last successful restore test and timers.
+The verifier retains that success timestamp across subsequent failures.
+The freshness thresholds assume a nightly
+backup and weekly verification (two and eight days of grace respectively).
+Missing metrics mean unverified. `run` and `verify` queue jobs; see `history`
+for results and `schedule` for timers. `snapshots`, `browse latest [PATH]`
+and `restore latest EMPTY_FOLDER [PATH ...]` use the existing restore tool.
+Choose a scratch folder outside live data and the backup drive. This restores
+files only and never loads a database.
+
+**Command reference.** Add one entry below after `dominara exec backup`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `status` | Show drive, backup and restore evidence. |
+| `schedule` | List backup and verification timers. |
+| `history` | Read recent backup and verification logs. |
+| `snapshots` | List saved snapshots. |
+| `browse SNAPSHOT [PATH]` | List files in latest or a hexadecimal snapshot ID. |
+| `run [--dry-run]` | Queue a backup. |
+| `verify [--dry-run]` | Queue a restore test. |
+| `restore SNAPSHOT EMPTY_FOLDER [PATH ...] [--dry-run]` | Restore files, never load a database. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

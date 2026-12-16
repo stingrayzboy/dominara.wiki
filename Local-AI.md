@@ -32,7 +32,7 @@ It reads the machine's memory, free video memory, disk and case and says whether
 
 ```bash
 dominara add ai-server
-dominara exec ai-server list                   # the local catalog; nothing is contacted
+dominara exec ai-server list --offline         # the local catalog; nothing is contacted
 dominara exec ai-server install qwen3-4b-q4km  # shows source, licence, size and checksum, then downloads and imports
 dominara exec ai-server check                  # one real completion, without printing the prompt
 
@@ -42,7 +42,7 @@ dominara add ai-client                         # Open WebUI, on port 8080
 - The model download is reviewed and checksum-checked. The runtime itself never downloads anything; the file is fetched on the host and imported.
 - Open `http://<server>:8080`: the **first account you create is the administrator**, and the page is already pointed at this machine's AI server.
 - NVIDIA owners can give the runtime access to the card with `dominara exec ai-server gpu enable`. It explains what it will grant, asks first, and only writes the CDI drop-in after a yes.
-- `dominara exec <module> <command>` runs a module's own scripts (`scripts/ai-server.sh` today). `dominara apply` applies changed settings with `bootstrap.sh`.
+- `dominara exec <module> <command>` runs a module's own scripts ([all service manuals](Features#service-command-manuals)). `dominara apply` applies changed settings with `bootstrap.sh`.
 
 ## ⚙️ Settings
 
@@ -62,8 +62,8 @@ The model server's context and concurrency are in `quadlet/ai-runtime.container`
 ## 🔁 Change the model
 
 - **In Open WebUI:** the model selector in the top bar lists what the server has. Admin settings can also add another Ollama or OpenAI-compatible connection. It cannot download a model while the runtime has no internet access.
-- **On the server:** `dominara exec ai-server list` shows the reviewed catalog; `dominara exec ai-server install <id>` downloads, checks and imports one.
-- **What is installed:** `podman exec ai-runtime ollama list`. Remove one with `podman exec ai-runtime ollama rm <model>` (the downloaded file in `~/homeserver/appdata/ai/models` stays until you delete it).
+- **On the server:** `dominara exec ai-server list` shows the reviewed catalog and live listings; `dominara exec ai-server install <id>` downloads, checks and imports one.
+- **What is installed:** `podman exec ai-runtime ollama list`. See the [AI server manual](#ai-server-commands) to preview removal and choose whether to keep the download.
 - **Outside the catalog (manual):** put the `.gguf` in `~/homeserver/appdata/ai/models/`, write a `Modelfile` there whose only line is `FROM /root/.ollama/<file>.gguf`, then `podman exec ai-runtime ollama create <name> -f /root/.ollama/Modelfile`. The catalog is the reviewed path; this one asks you to judge the file yourself.
 - A bigger model or a longer context needs more memory. If it does not fit, lower the context or the parallel slots, or use a smaller model.
 
@@ -110,3 +110,87 @@ The chat page does not have to share a machine with the models:
 - A validated Open WebUI + OpenCode session on real hardware.
 
 The design decisions, hardware advice and honest measurements are in [`docs/AI_PLATFORM.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/AI_PLATFORM.md).
+
+## ai-server commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec ai-server --help
+dominara exec ai-server list --offline
+dominara exec ai-server remove qwen3-4b-q4km --dry-run
+```
+
+Use `dominara exec ai-server catalog` for offline choices, `list` for live listings,
+`install MODEL` to import and activate, and `use MODEL` to switch. `show MODEL`
+reports the installed tag, downloaded file, loaded state and active selection.
+`verify MODEL` checks a recorded GGUF. `storage` measures local files. `ps`,
+`load MODEL`, `unload MODEL`, `run MODEL`, `benchmark MODEL`, `check [MODEL]`
+and `gpu stats` distinguish memory residency, interactive use, a timed sample,
+an inference check and NVIDIA usage. GPU access remains opt-in.
+
+Preview `dominara exec ai-server remove MODEL --dry-run` before removing a model.
+Check the installed, downloaded, active and loaded states. Offline cleanup
+reports runtime state as unknown. A mounted model store or a linked source
+blocks deletion. Use an exact local ID (`:latest` is implicit). Unload first. Switch active
+models first or specify `--clear-active` to leave no selected model. Confirm
+with the displayed ID. Ollama manages its shared layers. The command also
+removes the matching verified catalog or newly recorded live GGUF unless
+`--keep-download` is set. `--download-only` works with the runtime offline.
+Older live files without records are preserved; no conversations are removed.
+
+**Command reference.** Add one entry below after `dominara exec ai-server`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `list [QUERY] [--offline]` | List local and live models; offline contacts nothing. |
+| `install [MODEL]` | Review, download, verify, import and activate a model. |
+| `use MODEL` | Switch to an installed model. |
+| `check [MODEL]` | Test inference without printing the prompt. |
+| `gpu enable\|disable\|status\|stats` | Inspect or change NVIDIA access. |
+| `show MODEL` | Inspect download and runtime state. |
+| `verify MODEL` | Check the recorded GGUF checksum. |
+| `storage` | Measure local files in the container user namespace. |
+| `ps` | List loaded models. |
+| `load MODEL` | Warm an installed model. |
+| `unload MODEL` | Free model memory without deleting files. |
+| `run MODEL` | Open an interactive chat. |
+| `benchmark MODEL` | Time one fixed prompt. |
+| `catalog` | List the reviewed catalog without network requests. |
+| `remove MODEL [--keep-download \| --download-only] [--clear-active] [--dry-run]` | Preview first. Confirm the exact model ID to delete. |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)
+
+## ai-client commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec ai-client --help
+dominara exec ai-client check
+dominara exec ai-client models
+```
+
+`dominara exec ai-client check` tests Open WebUI readiness (including its database)
+and then the container's configured
+Ollama endpoint from inside the container. `backend` shows its environment
+setting, `models` lists that backend's models and `storage` measures chat
+data. These probe the configured server, not per-user permissions or any
+extra connections added in the web UI.
+
+**Command reference.** Add one entry below after `dominara exec ai-client`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `check` | test both the web interface and its connection to Ollama |
+| `backend` | show the running container's configured Ollama address |
+| `models` | list models available from inside the chat container |
+| `storage` | measure the persistent chat data |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

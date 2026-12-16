@@ -39,3 +39,37 @@ dominara remove files    # takes it away; your data is kept unless you say other
 ```
 
 Its database is reached with `dominara db nextcloud shell` (or `dump`, `reset-password`); the passwords are generated, you never type them. See [Managing your server](Managing-Your-Server).
+
+## files commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec files --help
+dominara exec files cron status
+dominara exec files scan alice --dry-run
+```
+
+`dominara exec files check` runs Nextcloud's own status check. `users`, `apps`,
+`storage`, `cron status` and `maintenance status` inspect the installation.
+`scan USER` indexes one account; `scan` indexes all accounts. `maintenance
+enable` prevents normal access until `maintenance disable`. `repair` runs
+Nextcloud's application repair rather than reinstalling a module.
+
+**Command reference.** Add one entry below after `dominara exec files`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `check` | Run Nextcloud's status check. |
+| `users` | List Nextcloud accounts. |
+| `apps` | List installed apps. |
+| `storage` | Measure files and application data. |
+| `cron status` | Show background job mode and last run time. |
+| `maintenance status\|enable\|disable [--dry-run]` | Maintenance mode blocks normal access. |
+| `scan [USER] [--dry-run]` | Index one user's files, or all files when omitted. |
+| `repair [--dry-run]` | Run Nextcloud maintenance:repair. |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

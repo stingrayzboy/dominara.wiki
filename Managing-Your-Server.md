@@ -19,10 +19,12 @@ Everything you do after the first setup is one command, `dominara`. (The product
 | `dominara hardware` | **set up what this computer's hardware can do** for what you installed: the NVIDIA card for Jellyfin (driver, container toolkit, hardware video) and disk health in Grafana. The wizard offers it by itself; it always asks first, and says when a restart is needed. After the restart, the next `dominara` finishes the job (Jellyfin gets the card, the NVIDIA dashboards are used) |
 | `dominara repair` | start what is installed but not running |
 | `dominara apply` | apply your settings and module choice: folders, units, configs, passwords, then start (`--no-start`, `--no-secrets`, `--address IP`) |
-| `dominara exec <module> <command>` | a module's own commands; today the AI server's: `list`, `install [model]`, `check`, `gpu enable\|disable\|status` |
+| `dominara exec <module> <command>` | [Command manuals for all 11 services](Features#service-command-manuals) |
 | `dominara db immich\|nextcloud shell\|dump\|reset-password` | the way into the databases |
 | `dominara probe [--ai]` | what this computer is and what the server should do about it; `--ai` also says whether it suits AI and what to buy first |
 | `dominara module ...` | the engine underneath, every option |
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports. For `exec`, use only options shown in the command’s help. Screen flags do not skip typed confirmations.
 
 Options on the screens: `--plain` (no colour or boxes: screen readers, slow links), `--dry-run` (the plan only), `--yes` (do not ask to confirm).
 

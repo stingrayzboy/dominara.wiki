@@ -12,7 +12,8 @@
 - ☁️ [Nextcloud](Nextcloud) · 📁 [Samba](Samba-Shares)
 - 📈 [Monitoring](Monitoring) · 🌍 [Tailscale](Remote-Access-with-Tailscale)
 - 📺 [Kodi TV box](Kodi-TV-Box) · 🛟 [Backups](Backups)
-- 🧠 [Local AI](Local-AI)
+- 🧠 [Local AI](Local-AI) · 🖥️ [Cockpit](Cockpit)
+- ⌨️ [Service command manuals](Features#service-command-manuals)
 
 **🏗️ Architecture**
 - 🏗️ [How it is built](Architecture)

@@ -85,3 +85,30 @@ Then connect Kodi to Jellyfin **once**, with a keyboard and mouse. The exact cli
 
 ## ❓ Not tested yet
 4K, HEVC and HDR (the chip advertises HEVC Main10 decode, nothing was played), the sound level on a TV, a real USB remote and its air-mouse mode, the TV's own remote over HDMI-CEC, and other devices streaming while Kodi plays. The step-by-step evidence is in [`docs/KODI_HARDWARE_CHECKS.md`](https://github.com/stingrayzboy/dominara/blob/main/docs/KODI_HARDWARE_CHECKS.md).
+
+## settop commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec settop --help
+dominara exec settop display
+dominara exec settop check
+```
+
+`dominara exec settop display` reports DRM connectors; `audio` lists ALSA devices.
+`check` checks the Kodi unit, connected display and Jellyfin endpoint.
+`restart` restarts the appliance without restarting Jellyfin.
+
+**Command reference.** Add one entry below after `dominara exec settop`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `display` | list DRM connectors and their current state |
+| `audio` | list available ALSA playback devices |
+| `check` | check Kodi, the attached display and the Jellyfin endpoint |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+| `start \| stop \| restart [--dry-run]` | Preview affected services with --dry-run. Applying requires typed confirmation and can interrupt users. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)

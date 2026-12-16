@@ -4,19 +4,25 @@
 
 Dominara is a set of **modules**. Each one is installed, repaired and removed on its own, and you can run any combination: nothing is installed that you did not tick. Later, `dominara add <module>` adds one and `dominara remove <module>` takes it off (your data is kept unless you ask to delete it).
 
-| Module | Software | What you get | Details |
-| --- | --- | --- | --- |
-| `media` | Jellyfin | Stream your movies, shows and music to phones, TVs and browsers | [Jellyfin](Jellyfin) |
-| `photos` | Immich (+ PostgreSQL, Valkey, machine learning) | Your phone backs its photos up to *your* server | [Immich](Immich) |
-| `files` | Nextcloud (+ PostgreSQL, Valkey) | Files, calendar and contacts that sync across devices | [Nextcloud](Nextcloud) |
-| `monitoring` | Prometheus, Grafana, Loki, Alloy, node-exporter | Charts of heat, disk and memory, and a log viewer | [Monitoring](Monitoring) |
-| `settop` | Kodi | Plug the computer into a TV and use it as a media box | [Kodi TV box](Kodi-TV-Box) |
-| `nas` | Samba | Windows and Mac see the server as a drive | [Samba shares](Samba-Shares) |
-| `console` | Cockpit | Updates, disks and a terminal, in your browser | [Extras](Extras) |
-| `remote` | Tailscale | A private link to your own devices, nothing opened on your router | [Remote access](Remote-Access-with-Tailscale) |
-| `backup` | restic | Nightly, encrypted, restore-tested backups to a USB drive | [Backups](Backups) |
-| `ai-server` | Ollama | Runs local AI models; other devices use them over your network | [Local AI](Local-AI) |
-| `ai-client` | Open WebUI | A ChatGPT-style chat page, pointed at your AI server | [Local AI](Local-AI) |
+## Service command manuals
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+Run `dominara exec MODULE --help` for the command list or `dominara exec MODULE VERB --help` for an example. Help also works before installation. Each manual below includes commands for that service, prerequisites and examples.
+
+| Module | Software | What you get | Details | CLI manual |
+| --- | --- | --- | --- | --- |
+| `media` | Jellyfin | Stream your movies, shows and music to phones, TVs and browsers | [Jellyfin](Jellyfin) | [Commands](Jellyfin#media-commands) |
+| `photos` | Immich (+ PostgreSQL, Valkey, machine learning) | Your phone backs its photos up to *your* server | [Immich](Immich) | [Commands](Immich#photos-commands) |
+| `files` | Nextcloud (+ PostgreSQL, Valkey) | Files, calendar and contacts that sync across devices | [Nextcloud](Nextcloud) | [Commands](Nextcloud#files-commands) |
+| `monitoring` | Prometheus, Grafana, Loki, Alloy, node-exporter | Charts of heat, disk and memory, and a log viewer | [Monitoring](Monitoring) | [Commands](Monitoring#monitoring-commands) |
+| `settop` | Kodi | Plug the computer into a TV and use it as a media box | [Kodi TV box](Kodi-TV-Box) | [Commands](Kodi-TV-Box#settop-commands) |
+| `nas` | Samba | Windows and Mac see the server as a drive | [Samba shares](Samba-Shares) | [Commands](Samba-Shares#nas-commands) |
+| `console` | Cockpit | Updates, disks and a terminal, in your browser | [Cockpit](Cockpit) | [Commands](Cockpit#console-commands) |
+| `remote` | Tailscale | A private link to your own devices, nothing opened on your router | [Remote access](Remote-Access-with-Tailscale) | [Commands](Remote-Access-with-Tailscale#remote-commands) |
+| `backup` | restic | Nightly, encrypted, restore-tested backups to a USB drive | [Backups](Backups) | [Commands](Backups#backup-commands) |
+| `ai-server` | Ollama | Runs local AI models; other devices use them over your network | [Local AI](Local-AI) | [Commands](Local-AI#ai-server-commands) |
+| `ai-client` | Open WebUI | A ChatGPT-style chat page, pointed at your AI server | [Local AI](Local-AI) | [Commands](Local-AI#ai-client-commands) |
 
 ## 🧱 What a module is
 

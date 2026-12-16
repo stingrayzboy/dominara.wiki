@@ -33,3 +33,34 @@ Away from home, with the box at home, Tailscale is how your phone reaches your l
 plays the library locally with no network at all; Tailscale is only needed to reach the box from other devices.
 
 Related: [Immich](Immich) and [Nextcloud](Nextcloud) both work over the Tailscale address.
+
+## remote commands
+
+**Version check:** These commands are part of [the module CLI update](https://github.com/stingrayzboy/dominara/pull/107). Run `dominara exec` to see what your installed version supports.
+
+```bash
+dominara exec remote --help
+dominara exec remote check
+dominara exec remote ip
+```
+
+`dominara exec remote status` checks the daemon; `check` checks Tailscale's connection
+state. `ip` shows local addresses and `devices` lists peers. `connect` and
+`disconnect` use the installed client. Disconnect at a physical Linux console
+with a matching local logind session. SSH, browser terminals and unverified
+sessions are refused. Disconnecting keeps the account but makes services
+bound to Tailscale unavailable.
+
+**Command reference.** Add one entry below after `dominara exec remote`. Replace uppercase placeholders with your values. Square brackets mark optional arguments; a vertical bar separates choices.
+
+| Command | What it does |
+| --- | --- |
+| `ip` | Show this host's Tailscale addresses. |
+| `devices` | List Tailscale peers. |
+| `check` | Check daemon and connection readiness. |
+| `connect [--dry-run]` | Reconnect with saved settings. |
+| `disconnect [--dry-run]` | Disconnect only from a local Linux console; keep the account. |
+| `status` | Inspect systemd state. |
+| `logs [--lines N] [--since TIME] [--errors] [--follow]` | Read recent logs. Quote times such as "1 hour ago". Press Ctrl+C to stop following. |
+
+[All service manuals](Features#service-command-manuals) · [Server commands](Managing-Your-Server)
